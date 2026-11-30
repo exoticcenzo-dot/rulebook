@@ -56,3 +56,14 @@ Replaces CapCut/Canva/Picsart-style polish with code, no credits: warm colour gr
 
 ## Silent beats (from Episode 28)
 For the chapter's silent episode, a line can take `{"beat": seconds}` (e.g. `["zeke", "(HOLDS OUT HIS HAND)", {"beat": 1.4, "mood": "neutral"}]`): no voice, the text shows as an on-screen action caption in the speaker's colour, and the mood still drives faces, punch-ins and SFX. A shot may have `"lines": []` when it only carries the rule `card`.
+
+## Look update (2026-11-30, from vidIQ outlier research)
+- Brighter, more saturated grade with a light vignette and less grain; transitions are short (about 2-3 frames) and no longer stack echo copies of captions.
+- Hook frame shows only the hook: the red DAY N/80 badge moved to the end card, above the cliffhanger question.
+- End card: darker backdrop, the vote options big on a solid panel with COMMENT A OR B, handle small at the bottom. NEXT EPISODE TOMORROW is still spoken but no longer printed.
+- Optional cast field `label` (12 characters max): a red name tag above the character's head while they speak, for the episode's concept (GREED, EGO, PRIDE). Can be set per line via the line options.
+- Every 4th line of the episode (not a shock/angry/happy reaction) is framed as a wide two-shot.
+- Rewatch ghost flashes are fainter (12%); the secret frame at 5.0 s is unchanged.
+- Optional script field `voted` (24 characters max): the vote result as a yellow badge above the hook on frame one, e.g. "87% OF YOU SAID LIE". Never invent a percentage; with 0-2 votes write "YOU CHOSE: LIE".
+- Optional script field `status`: up to 3 chips (14 characters max each) under the series tag after the hook, e.g. ["68 DAYS LEFT", "PAGES 3/100", "SOLO 2-1 CLYDE"]. Hidden on the hook frame, rule card and end card.
+- Optional shot field `split`: ["LEFT LABEL", "RIGHT LABEL"] (12 characters max each) with 2+ cast: a split screen with the first cast member on the left (red label) and the second on the right (green label), captions across the bottom. Not on the hook shot, the end shot or the outro.

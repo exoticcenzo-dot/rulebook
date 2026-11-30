@@ -1065,6 +1065,38 @@ class Show:
         return s.tl[-1]
 
     def frame(s, t):
+        """Split-screen shots (2026-11-30): shot field "split": ["LEFT LABEL", "RIGHT LABEL"] with 2+ cast.
+        Each half is a close-up on one of the first two cast members (the bad choice vs the good one), with a
+        divider and a label on each side; captions run across the bottom as usual. Rule card, end card and the
+        hook frame stay full-screen."""
+        x = s.shot_at(t); sh = x["sh"]; sp = sh.get("split")
+        if (sp and len(sh.get("cast", [])) >= 2 and STYLE == "illus" and not getattr(s, "_inner", False)
+                and not (x["card"] and x["card"][0] <= t) and not (x["end"] and x["end"][0] <= t)
+                and not (s.e.get("hook") and t < 2.2) and not sh.get("loop")):
+            hw = W // 2; q = W // 4
+            halves = []
+            for c_ in sh["cast"][:2]:  # crop each half around where that character's face lands
+                fr = s._frame(t, focus=c_["who"], bare=True); c0 = int(clamp(s._fx - hw / 2, 0, W - hw))
+                halves.append(fr[:, c0:c0 + hw])
+            img = np.ascontiguousarray(np.hstack(halves))
+            cv2.rectangle(img, (hw - 4, 0), (hw + 4, H), (250, 250, 250), -1)
+            for i_, (lb, colr) in enumerate(zip(sp[:2], ((40, 40, 215), (70, 170, 60)))):
+                lt = str(lb).upper()[:12]; cx_ = hw // 2 + i_ * hw; lw = int(len(lt) * 26 + 40)
+                cv2.rectangle(img, (cx_ - lw // 2, 340), (cx_ + lw // 2, 404), colr, -1)
+                text(img, lt, cx_, 340, 40, track=3, glow=0)
+            tag = img[252:312, 150:860].astype(np.float32); img[252:312, 150:860] = (tag * .35).astype(np.uint8)
+            text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
+            cur = None
+            for a, b, ln in x["lines"]:
+                if a <= t < b: cur = (a, b, ln)
+            if cur: s.words(img, cur, t)
+            if getattr(s, "fx", False): img = X.transition(img, t, s.cuts)
+            img = s.rewatch_layer(img, t)
+            if getattr(s, "fx", False): img = X.grain(img, t)
+            return img
+        return s._frame(t)
+
+    def _frame(s, t, focus=None, bare=False):
         x = s.shot_at(t); sh = x["sh"]; st = t - x["a"]
         back, front = get_set(sh["set"])
         cur = None
@@ -1104,6 +1136,14 @@ class Show:
                 env = s.info[cur[0]][1]; k = int(clamp(t - cur[0] - .08, 0, 999) * 30)
                 mouth = k < len(env) and env[k] > .045
             draw_char(img, c, t, talk, st, mouth)
+            if c.get("label") and c["who"] == spk and not (s.e.get("hook") and t < 2.2) and not (x["card"] and x["card"][0] <= t) and not (x["end"] and x["end"][0] <= t):  # labelled concept stickman (2026-11-30): e.g. GREED, EGO, PRIDE on a red tag above the head
+                seated_ = c.get("pose") not in ("stand", "walk")
+                sc_ = glowup(c["who"], CAST[c["who"]]).get("scale", 1)
+                ly = int(FLOOR - ((480 if seated_ else 560) + 12) * Z * sc_); lx = int(c["x"])  # tag sits just above the head; lx = int(c["x"])
+                lt = str(c["label"]).upper()[:12]; lw = int(len(lt) * 30 + 44)
+                cv2.rectangle(img, (lx - lw // 2, ly), (lx + lw // 2, ly + 66), (36, 36, 210), -1)
+                cv2.rectangle(img, (lx - lw // 2, ly), (lx + lw // 2, ly + 66), (250, 250, 250), 4)
+                text(img, lt, lx, ly + 2, 44, track=3, glow=0)
         if front is not None:
             a = front[..., 3:].astype(np.float32) / 255
             img = np.clip(img * (1 - a) + front[..., :3] * a, 0, 255).astype(np.uint8)
@@ -1137,13 +1177,23 @@ class Show:
                 dt = t - x["card"][0]; z += .2 * math.exp(-dt / .1); ty += math.sin(t * 90) * 14 * (1 - dt / .5)
         s._z = z
         M = np.array([[z, 0, (1 - z) * pv + tx], [0, z, (1 - z) * FLOOR + ty]], np.float32)
-        if STYLE == "illus" and cur and not (x["card"] and x["card"][0] <= t):
+        if focus and focus in cast:  # split-screen half: steady close-up on one character
+            c_ = cast[focus]; zc = 1.62
+            hy = FLOOR - (480 if c_.get("pose") not in ("stand", "walk") else 560) * Z * glowup(focus, CAST[focus]).get("scale", 1)
+            ox_ = clamp(W / 2 - zc * c_["x"], W - zc * W, 0); s._fx = zc * c_["x"] + ox_  # where the face lands on screen
+            M = np.array([[zc, 0, ox_], [0, zc, clamp(700 - zc * hy, H - zc * H, 0)]], np.float32); s._z = zc
+        elif STYLE == "illus" and cur and not (x["card"] and x["card"][0] <= t):
             # TikTok cartoon framing: hard cut to a close-up on whoever talks
             prev = x["lines"][i_ - 1][2][0] if i_ else None
             zc = (1.38 if prev == spk else 1.78) + .04 * pr
+            gi_ = sum(len(y_["lines"]) for y_ in s.tl if y_["a"] < x["a"]) + i_  # line number across the whole episode
+            wide_ = (gi_ % 4 == 3 and len(cast) > 1 and cast[spk].get("mood") not in ("shock", "angry", "happy"))
             seated = cast[spk]["pose"] not in ("stand", "walk")
             hy = FLOOR - (480 if seated else 560) * Z * glowup(spk, CAST[spk]).get("scale", 1)
-            ox_ = clamp(W / 2 - zc * cast[spk]["x"], W - zc * W, 0)
+            fxc = cast[spk]["x"]
+            if wide_:  # wide two-shot: everyone in frame, breaks the face-after-face rhythm
+                zc = 1.16 + .03 * pr; fxc = sum(c_["x"] for c_ in cast.values()) / len(cast); hy += 90
+            ox_ = clamp(W / 2 - zc * fxc, W - zc * W, 0)
             oy_ = clamp(800 - zc * hy, H - zc * H, 0)
             dt = t - cur[0]; md_ = cast[spk].get("mood")
             if md_ in ("shock", "angry", "happy"):
@@ -1161,8 +1211,9 @@ class Show:
         if STYLE != "illus": img = (img.astype(np.float32) * F.vignette()).astype(np.uint8)
         if STYLE == "anime": img = palette(img)
         A = (50, 190, 255)
-        shade = np.ones((H, 1, 1), np.float32); shade[:300] = np.linspace(.62 if STYLE == "illus" else .38, 1, 300, dtype=np.float32)[..., None, None]
+        shade = np.ones((H, 1, 1), np.float32); shade[:300] = np.linspace(.85 if STYLE == "illus" else .38, 1, 300, dtype=np.float32)[..., None, None]
         img = (img.astype(np.float32) * shade).astype(np.uint8)
+        if bare: return img
         hk = s.e.get("hook")
         # Series tag is always visible so For You viewers know it's a numbered series
         tag = img[252:312, 150:860].astype(np.float32); img[252:312, 150:860] = (tag * .35).astype(np.uint8)
@@ -1170,13 +1221,22 @@ class Show:
         if hk and (t < 2.2 or sh.get("loop")):
             hk_a = 1 if sh.get("loop") else 1 - ease((t - 2.05) / .15)
             # 80-day countdown badge (eps 21-100 = DAY 1-80, the Collector's deadline): progress hook like 'Day 1 to Day 30'
-            day = s.e.get("day") or (s.n - 20 if 21 <= s.n <= 100 else None)
-            if day:
-                bw = 300; bx = 505 - bw // 2 + 0; by = 322
-                ov_ = img.copy(); cv2.rectangle(ov_, (bx, by), (bx + bw, by + 70), (30, 40, 220), -1)
-                img = cv2.addWeighted(ov_, .9 * hk_a, img, 1 - .9 * hk_a, 0)
-                text(img, f"DAY {day}/80", 505, by + 4, 44, alpha=hk_a, track=4, glow=.15)
-            text(img, hk, 505, 420 if day else 390, 108, alpha=hk_a)
+            # 2026-11-30: the DAY N/80 badge moved to the end card, so the first frame is only the hook
+            vr = s.e.get("voted")  # vote result as a number on frame one, e.g. "87% OF YOU SAID LIE" (max 24 chars)
+            if vr:
+                vt = str(vr).upper()[:24]; vw = int(len(vt) * 25 + 50)
+                ov_ = img.copy(); cv2.rectangle(ov_, (505 - vw // 2, 330), (505 + vw // 2, 392), (40, 200, 255), -1)
+                img = cv2.addWeighted(ov_, .95 * hk_a, img, 1 - .95 * hk_a, 0)
+                text(img, vt, 505, 330, 38, col=(20, 20, 24), alpha=hk_a, track=2, glow=0)
+            text(img, hk, 505, 410 if vr else 390, 108, alpha=hk_a)
+        stt = s.e.get("status")  # status bar (2026-11-30): up to 3 short stakes chips under the series tag, e.g. ["68 DAYS LEFT", "PAGES 3/100"]
+        if stt and not (hk and (t < 2.2 or sh.get("loop"))) and not (x["end"] and x["end"][0] <= t) and not (x["card"] and x["card"][0] <= t):
+            chips = [str(c_).upper()[:14] for c_ in stt[:3]]; ws_ = [len(c_) * 19 + 34 for c_ in chips]
+            gx = 505 - (sum(ws_) + 14 * (len(ws_) - 1)) // 2
+            for c_, w_ in zip(chips, ws_):
+                ov_ = img.copy(); cv2.rectangle(ov_, (gx, 326), (gx + w_, 372), (24, 22, 30), -1)
+                img = cv2.addWeighted(ov_, .78, img, .22, 0)
+                text(img, c_, gx + w_ // 2, 322, 30, col=(90, 230, 255), track=2, glow=0); gx += w_ + 14
         if cur:
             if STYLE == "illus":
                 s.words(img, cur, t)
@@ -1194,17 +1254,28 @@ class Show:
             text(img, sh["card"], 505, 640, 104, col=A, alpha=k)
         if x["end"] and x["end"][0] <= t:
             k = ease((t - x["end"][0]) / .2)
-            img = (img * (1 - .55 * k)).astype(np.uint8)
-            text(img, sh["end"], 505, 560, 92, alpha=k, n=typed(sh["end"], t, x["end"][0] + .05, 30))
-            if t > x["end"][0] + .9:
-                text(img, s.next, 505, 760, 44, col=A, alpha=ease((t - x["end"][0] - .9) / .2), track=4)
-                text(img, S["handle"], 505, 850, 52, alpha=ease((t - x["end"][0] - 1.1) / .2), track=5)
+            img = (img * (1 - .72 * k)).astype(np.uint8)
+            day = s.e.get("day") or (s.n - 20 if 21 <= s.n <= 100 else None)
+            if day:  # 80-day countdown badge lives here now (2026-11-30), not on the hook frame
+                bw = 280; bx = 505 - bw // 2; by = 430
+                ov_ = img.copy(); cv2.rectangle(ov_, (bx, by), (bx + bw, by + 64), (30, 40, 220), -1)
+                img = cv2.addWeighted(ov_, .9 * k, img, 1 - .9 * k, 0)
+                text(img, f"DAY {day}/80", 505, by + 2, 40, alpha=k, track=4, glow=.15)
+            ef_ = 96 if len(sh["end"]) <= 13 else max(58, int(96 * 13 / len(sh["end"])))  # long questions shrink to fit the width
+            text(img, sh["end"], 505, 540 + (96 - ef_) // 2, ef_, alpha=k, n=typed(sh["end"], t, x["end"][0] + .05, 30))
             vote = s.e.get("vote")
-            if vote and t > x["end"][0] + 1.2:  # viewer vote shown on screen (TikTok polls can't be made via API)
+            if vote and t > x["end"][0] + 1.0:  # viewer vote shown on screen (TikTok polls can't be made via API)
+                kv = ease((t - x["end"][0] - 1.0) / .2); nv = len(vote[:3])
+                py0 = 800; ph = 70 + nv * 108 + 80
+                ov_ = img.copy(); cv2.rectangle(ov_, (90, py0), (990, py0 + ph), (22, 20, 28), -1)
+                img = cv2.addWeighted(ov_, .88 * kv, img, 1 - .88 * kv, 0)
+                cv2.rectangle(img, (90, py0), (990, py0 + ph), tuple(int(c_ * kv) for c_ in A), 5)
                 for i, o in enumerate(vote[:3]):
-                    text(img, "%s) %s" % ("ABC"[i], o.upper()), 505, 980 + i * 78, 50, alpha=ease((t - x["end"][0] - 1.2 - .15 * i) / .2), track=2)
-                lets = ", ".join("ABC"[:len(vote[:3])][:-1]) + " OR " + "ABC"[len(vote[:3]) - 1]
-                text(img, "COMMENT " + lets, 505, 980 + len(vote[:3]) * 78 + 30, 40, col=A, alpha=ease((t - x["end"][0] - 1.7) / .2), track=4)
+                    text(img, "%s  %s" % ("ABC"[i], o.upper()), 540, py0 + 40 + i * 108, 66, alpha=ease((t - x["end"][0] - 1.1 - .15 * i) / .2), track=2, glow=.2)
+                lets = ", ".join("ABC"[:nv][:-1]) + " OR " + "ABC"[nv - 1]
+                text(img, "COMMENT " + lets, 540, py0 + 50 + nv * 108, 46, col=A, alpha=ease((t - x["end"][0] - 1.5) / .2), track=4, glow=.2)
+            if t > x["end"][0] + 1.6:
+                text(img, S["handle"], 505, 1330, 40, alpha=.85 * ease((t - x["end"][0] - 1.6) / .2), track=5, glow=.2)
         if sh.get("promo"):
             k = ease(st / .2)
             img = (img * (1 - .84 * k)).astype(np.uint8)
@@ -1243,7 +1314,7 @@ class Show:
                     s._inner = True
                     try: ghost = s.frame(endx["end"][0] + 1.4)
                     finally: s._inner = False
-                    img = cv2.addWeighted(img, .8, ghost, .2, 0)
+                    img = cv2.addWeighted(img, .88, ghost, .12, 0)
         if 5.0 <= t < 5.0 + 1 / FPS:
             msg = s.e.get("secret") or f"YOU FOUND THE\nSECRET FRAME\nCOMMENT 'PAGE {s.n + 1}'"
             ov = img.copy(); cv2.rectangle(ov, (120, 760), (960, 1120), (20, 18, 24), -1)

@@ -13,13 +13,14 @@ def _curve(lift, gamma, gain):
     return (y * 255).astype(np.uint8)
 
 # warm cinematic look: slightly lifted blacks, warm highlights, a touch cooler shadows (BGR order)
-_LUT = np.dstack([_curve(.035, 1.04, .95),   # blue: lower gain = warmer highlights
-                  _curve(.02, .98, 1.0),     # green
-                  _curve(.01, .94, 1.0)])    # red: a little lifted mid-tones
+# 2026-11-30: brighter and punchier (mid-tones lifted, no milky blacks) so it pops on a bright For You feed
+_LUT = np.dstack([_curve(0, .86, .97),   # blue: slightly lower gain = gently warm highlights
+                  _curve(0, .82, 1.0),     # green
+                  _curve(0, .80, 1.0)])    # red
 _LUT = _LUT.reshape(1, 256, 3)
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
-_VIG = (1 - .28 * np.clip(((_xx - W / 2) / (W * .62)) ** 2 + ((_yy - H * .46) / (H * .58)) ** 2, 0, 1.4) ** 1.6)
-_VIG = np.clip(_VIG, .62, 1)[..., None].astype(np.float32)
+_VIG = (1 - .12 * np.clip(((_xx - W / 2) / (W * .62)) ** 2 + ((_yy - H * .46) / (H * .58)) ** 2, 0, 1.4) ** 1.6)
+_VIG = np.clip(_VIG, .86, 1)[..., None].astype(np.float32)
 del _yy, _xx
 _rng = np.random.default_rng(7)
 # soft, clumpy grain at 1/3 res: reads as film texture but stays cheap for the video encoder
@@ -33,10 +34,13 @@ def grade(img):
     hi = cv2.threshold(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY), 200, 255, cv2.THRESH_TOZERO)[1]
     bloom = cv2.GaussianBlur(cv2.bitwise_and(small, small, mask=(hi > 0).astype(np.uint8)), (0, 0), 6)
     bloom = cv2.resize(bloom, (W, H), interpolation=cv2.INTER_LINEAR)
-    out = img.astype(np.float32) * _VIG + bloom.astype(np.float32) * .22
-    return np.clip(out, 0, 255).astype(np.uint8)
+    out = np.clip(img.astype(np.float32) * _VIG + bloom.astype(np.float32) * .12, 0, 255).astype(np.uint8)
+    # saturation boost (+40%): flat colours read as crisp cartoon, not muddy
+    hsv = cv2.cvtColor(out, cv2.COLOR_BGR2HSV).astype(np.float32)
+    hsv[..., 1] = np.clip(hsv[..., 1] * 1.4, 0, 255)
+    return cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
 
-def grain(img, t, amt=4.0):
+def grain(img, t, amt=1.6):
     """Light film grain over the whole frame; the pattern changes every 3rd frame (12 fps flicker, like film)."""
     g = _GRAIN[int(t * FPS) // 3 % len(_GRAIN)]
     g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
@@ -57,31 +61,25 @@ def whip(img, p, side):
     dx = int(-side * p * W * .35) if side < 0 else int(p * W * .35)
     M = np.float32([[1, 0, dx], [0, 1, 0]])
     img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
-    return _hblur(img, 3 + p * 90)
+    return _hblur(img, 3 + p * 36)
 
 def zoom(img, p):
-    """Zoom-blur: average of progressively scaled copies around the centre."""
-    acc = img.astype(np.float32); n = 5
-    for i in range(1, n):
-        z = 1 + p * .06 * i
-        M = np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H * .45]])
-        acc += cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT).astype(np.float32)
-    z = 1 + p * .12
+    """Clean punch zoom (2026-11-30: the old zoom-blur averaged scaled copies, which stacked the captions and
+    the series tag into unreadable echoes on paused frames). One sharp scaled copy, no averaging."""
+    z = 1 + p * .10
     M = np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H * .45]])
-    return cv2.warpAffine(np.clip(acc / n, 0, 255).astype(np.uint8), M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    return cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
 
 def glitch(img, p, seed):
     r = np.random.default_rng(seed)
-    out = img.copy(); s = int(6 + p * 26)
+    out = img.copy(); s = int(4 + p * 12)
     out[..., 2] = np.roll(img[..., 2], s, axis=1); out[..., 0] = np.roll(img[..., 0], -s, axis=1)
-    for _ in range(int(3 + p * 9)):
+    for _ in range(int(2 + p * 4)):
         y = int(r.integers(0, H - 40)); h = int(r.integers(10, 70)); dx = int(r.integers(-90, 90) * p)
         out[y:y + h] = np.roll(out[y:y + h], dx, axis=1)
-    if p > .6:
-        out = cv2.addWeighted(out, .85, np.full_like(out, 255), .15, 0)
     return out
 
-def transition(img, t, cuts, dur=.13):
+def transition(img, t, cuts, dur=.08):
     """cuts: list of (time, kind). Effect ramps up before the cut and down after it."""
     for i, (c, kind) in enumerate(cuts):
         d = t - c
