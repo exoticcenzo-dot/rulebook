@@ -28,7 +28,7 @@ Copy `scripts/ep005.json`. Fields: ep, chapter, title, lesson, hook, caption, op
 - promo: leave unset. Paid adverts are off.
 
 ## 80-day countdown (from Episode 21)
-Episode N is story DAY N-20 of 80 (Ep 100 = DAY 80/80, the final piece). The renderer adds a red DAY N/80 badge above the hook automatically. Caption: 'THE RULE BOOK Ep N (Day N-20/80)'. See the 80-DAY COUNTDOWN rule and plot_threads the_deadline (THE COLLECTOR) in series.json.
+Episode N is story DAY N-20 of 80 (Ep 100 = DAY 80/80, the final piece). The countdown shows in the status bar (e.g. '66 DAYS LEFT'); the renderer no longer draws a DAY badge. Caption: 'THE RULE BOOK Ep N (Day N-20/80)'. See the 80-DAY COUNTDOWN rule and plot_threads the_deadline (THE COLLECTOR) in series.json.
 
 ## Other files
 - `fans.json`: comments read, fan cast, ideas, removal requests. Fan characters go in `series.json` with their TikTok username as the name.
@@ -63,10 +63,55 @@ For the chapter's silent episode, a line can take `{"beat": seconds}` (e.g. `["z
 ## Look update (2026-11-30, from vidIQ outlier research)
 - Brighter, more saturated grade with a light vignette and less grain; transitions are short (about 2-3 frames) and no longer stack echo copies of captions.
 - Hook frame shows only the hook: the red DAY N/80 badge moved to the end card, above the cliffhanger question.
-- End card: darker backdrop, the vote options big on a solid panel with COMMENT A OR B, handle small at the bottom. NEXT EPISODE TOMORROW is still spoken but no longer printed.
+- End card: darker backdrop, the cliffhanger question and the vote options big on a solid panel with COMMENT A OR B. No handle, no DAY badge. NEXT EPISODE TOMORROW is still spoken but no longer printed.
 - Optional cast field `label` (12 characters max): a red name tag above the character's head while they speak, for the episode's concept (GREED, EGO, PRIDE). Can be set per line via the line options.
 - Every 4th line of the episode (not a shock/angry/happy reaction) is framed as a wide two-shot.
-- Rewatch ghost flashes are fainter (12%); the secret frame at 5.0 s is unchanged.
+- Rewatch ghost flashes are removed (they looked like a second video playing on top); the secret frame at 5.0 s stays.
 - Optional script field `voted` (24 characters max): the vote result as a yellow badge above the hook on frame one, e.g. "87% OF YOU SAID LIE". Never invent a percentage; with 0-2 votes write "YOU CHOSE: LIE".
-- Optional script field `status`: up to 3 chips (14 characters max each) under the series tag after the hook, e.g. ["68 DAYS LEFT", "PAGES 3/100", "SOLO 2-1 CLYDE"]. Hidden on the hook frame, rule card and end card.
+- Optional script field `status`: up to 2 chips (14 characters max each) near the top after the hook, e.g. ["68 DAYS LEFT", "PAGES 3/100", "SOLO 2-1 CLYDE"]. Hidden on the hook frame, rule card and end card.
 - Optional shot field `split`: ["LEFT LABEL", "RIGHT LABEL"] (12 characters max each) with 2+ cast: a split screen with the first cast member on the left (red label) and the second on the right (green label), captions across the bottom. Not on the hook shot, the end shot or the outro.
+
+## Cinematic layer and edit tools (2026-11-30, from Ep 35: `cine_from` in series.json)
+Automatic (cine.py): background and characters are separate layers, so the camera does parallax (background moves ~55% as much), the background softens in close-ups (depth of field), the leads get a warm rim light and soft ground shadows, shock/angry lines get a 2.5-degree dutch tilt, and each set gets atmosphere (mist at falls/vicfalls, dust in streets and markets, light shafts indoors). The music cuts and a deep BRAAM hits on the end card.
+Script options:
+- Line option `status`: replaces the status chips from that line on; changed chips pop with a tick. A chip starting with "!" is red.
+- Line option `callout` (14 characters max) with optional `good: true`: a red (buzz) or green (chime) pop-up above the speaker.
+- Line option `drop: true`: cuts the music for the rest of that shot (max 3 s) with a BRAAM.
+- Shot option `mystery: true`: purple light, glitch flicker, status numbers flicker to ?, BRAAM. Pair with a cast `label` of "???".
+- Shot option `rewind: true`: a 0.7 s VHS rewind of the previous shot plays first (adds 0.7 s).
+Render time is about 5 minutes per episode with the cinematic layer.
+
+## Less text on screen (2026-11-30)
+The series tag "THE RULE BOOK · EP N" shows only on the hook frame, the loop frame and the end card (no handle: TikTok shows it). No DAY badge anywhere; no handle on the end card; no fake Follow button. Status bar: 2 chips at most. Keep it that way: every extra line of text competes with the captions.
+
+## Chapter blueprint (2026-11-30)
+Before scripting the first episode of a chapter, write series.json `chapter_plans` for it (goal, pressure, the 10 endings first, 3 hints, turn, setback, vote, twist, next hook) and follow the 10 slots in the CHAPTER BLUEPRINT rule: opener, escalate, small win, but wait, mid-chapter turn, fallout, the stranger, setback, vote, finale.
+
+## Character animation (2026-11-30, from a frame-by-frame critique of Ep 33 and a 2.3M-view stickman cartoon)
+All automatic, nothing to set in scripts:
+- Lip-sync: the mouth opens small/wide with the voice; the face keeps the line's mood (talking no longer switches to the shocked face).
+- Eye-lines: pupils look at whoever is speaking (down/up when one is seated), with a quick glance away now and then.
+- Gestures: each line picks one of 6 talking gestures (point, open palms, hand on chest, hand raised, counting, explaining) with a small wind-up, and the hand bounces with the voice. Clyde keeps still in phone/book prop shots so the prop stays in his hand.
+- Idle sway on everyone, listeners nod, walking characters bob, shock lines shiver.
+- Standing background extras sway and gesture.
+- Cuts: mostly clean hard cuts and zooms, some whips; the glitch transition is only used into "mystery" shots.
+- The cinematic layer tints the leads 18% toward the set's light.
+So use moods deliberately: "shock", "angry", "happy" and "smug" show on the face for the whole line now.
+- 3D look (cine layer): soft core shadow on the side away from the light plus the warm rim light, ambient occlusion at the feet, and a 3D extruded hook headline.
+- Hair, buns, twists and beanie pom-poms trail the head's motion (follow-through).
+- Walking: slower stride with a step bob; when everyone in a shot walks, the background travels under them so nobody skates on the spot.
+- End card: lighter dim, and the vote panel slides up with a bounce.
+- Backgrounds (2026-11-30): spray/clouds are soft and blurred (no jagged ink-outlined bubbles); roads have depth (lane dashes grow toward the viewer, tarmac lightens); pun signs and indoor signs use bigger text; background people vary (afros, buns, short hair, bags); the waterfall at "falls" animates; the loop back to the opening frame uses a zoom.
+
+## Style bible tools (2026-12-01)
+- Speaker "vo": EXOTICCENZO narrating (voice-over, deadpan). Shown as a wide shot with captions; add {"on": "<who>", "mood"/"act"/"react": ...} to steer someone on screen.
+- Moods: neutral, happy, smug, smirk, sideeye, determined, relief, sad, shock, angry, focus, cry.
+- Line option "act" (held): hips, cross, flex, facepalm, clap, shrug, point.
+- Line option "react" (about 1.4 s from the line's start; "react_at" shifts it): take, jawdrop, laugh, freeze, cry.
+- Shot field "whatif": true: the losing vote option, framed like a phone screen with a WHAT IF... banner.
+- Shot field "night": true: cold dark set with a warm light pool on the cast.
+- A status chip with a % (e.g. "TRUST 40%") gets a progress bar.
+- Length is unchanged: 25.0 s or less, 6-7 lines in total; vo narration lines count toward them (see PACING).
+
+## Crisp flat look (2026-12-01, series.json "look": "flat")
+Backgrounds use the builders' own flat shapes with thin clean ink edges (no painterly filter); no grain, no bloom, no vignette, only a whisper of depth blur in close-ups; parallax camera, ground shadows and the tilt stay. Group shots frame the cast to fill the screen. Voices are no longer pitch-shifted. Shot field "props": [{"kind": sign|car|cake|money|box|bag|trophy|balloon, "x": 540, "text": "NOT TO:\nREUNION", "col": [B,G,R]}]: use a sign for literal sign gags, money for money jokes (it rains), etc. Set "look": "painted" to go back.

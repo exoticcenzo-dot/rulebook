@@ -293,9 +293,15 @@ def powerline(i):
     cv2.line(i, (0, 470), (W, 470), (40, 44, 50), 3, cv2.LINE_AA); cv2.line(i, (0, 500), (W, 492), (40, 44, 50), 3, cv2.LINE_AA)
 
 def road(i, base_col=(82, 96, 112)):
-    rect(i, 0, FLOOR - 26, W, H, base_col)
-    rect(i, 0, FLOOR - 26, W, FLOOR + 40, (150, 158, 166))
-    for k in range(-1, 9): rect(i, 60 + k * 170, FLOOR + 130, 160 + k * 170, FLOOR + 148, (235, 235, 230))
+    """Street with depth (2026-11-30): pavement, then tarmac that lightens toward the viewer, with lane dashes that
+    grow in size, thickness and spacing as they come closer (instead of one flat row of dashes)."""
+    yy = np.linspace(0, 1, H - (FLOOR - 26), dtype=np.float32)[:, None, None]
+    tar = np.array(base_col, np.float32) * (.72 + .45 * yy)
+    i[FLOOR - 26:] = np.clip(tar, 0, 255).astype(np.uint8)
+    rect(i, 0, FLOOR - 26, W, FLOOR + 40, (150, 158, 166)); rect(i, 0, FLOOR + 36, W, FLOOR + 44, (110, 116, 124))  # kerb
+    for y_, ln_, th_, gap_ in ((FLOOR + 110, 70, 7, 140), (FLOOR + 240, 120, 13, 220), (FLOOR + 470, 210, 24, 380)):
+        for k in range(-1, W // gap_ + 2):
+            x_ = 40 + k * gap_; rect(i, x_, y_, x_ + ln_, y_ + th_, (225, 228, 226))
 
 def harare():
     i = base((210, 165, 110), (170, 210, 245))
@@ -500,10 +506,14 @@ def baobab(i, x, sc=1.0):
         cv2.ellipse(i, (ex, ey - int(10 * sc)), (int(46 * sc), int(22 * sc)), 0, 0, 360, (70, 130, 80), -1, cv2.LINE_AA)
 
 def mist(i, cx, top, w, seed=3):
-    r = random.Random(seed); ov = i.copy()
-    for _ in range(40):
-        cv2.circle(ov, (cx + r.randint(-w, w), top + r.randint(-40, 260)), r.randint(50, 120), (245, 245, 242), -1, cv2.LINE_AA)
-    cv2.addWeighted(ov, .55, i, .45, 0, i)
+    """Soft rising spray (2026-11-30): blurred and streaked, so the storybook ink pass finds no hard edge to outline."""
+    r = random.Random(seed); m = np.zeros(i.shape[:2], np.float32)
+    for _ in range(46):
+        cv2.circle(m, (cx + r.randint(-w, w), top + r.randint(-60, 280)), r.randint(50, 130), 1.0, -1, cv2.LINE_AA)
+    for _ in range(14):  # vertical plumes
+        x_ = cx + r.randint(-w, w); cv2.line(m, (x_, top + 300), (x_ + r.randint(-30, 30), top - r.randint(80, 200)), .8, r.randint(30, 70), cv2.LINE_AA)
+    m = cv2.GaussianBlur(m, (0, 0), 38); m = np.clip(m / max(m.max(), 1e-6), 0, 1)[..., None] * .7
+    i[:] = np.clip(i.astype(np.float32) * (1 - m) + np.array((246, 246, 243), np.float32) * m, 0, 255).astype(np.uint8)
 
 def vicfalls():
     """Victoria Falls town (Ep 33): station sign, curio stalls with wooden carvings, a baobab, and the
@@ -560,13 +570,87 @@ def grade_bg(img):
     hsv[..., 2] *= g
     return cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR)
 
+INKP = (22, 20, 26)
+def _rr(img, x0, y0, x1, y1, col, r=14, ink=True):
+    x0, y0, x1, y1 = int(x0), int(y0), int(x1), int(y1); r = int(min(r, (x1 - x0) // 2, (y1 - y0) // 2))
+    for c_, th in (((INKP, 7) if ink else (None, 0)), (col, 0)):
+        if c_ is None: continue
+        e = th // 2
+        cv2.rectangle(img, (x0 + r - e, y0 - e), (x1 - r + e, y1 + e), c_, -1); cv2.rectangle(img, (x0 - e, y0 + r - e), (x1 + e, y1 - r + e), c_, -1)
+        for cx, cy in ((x0 + r, y0 + r), (x1 - r, y0 + r), (x0 + r, y1 - r), (x1 - r, y1 - r)): cv2.circle(img, (cx, cy), r + e, c_, -1, cv2.LINE_AA)
+
+def draw_props(img, sh, t, ep):
+    """Story props (2026-12-01) for physical comedy and literal sign gags. Shot field "props": a list of
+    {"kind": sign|car|cake|money|box|bag|trophy|balloon, "x": world x, "text": for signs, "col": [B, G, R], "y": lift}."""
+    for k, pr in enumerate(sh.get("props") or []):
+        kd = pr.get("kind"); x = float(pr.get("x", 540)); y = FLOOR - float(pr.get("y", 0)); col = tuple(pr.get("col", (60, 170, 240)))
+        if kd == "sign":
+            lines_ = str(pr.get("text", "")).upper().split("\n")[:3]; hw = max(110, max(len(l_) for l_ in lines_) * 17 + 34)
+            cv2.line(img, (int(x), int(y)), (int(x), int(y - 330)), INKP, 22); cv2.line(img, (int(x), int(y)), (int(x), int(y - 330)), (90, 110, 130), 12)
+            top = y - 330 - 70 * len(lines_) - 24
+            _rr(img, x - hw, top, x + hw, y - 320, col if pr.get("col") else (245, 245, 240), 16)
+            for i_, l_ in enumerate(lines_): text(img, l_, x, top + 14 + i_ * 70, 54, col=(30, 30, 40), track=1, glow=0)
+        elif kd == "car":
+            bob = abs(math.sin(t * 9)) * 3
+            _rr(img, x - 260, y - 190 - bob, x + 260, y - 70 - bob, col, 40)
+            _rr(img, x - 150, y - 290 - bob, x + 120, y - 180 - bob, col, 36)
+            _rr(img, x - 128, y - 272 - bob, x - 20, y - 196 - bob, (235, 220, 190), 14); _rr(img, x - 6, y - 272 - bob, x + 98, y - 196 - bob, (235, 220, 190), 14)
+            for wx in (x - 160, x + 160):
+                cv2.circle(img, (int(wx), int(y - 62)), 60, INKP, -1, cv2.LINE_AA); cv2.circle(img, (int(wx), int(y - 62)), 26, (190, 190, 196), -1, cv2.LINE_AA)
+            cv2.circle(img, (int(x + 246), int(y - 150 - bob)), 16, (120, 230, 255), -1, cv2.LINE_AA)
+        elif kd == "cake":
+            _rr(img, x - 130, y - 150, x + 130, y - 20, (200, 160, 245), 18); _rr(img, x - 85, y - 250, x + 85, y - 150, (230, 200, 255), 16)
+            for cx in (x - 40, x, x + 40):
+                cv2.line(img, (int(cx), int(y - 250)), (int(cx), int(y - 300)), (90, 200, 250), 10)
+                fl = 6 * math.sin(t * 13 + cx); cv2.ellipse(img, (int(cx), int(y - 312 + fl * .3)), (9, 16), 0, 0, 360, (60, 190, 255), -1, cv2.LINE_AA)
+        elif kd == "money":
+            for i_ in range(4): _rr(img, x - 90, y - 34 - i_ * 30, x + 90, y - 6 - i_ * 30, (110, 190, 110), 6)
+            if pr.get("rain", True):
+                r_ = random.Random(ep * 7 + k)
+                for j in range(26):
+                    fx = x + r_.uniform(-420, 420) + 40 * math.sin(t * 2 + j); fy = (r_.uniform(0, 1400) + t * 380) % 1500 + FLOOR - 1500
+                    ang = 30 * math.sin(t * 4 + j); pts = cv2.boxPoints(((fx, fy), (64, 32), ang)).astype(np.int32)
+                    cv2.fillConvexPoly(img, pts, (110, 190, 110), cv2.LINE_AA); cv2.polylines(img, [pts], True, INKP, 3, cv2.LINE_AA)
+        elif kd == "box":
+            _rr(img, x - 120, y - 210, x + 120, y, (90, 150, 205), 6); cv2.line(img, (int(x), int(y - 210)), (int(x), int(y)), (60, 110, 160), 10)
+        elif kd == "bag":
+            _rr(img, x - 80, y - 190, x + 80, y, col if pr.get("col") else (245, 245, 245), 10)
+            cv2.ellipse(img, (int(x), int(y - 190)), (46, 46), 0, 180, 360, INKP, 8, cv2.LINE_AA)
+            if pr.get("text"): text(img, str(pr["text"]).upper()[:6], x, y - 128, 40, col=(40, 40, 60), track=1, glow=0)
+        elif kd == "trophy":
+            cv2.ellipse(img, (int(x), int(y - 230)), (90, 100), 0, 0, 180, INKP, -1, cv2.LINE_AA); cv2.ellipse(img, (int(x), int(y - 230)), (82, 92), 0, 0, 180, (40, 200, 250), -1, cv2.LINE_AA)
+            _rr(img, x - 18, y - 140, x + 18, y - 60, (40, 200, 250), 6); _rr(img, x - 70, y - 64, x + 70, y, (40, 160, 220), 8)
+        elif kd == "balloon":
+            by = y - 520 + 14 * math.sin(t * 2 + k)
+            cv2.line(img, (int(x), int(y - 120)), (int(x + 8 * math.sin(t * 2)), int(by + 70)), INKP, 3, cv2.LINE_AA)
+            cv2.ellipse(img, (int(x), int(by)), (66, 80), 0, 0, 360, INKP, -1, cv2.LINE_AA); cv2.ellipse(img, (int(x), int(by)), (60, 74), 0, 0, 360, col, -1, cv2.LINE_AA)
+
+LOOK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "series.json"))).get("look", "painted")
+if os.environ.get("RB_LOOK"): LOOK = os.environ["RB_LOOK"]
+
+def flat_bg(img):
+    """Crisp flat cartoon background (2026-12-01): the builders' own flat shapes, a little brighter and more
+    saturated, with thin clean ink edges. No painterly smoothing, no muting."""
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
+    hsv[..., 1] = np.clip(hsv[..., 1] * 1.12 + 6, 0, 255); hsv[..., 2] = np.clip(hsv[..., 2] * 1.06 + 10, 0, 255)
+    p = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+    ed = cv2.Canny(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), 40, 110)
+    ed = cv2.dilate(ed, np.ones((2, 2), np.uint8))
+    p[ed > 0] = (p[ed > 0] * .28).astype(np.uint8)
+    g = np.ones((H, 1, 1), np.float32); g[FLOOR - 40:] = np.linspace(1, .86, H - FLOOR + 40)[:, None, None]  # light ground falloff
+    return np.clip(p * g, 0, 255).astype(np.uint8)
+
 def get_set(n):
-    k = (n, STYLE)
+    k = (n, STYLE, LOOK)
     if k not in SETS:
         back, front = BUILDERS[n]()
         if STYLE == "anime":
             back = painted(back) if n in ("harare", "bulawayo", "home", "villa") else cel(back)
-        if STYLE == "illus":
+        if STYLE == "illus" and LOOK == "flat":
+            back = flat_bg(back)
+            if front is not None:
+                f3 = flat_bg(np.ascontiguousarray(front[..., :3])); front = np.dstack([f3, front[..., 3]])
+        elif STYLE == "illus":
             back = grade_bg(storybook(back))
             if front is not None:
                 f3 = storybook(np.ascontiguousarray(front[..., :3])); front = np.dstack([f3, front[..., 3]])
@@ -648,8 +732,10 @@ def npc(i, x, y, sc, skin, shirt, pants, phase, kind="walk", dir_=1, hat=None):
     elif kind == "run":
         w = math.sin(phase * 1.6) * 42 * sc
         lf, rf, la, ra = (x + w, y - abs(w) * .2), (x - w, y - abs(w) * .2), (x - w, nk[1] + 40 * sc), (x + w, nk[1] + 40 * sc)
-    elif kind == "stand":
-        lf, rf, la, ra = (x - 15 * sc, y), (x + 15 * sc, y), (x - 26 * sc, hip[1]), (x + 26 * sc, hip[1])
+    elif kind == "stand":  # 2026-11-30: standing extras sway and gesture a little instead of freezing
+        sw = math.sin(phase * .7) * 6 * sc; gq = max(0, math.sin(phase * .45)) * 40 * sc
+        nk = (x + sw, nk[1] + abs(math.sin(phase * .7)) * 2 * sc)
+        lf, rf, la, ra = (x - 15 * sc, y), (x + 15 * sc, y), (x - 26 * sc + sw, hip[1]), (x + 26 * sc + sw, hip[1] - gq)
     elif kind == "press":
         v = (math.sin(phase) + 1) / 2 * 42 * sc
         lf, rf, la, ra = (x - 22 * sc, y), (x + 22 * sc, y), (x - 42 * sc, nk[1] - 34 * sc - v), (x + 42 * sc, nk[1] - 34 * sc - v)
@@ -679,7 +765,15 @@ def npc(i, x, y, sc, skin, shirt, pants, phase, kind="walk", dir_=1, hat=None):
     if kind == "squat":
         line(i, (x - 74 * sc, nk[1] + 3), (x + 74 * sc, nk[1] + 3), max(2, 5 * sc), (150, 150, 160))
         for e_ in (x - 74 * sc, x + 74 * sc): circle(i, (e_, nk[1] + 3), 14 * sc, (50, 50, 60))
-    hc = (nk[0], nk[1] - hd * 1.05); circle(i, hc, hd, skin)
+    hc = (nk[0], nk[1] - hd * 1.05)
+    v_ = int(abs(x * 7.3 + y * 3.1)) % 9  # stable per-person variety (2026-11-30)
+    hair_ = (22, 20, 26) if v_ % 3 else (40, 60, 90)
+    if hat is None and v_ in (0, 4): circle(i, (hc[0], hc[1] - hd * .35), hd * 1.28, hair_)  # afro / puff
+    circle(i, hc, hd, skin)
+    if hat is None and v_ in (1, 5, 7): cv2.ellipse(i, (int(hc[0]), int(hc[1])), (int(hd * 1.02), int(hd * 1.02)), 0, 190, 350, hair_, -1, cv2.LINE_AA)  # short hair
+    if hat is None and v_ == 2: circle(i, (hc[0] - 6 * sc * dir_, hc[1] - hd * 1.05), hd * .5, hair_)  # bun
+    if v_ in (3, 6) and kind in ("walk", "stand"):  # shoulder bag / shopping bag
+        bx_ = nk[0] - 18 * sc * dir_; rect(i, bx_ - 13 * sc, hip[1] - 26 * sc, bx_ + 13 * sc, hip[1] + 10 * sc, (40, 110, 200) if v_ == 3 else (220, 220, 225))
     if hat is not None:
         quad(i, [(hc[0] - hd, hc[1] - 4 * sc), (hc[0] - hd * .7, hc[1] - hd * 1.1), (hc[0] + hd * .7, hc[1] - hd * 1.1), (hc[0] + hd, hc[1] - 4 * sc)], hat)
     circle(i, (hc[0] + 7 * sc * dir_, hc[1] - 3 * sc), max(1.2, 2.6 * sc), (15, 15, 18))
@@ -769,18 +863,19 @@ def pun_sign(img, name, ep):
     """Running background gag: a sign whose joke changes every episode (Bob's Burgers 'store next door' style)."""
     if name in OUTDOOR_SETS:
         lines = SIGNS["outdoor"][ep % len(SIGNS["outdoor"])]
-        hw_ = max(92, max(map(len, lines)) * 9 + 26); x, y = min(905, W - 14 - hw_), FLOOR - 300  # hanging shop board, above the crowd's heads
+        hw_ = max(110, max(map(len, lines)) * 12 + 30); x, y = min(905, W - 14 - hw_), FLOOR - 300  # hanging shop board, above the crowd's heads
         cv2.line(img, (x - 50, y - 210), (x - 50, y - 250), (50, 40, 34), 5, cv2.LINE_AA)
         cv2.line(img, (x + 50, y - 210), (x + 50, y - 250), (50, 40, 34), 5, cv2.LINE_AA)
         rect(img, x - hw_, y - 212, x + hw_, y, (70, 52, 40)); rect(img, x - hw_ + 8, y - 204, x + hw_ - 8, y - 8, (48, 58, 52))
         for i, l in enumerate(lines):
-            text(img, l, x, y - 196 + i * 52, 23, col=(235, 240, 238), track=0, glow=0)
+            text(img, l, x, y - 198 + i * 56, 30, col=(250, 252, 250), track=0, glow=0)
     else:
         lines = SIGNS["indoor"][ep % len(SIGNS["indoor"])]
         x, y = 905, FLOOR - 640
-        rect(img, x - 82, y - 6, x + 82, y + 170, (40, 40, 48)); rect(img, x - 76, y, x + 76, y + 164, (225, 238, 245))
+        hw_ = max(90, max(map(len, lines)) * 11 + 24); x = min(905, W - 14 - hw_)
+        rect(img, x - hw_ - 6, y - 6, x + hw_ + 6, y + 184, (40, 40, 48)); rect(img, x - hw_, y, x + hw_, y + 178, (225, 238, 245))
         for i, l in enumerate(lines):
-            text(img, l, x, y + 16 + i * 48, 22, col=(40, 40, 60), track=1, glow=0)
+            text(img, l, x, y + 14 + i * 54, 28, col=(30, 30, 50), track=1, glow=0)
 
 # Regulars: the same background people in the same places every episode (Simpsons-style), ready to be promoted later
 REGULARS = {
@@ -831,6 +926,16 @@ def glowup(who, base_):
         L["top"], L["pants"] = r_.choice(CLOTH), r_.choice(CLOTH)
     return L
 
+# talking gestures (2026-11-30), hand targets relative to the neck; one per line, rotated so lines differ
+GESTURES = [
+    {"hF": (122, 18)},                        # point at the listener
+    {"hF": (96, 70), "hB": (-60, 74)},        # open palms / shrug
+    {"hF": (22, 34)},                         # hand on chest
+    {"hF": (78, -80)},                        # hand raised
+    {"hF": (92, -6)},                         # counting / making a point
+    {"hF": (88, 62)},                         # explaining low
+]
+
 def draw_char(canvas, c, t, speaking, shot_t, mouth=False):
     L = glowup(c["who"], CAST[c["who"]])
     if STYLE == "anime": L["anime"] = True
@@ -848,7 +953,57 @@ def draw_char(canvas, c, t, speaking, shot_t, mouth=False):
         v = (math.sin(shot_t * 4) + 1) / 2; P["hF"] = (56 - 8 * v, -190 - 130 * v)
     if pose == "game":
         j = math.sin(shot_t * 19) * 5; P["hF"] = (P["hF"][0] + j, P["hF"][1]); P["hB"] = (P["hB"][0] - j, P["hB"][1])
-    if speaking:
+    mo = None
+    if STYLE == "illus":
+        ph0 = hash_str(c["who"]) % 7
+        sw_ = 0 if (c.get("react") == "freeze" and 0 <= t - c.get("_rt", -99) < 1.4) else math.sin(t * 1.3 + ph0) * 5  # idle sway (frozen in a 'freeze' reaction)
+        P["neck"] = (P["neck"][0] + sw_ * .6, P["neck"][1]); P["head"] = (P["head"][0] + sw_, P["head"][1])
+        # hair/hat follow-through: trails the head's sway, walk bob and talking bob by a few frames
+        hlx = -math.cos(t * 1.3 + ph0) * 3.5
+        hly = (-math.cos(shot_t * 22) * 5 if pose == "walk" else 0) - (math.cos(shot_t * 10) * 2 if speaking else 0)
+        c["_hlag"] = (hlx, hly)
+        if pose == "walk":
+            P = dict(P); w2 = math.sin(shot_t * 7) * 34  # slower, shorter stride: reads as a real walk, not skating
+            P["fF"] = (w2, 0); P["fB"] = (-w2, 0); P["hF"] = (-w2 * .6, -176); P["hB"] = (w2 * .6, -176)
+            bob = abs(math.sin(shot_t * 7)) * 12
+            for k_ in ("hip", "neck", "head"): P[k_] = (P[k_][0], POSES["stand"][k_][1] - bob)  # step bob
+        mo = float(mouth) if not isinstance(mouth, bool) else (1.0 if mouth else 0.0)
+        mo = clamp((mo - .03) / .16) if speaking else 0.0
+        ls = c.get("_ls")
+        act = c.get("act"); rx_ = c.get("react"); rt_ = t - c.get("_rt", -99)
+        if act and pose in ("stand", "sit", "seat", "seat2") and not c.get("_nogest"):
+            # signature body poses (2026-12-01), held until changed: hands relative to the neck / hip
+            n_, h_ = P["neck"], P["hip"]; w_ = math.sin(t * 9)
+            A_ = {"hips": {"hF": (h_[0] + 46, h_[1] - 12), "hB": (h_[0] - 46, h_[1] - 12)},
+                  "cross": {"hF": (n_[0] - 8, n_[1] + 66), "hB": (n_[0] + 24, n_[1] + 60)},
+                  "flex": {"hF": (n_[0] + 78, n_[1] - 46), "hB": (n_[0] - 78, n_[1] - 46)},
+                  "facepalm": {"hF": (P["head"][0] + 18, P["head"][1] + 4)},
+                  "clap": {"hF": (n_[0] + 44 + 16 * w_, n_[1] + 52), "hB": (n_[0] + 30 - 16 * w_, n_[1] + 54)},
+                  "shrug": {"hF": (n_[0] + 96, n_[1] + 34), "hB": (n_[0] - 96, n_[1] + 34)},
+                  "point": {"hF": (n_[0] + 132, n_[1] + 14)}}.get(act, {})
+            for hk_, v_ in A_.items(): P[hk_] = v_
+            if act == "shrug": P["head"] = (P["head"][0], P["head"][1] + 8)
+        if rx_ and 0 <= rt_ < 1.4:  # reactions to situations (2026-12-01)
+            if rx_ == "take":  # double take: glance, back, then a hard snap
+                k_ = 18 if .08 < rt_ < .22 else (34 if .45 < rt_ < .75 else 0)
+                P["head"] = (P["head"][0] + k_, P["head"][1] - (10 if k_ > 20 else 0))
+            elif rx_ == "laugh":  # laughing fit: fast head shake, hands on belly
+                P["head"] = (P["head"][0] + math.sin(t * 60) * 4, P["head"][1] + abs(math.sin(t * 18)) * 8)
+                P["hF"] = (P["hip"][0] + 30, P["hip"][1] - 60); P["hB"] = (P["hip"][0] - 10, P["hip"][1] - 56)
+            elif rx_ == "jawdrop": P["head"] = (P["head"][0] - 6, P["head"][1] - 14 * ease(rt_ / .15))
+        if act or (rx_ in ("take", "laugh", "jawdrop", "freeze") and 0 <= rt_ < 1.4): pass
+        elif speaking and ls is not None and pose in ("stand", "sit", "seat", "seat2") and not c.get("_nogest"):
+            G = GESTURES[(hash_str(c["who"]) + int(c.get("_li", 0))) % len(GESTURES)]
+            g = ease(clamp((ls - .06) / .24)); ant = .5 * math.sin(clamp(ls / .12) * math.pi)  # small wind-up first
+            for hk_, (dx_, dy_) in G.items():
+                tx_, ty_ = P["neck"][0] + dx_, P["neck"][1] + dy_ - mo * 18  # hand bounces with the voice
+                bx_, by_ = P[hk_]
+                P[hk_] = (bx_ + (tx_ - bx_) * g, by_ + (ty_ - by_) * g + ant * 14)
+            P["head"] = (P["head"][0] + 6 * g, P["head"][1] + math.sin(shot_t * 10) * 3 * mo)  # lean into the line
+            c["_hlag"] = (c["_hlag"][0] - 7 * (1 - g) * (ls < .5), c["_hlag"][1])  # hair trails the lean-in
+        elif not speaking and c.get("_listen"):
+            P["head"] = (P["head"][0], P["head"][1] + max(0, math.sin(t * 3.1 + ph0)) * 5)  # listener nods
+    elif speaking:
         b = math.sin(shot_t * 10)
         P["head"] = (P["head"][0], P["head"][1] + b * 4)
         if pose == "stand":
@@ -857,14 +1012,18 @@ def draw_char(canvas, c, t, speaking, shot_t, mouth=False):
     patch = np.zeros((ph, pw, 3), np.uint8)
     ox, fy = pw // 2, ph - 30
     m = c.get("mood", "neutral")
-    if speaking:
+    if STYLE == "illus" and c.get("react") == "jawdrop" and 0 <= t - c.get("_rt", -99) < 1.4: m = "shock"; mo = 1.0
+    if speaking and STYLE != "illus":
         m = "shock" if mouth else "neutral"
     if c.get("prop") == "table":  # cafe table under a sitting character (Paris terrace)
         ty = int(fy + P["hip"][1] * Z * L.get("scale", 1) + 18)
         rect(patch, ox - 12, ty, ox + 12, fy - 6, (95, 100, 110)); rect(patch, ox - 70, fy - 14, ox + 70, fy, (95, 100, 110))
         cv2.ellipse(patch, (ox, ty), (150, 24), 0, 0, 360, (175, 185, 195), -1, cv2.LINE_AA)
         cv2.ellipse(patch, (ox, ty), (150, 24), 0, 0, 360, (110, 115, 125), 4, cv2.LINE_AA)
-    hand = (E.fig_illus if STYLE == "illus" else E.fig)(patch, Cam2(ox, fy, Z * L.get("scale", 1)), 0, 0, P, L, t, m)
+    if STYLE == "illus":
+        hand = E.fig_illus(patch, Cam2(ox, fy, Z * L.get("scale", 1)), 0, 0, P, L, t, m, mo=mo, look=c.get("_look", (0.0, 0.0)), hlag=c.get("_hlag", (0.0, 0.0)))
+    else:
+        hand = E.fig(patch, Cam2(ox, fy, Z * L.get("scale", 1)), 0, 0, P, L, t, m)
     if pose == "lift":
         hy_ = int(hand[1]); bx0 = int(ox - 240); bx1 = int(ox + 240)
         cv2.line(patch, (bx0, hy_), (bx1, hy_), (150, 150, 158), 11, cv2.LINE_AA)
@@ -895,6 +1054,9 @@ def draw_char(canvas, c, t, speaking, shot_t, mouth=False):
     g = cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY).astype(np.float32)
     a = np.clip(g / 12, 0, 1)[..., None]
     x0 = int(c["x"] - ox); y0 = int(FLOOR - fy)
+    lsj = c.get("_ls")
+    if STYLE == "illus" and c.get("mood") in ("shock", "scared") and lsj is not None and lsj < .7:
+        x0 += int(math.sin(t * 95) * 4 * (1 - lsj / .7))  # shiver on a shock line
     xa, xb = max(0, x0), min(W, x0 + pw); ya, yb = max(0, y0), min(H, y0 + ph)
     if c.get("_alpha", 1) <= 0: return
     if STYLE == "illus":
@@ -911,6 +1073,14 @@ def draw_char(canvas, c, t, speaking, shot_t, mouth=False):
     al = a[ya - y0:yb - y0, xa - x0:xb - x0]
     canvas[ya:yb, xa:xb] = np.clip(sub * (1 - al) + pa * al, 0, 255).astype(np.uint8)
     mood_ = c.get("mood", "neutral")
+    if STYLE == "illus" and (c.get("react") == "cry" or mood_ == "cry"):  # tears streaming
+        zz = Z * L.get("scale", 1); d_ = 1 if c["face"] == "r" else -1
+        hx = c["x"] + P["head"][0] * zz * d_; hy = FLOOR - 30 + P["head"][1] * zz
+        for k_, ex_ in enumerate((8, 36)):
+            x_ = hx + (ex_ + 4) * 1.22 * zz * d_; y0_ = hy - 30 * zz
+            for j in range(4):
+                yy_ = y0_ + ((t * 160 + j * 22 + k_ * 11) % 90) * zz
+                circle(canvas, (x_ + (j % 2) * 3 * zz, yy_), 5 * zz, (240, 200, 120))
     if STYLE in ("anime", "illus") and mood_ in ("shock", "angry", "happy", "smug"):
         zz = Z * L.get("scale", 1); d_ = 1 if c["face"] == "r" else -1
         hx = c["x"] + P["head"][0] * zz * d_; hy = FLOOR - 30 + P["head"][1] * zz
@@ -1026,14 +1196,21 @@ class Show:
         F.FONT = HERE + ("/assets/fonts/Bangers-Regular.ttf" if anime else "/assets/fonts/Fredoka-Bold.ttf") if STYLE != "classic" else "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
         F.PROP = F.STROKE = STYLE != "classic"; F.text_patch.cache_clear()
         t = 0; s.tl = []; s.ev = []; s.info = {}; s.sp = []
+        s.stat_ev = [(0.0, list(s.e.get("status") or []))]  # live status bar: (time, chips)
+        s.drops = []  # music cuts (start time) for twists
         for sh in s.e["shots"]:
-            a = t; lines = []
+            a = t; lines = []; rw = None
+            if sh.get("rewind") and s.tl:  # VHS rewind into this shot (replays the previous shot backwards)
+                rw = (t, t + .7); t += .7
             for ln in sh["lines"]:
                 # silent beat (silent episodes): {"beat": seconds} shows the text as an on-screen action caption, no voice
                 bt = ln[2].get("beat") if len(ln) > 2 and isinstance(ln[2], dict) else None
                 x = np.zeros(int(float(bt) * 44100), np.float32) if bt else V.say(ln[0], ln[1]); au = len(x) / 44100
                 d = au + .16; s.info[t] = (au, V.envelope(x))
                 if not bt: s.sp.append((t + .08, x))
+                o_ = ln[2] if len(ln) > 2 and isinstance(ln[2], dict) else {}
+                if o_.get("status") is not None: s.stat_ev.append((t, list(o_["status"])))
+                if o_.get("drop"): s.drops.append(t)
                 lines.append((t, t + d, ln)); t += d
             card = end = None
             if sh.get("card"):
@@ -1045,7 +1222,7 @@ class Show:
                 d = max(1.3, (len(x) + len(y)) / 44100 + .25)
                 if s.e.get("vote"): d += 1.3  # on-screen vote: time to read the options
                 end = (t, t + d); t += d
-            s.tl.append(dict(a=a, b=t, sh=sh, lines=lines, card=card, end=end))
+            s.tl.append(dict(a=a, b=t, sh=sh, lines=lines, card=card, end=end, rw=rw))
         if s.e.get("promo"):
             x = V.say("cenzo", "NEED A VIDEO LIKE THIS FOR YOUR BUSINESS? MESSAGE ME. WE MAKE THEM.")
             s.sp.append((t + .25, x)); d = max(4.5, len(x) / 44100 + 1.0)
@@ -1057,7 +1234,9 @@ class Show:
         s.D = t + .15
         # free edit layer (fx.py): colour grade, grain, transitions, animated captions, extra SFX
         s.fx = ep >= S.get("fx_from", 10 ** 9) and STYLE == "illus"
-        s.cuts = [(x["a"], X.kind_for(k)) for k, x in enumerate(s.tl) if k and not x["sh"].get("loop")]
+        # cinematic 2.5D layer (cine.py): parallax, depth of field, rim light, tilt, atmosphere
+        s.cine = s.fx and (ep >= S.get("cine_from", 10 ** 9) or os.environ.get("RB_CINE") == "1")
+        s.cuts = [(x["a"], "zoom" if x["sh"].get("loop") else ("glitch" if x["sh"].get("mystery") else X.kind_for(k))) for k, x in enumerate(s.tl) if k]  # loop back in with a zoom
 
     def shot_at(s, t):
         for x in s.tl:
@@ -1070,6 +1249,16 @@ class Show:
         divider and a label on each side; captions run across the bottom as usual. Rule card, end card and the
         hook frame stay full-screen."""
         x = s.shot_at(t); sh = x["sh"]; sp = sh.get("split")
+        rw = x.get("rw")
+        if rw and rw[0] <= t < rw[1] and not getattr(s, "_inner", False):
+            k_ = s.tl.index(x); pv_ = s.tl[k_ - 1]; p_ = (t - rw[0]) / (rw[1] - rw[0])
+            tp = pv_["b"] - .05 - (p_ ** 1.6) * max(.1, pv_["b"] - pv_["a"] - .1)  # previous shot, backwards, speeding up
+            s._inner = True
+            try: img = s.frame(tp)
+            finally: s._inner = False
+            img = X.vhs(img, t, s.n)
+            text(img, "<< REWIND", 505, 820, 96, track=6, glow=.3)
+            return X.grain(img, t) if getattr(s, "fx", False) and LOOK != "flat" else img
         if (sp and len(sh.get("cast", [])) >= 2 and STYLE == "illus" and not getattr(s, "_inner", False)
                 and not (x["card"] and x["card"][0] <= t) and not (x["end"] and x["end"][0] <= t)
                 and not (s.e.get("hook") and t < 2.2) and not sh.get("loop")):
@@ -1084,15 +1273,13 @@ class Show:
                 lt = str(lb).upper()[:12]; cx_ = hw // 2 + i_ * hw; lw = int(len(lt) * 26 + 40)
                 cv2.rectangle(img, (cx_ - lw // 2, 340), (cx_ + lw // 2, 404), colr, -1)
                 text(img, lt, cx_, 340, 40, track=3, glow=0)
-            tag = img[252:312, 150:860].astype(np.float32); img[252:312, 150:860] = (tag * .35).astype(np.uint8)
-            text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
             cur = None
             for a, b, ln in x["lines"]:
                 if a <= t < b: cur = (a, b, ln)
             if cur: s.words(img, cur, t)
             if getattr(s, "fx", False): img = X.transition(img, t, s.cuts)
             img = s.rewatch_layer(img, t)
-            if getattr(s, "fx", False): img = X.grain(img, t)
+            if getattr(s, "fx", False) and LOOK != "flat": img = X.grain(img, t)
             return img
         return s._frame(t)
 
@@ -1102,16 +1289,21 @@ class Show:
         cur = None
         for a, b, ln in x["lines"]:
             if a <= t < b: cur = (a, b, ln)
+        vo_ = cur if (cur and cur[2][0] not in {c_["who"] for c_ in sh["cast"]}) else None  # narration (voice-over) line
+        if vo_: cur = None
         # poses change as lines land
         cast = {c["who"]: dict(c) for c in sh["cast"]}
         for a, b, ln in x["lines"]:
             if a <= t and len(ln) > 2:
-                cast[ln[0]].update(ln[2])
+                who_ = ln[0] if ln[0] in cast else ln[2].get("on")
+                if who_ in cast:
+                    cast[who_].update({k_: v_ for k_, v_ in ln[2].items() if k_ != "on"})
+                    if ln[2].get("react"): cast[who_]["_rt"] = a + ln[2].get("react_at", 0)
         REACT.clear()
         if cur and cur[2][0] in cast:
             md0 = (cur[2][2].get("mood") if len(cur[2]) > 2 else None) or cast[cur[2][0]].get("mood")
             if md0 in ("shock", "angry"): REACT.update(t=cur[0], x=cast[cur[2][0]]["x"])
-            cast[cur[2][0]]["_ls"] = t - cur[0]
+            cast[cur[2][0]]["_ls"] = t - cur[0]; cast[cur[2][0]]["_li"] = int(cur[0] * 10)
             cast[cur[2][0]]["_md"] = (cur[2][2].get("mood") if len(cur[2]) > 2 else None)
         img = back.copy()
         closeup_ = STYLE == "illus" and cur is not None and not (x["card"] and x["card"][0] <= t)
@@ -1127,21 +1319,47 @@ class Show:
                 img[m > 0] = lay[m > 0]; img[ring > 0] = (16, 14, 20)
             else:
                 extras(img, sh, t, s.n)
+        draw_props(img, sh, t, s.n)
+        if sh.get("night") and STYLE == "illus":  # night scene (2026-12-01): cold dark set, warm pool of light on the cast
+            f_ = img.astype(np.float32) * np.array((.62, .42, .36), np.float32)
+            cx_ = np.mean([c_["x"] for c_ in sh["cast"]]) if sh["cast"] else W / 2
+            yy_, xx_ = np.mgrid[0:H, 0:W].astype(np.float32)
+            pool = np.exp(-(((xx_ - cx_) / 430) ** 2 + ((yy_ - (FLOOR - 260)) / 560) ** 2))[..., None]
+            f_ = f_ + pool * (img.astype(np.float32) * np.array((.55, .85, 1.25), np.float32) - f_) * .85
+            img = np.clip(f_, 0, 255).astype(np.uint8)
+        cine_ = getattr(s, "cine", False) and not sh.get("promo")
+        if cine_:
+            bg0 = img.copy()  # background layer (set, sign, crowd) before the leads are drawn
         spk = cur[2][0] if cur else None
         order = list(cast.values())
+        for c in order:  # eye-lines: look at the speaker (or the nearest other person); glance away now and then
+            others = [o_ for o_ in order if o_ is not c]
+            tgt = cast[spk] if spk and spk in cast and spk != c["who"] else (min(others, key=lambda o_: abs(o_["x"] - c["x"])) if others else None)
+            if tgt is None: c["_look"] = (0.0, 0.0)
+            else:
+                fd = 1 if c.get("face", "r") == "r" else -1
+                lx_ = .9 if (tgt["x"] - c["x"]) * fd >= 0 else -.7
+                st_me = c.get("pose") in ("stand", "walk"); st_tg = tgt.get("pose") in ("stand", "walk")
+                ly_ = .35 if (st_me and not st_tg) else (-.35 if (st_tg and not st_me) else 0.0)
+                if ((t + hash_str(c["who"]) % 5) % 3.3) < .35 and c["who"] != spk: lx_, ly_ = -.2, -.5  # glance
+                c["_look"] = (lx_, ly_)
+            c["_listen"] = bool(spk) and c["who"] != spk
+            c["_nogest"] = c["who"] == "clyde" and sh.get("prop") in ("phone", "book")
         for c in order:
             talk = bool(cur) and c["who"] == spk and t - cur[0] < s.info[cur[0]][0] + .08
             mouth = False
             if talk:
                 env = s.info[cur[0]][1]; k = int(clamp(t - cur[0] - .08, 0, 999) * 30)
-                mouth = k < len(env) and env[k] > .045
+                mouth = float(env[k]) if k < len(env) else 0.0
             draw_char(img, c, t, talk, st, mouth)
             if c.get("label") and c["who"] == spk and not (s.e.get("hook") and t < 2.2) and not (x["card"] and x["card"][0] <= t) and not (x["end"] and x["end"][0] <= t):  # labelled concept stickman (2026-11-30): e.g. GREED, EGO, PRIDE on a red tag above the head
                 seated_ = c.get("pose") not in ("stand", "walk")
                 sc_ = glowup(c["who"], CAST[c["who"]]).get("scale", 1)
                 ly = int(FLOOR - ((480 if seated_ else 560) + 12) * Z * sc_); lx = int(c["x"])  # tag sits just above the head; lx = int(c["x"])
                 lt = str(c["label"]).upper()[:12]; lw = int(len(lt) * 30 + 44)
-                cv2.rectangle(img, (lx - lw // 2, ly), (lx + lw // 2, ly + 66), (36, 36, 210), -1)
+                myst_ = "?" in lt
+                if myst_ and int(t * FPS) % 9 < 2: lx += int(((t * 997) % 1 - .5) * 30)  # glitchy jitter for a mystery label
+                cv2.rectangle(img, (lx - lw // 2, ly), (lx + lw // 2, ly + 66), (150, 40, 130) if myst_ else (36, 36, 210), -1)
                 cv2.rectangle(img, (lx - lw // 2, ly), (lx + lw // 2, ly + 66), (250, 250, 250), 4)
                 text(img, lt, lx, ly + 2, 44, track=3, glow=0)
         if front is not None:
@@ -1177,6 +1395,12 @@ class Show:
                 dt = t - x["card"][0]; z += .2 * math.exp(-dt / .1); ty += math.sin(t * 90) * 14 * (1 - dt / .5)
         s._z = z
         M = np.array([[z, 0, (1 - z) * pv + tx], [0, z, (1 - z) * FLOOR + ty]], np.float32)
+        if STYLE == "illus" and cast:  # 2026-12-01: group framing fills the screen with the cast, not the road
+            cxs_ = [c_["x"] for c_ in cast.values()]; cx_ = (min(cxs_) + max(cxs_)) / 2
+            zz_ = clamp(1.5 - (max(cxs_) - min(cxs_)) / 1400, 1.2, 1.5) + .03 * pr; hy_ = FLOOR - 520 * Z
+            M = np.array([[zz_, 0, clamp(W / 2 - zz_ * cx_, W - zz_ * W, 0) + tx], [0, zz_, clamp(760 - zz_ * hy_, H - zz_ * H, 0) + ty]], np.float32)
+            s._z = zz_
+        wide_ = False; tilt_ = 0.0
         if focus and focus in cast:  # split-screen half: steady close-up on one character
             c_ = cast[focus]; zc = 1.62
             hy = FLOOR - (480 if c_.get("pose") not in ("stand", "walk") else 560) * Z * glowup(focus, CAST[focus]).get("scale", 1)
@@ -1192,7 +1416,8 @@ class Show:
             hy = FLOOR - (480 if seated else 560) * Z * glowup(spk, CAST[spk]).get("scale", 1)
             fxc = cast[spk]["x"]
             if wide_:  # wide two-shot: everyone in frame, breaks the face-after-face rhythm
-                zc = 1.16 + .03 * pr; fxc = sum(c_["x"] for c_ in cast.values()) / len(cast); hy += 90
+                xs_ = [c_["x"] for c_ in cast.values()]; fxc = (min(xs_) + max(xs_)) / 2
+                zc = clamp(1.5 - (max(xs_) - min(xs_)) / 1400, 1.2, 1.5) + .03 * pr; hy += 90
             ox_ = clamp(W / 2 - zc * fxc, W - zc * W, 0)
             oy_ = clamp(800 - zc * hy, H - zc * H, 0)
             dt = t - cur[0]; md_ = cast[spk].get("mood")
@@ -1202,12 +1427,21 @@ class Show:
                 zc2 = zc * (1 + .14 * k_)
                 fx_ = cast[spk]["x"]; fy_ = hy + 120
                 ox_ = clamp(ox_ - (zc2 - zc) * fx_, W - zc2 * W, 0); oy_ = clamp(oy_ - (zc2 - zc) * fy_, H - zc2 * H, 0); zc = zc2
+            if md_ in ("shock", "angry") and dt < .6:  # dutch tilt: short camera roll on shock/angry lines
+                tilt_ = 2.5 * (1 - dt / .6) ** 2 * (1 if (i_ + s.n) % 2 else -1)
             if md_ in ("shock", "angry") and dt < .3:
                 d_ = 1 - dt / .3
                 ox_ += math.sin(t * 83) * 22 * d_; oy_ += math.cos(t * 71) * 14 * d_
             M = np.array([[zc, 0, ox_], [0, zc, oy_]], np.float32); s._z = zc
-        img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
-        if getattr(s, "fx", False): img = X.grade(img)
+        s._M = M
+        if cine_:
+            close_ = bool(focus) or (STYLE == "illus" and cur is not None and not (x["card"] and x["card"][0] <= t) and not wide_)
+            walk_ = bool(cast) and all(c_.get("pose") == "walk" for c_ in cast.values())
+            dirw = (1 if next(iter(cast.values())).get("face", "r") == "r" else -1) if walk_ else 0
+            img = C.compose(img, bg0, M, sh["set"], t, close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat")
+        else:
+            img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
+        if getattr(s, "fx", False): img = X.grade(img, flat=LOOK == "flat")
         if STYLE != "illus": img = (img.astype(np.float32) * F.vignette()).astype(np.uint8)
         if STYLE == "anime": img = palette(img)
         A = (50, 190, 255)
@@ -1215,9 +1449,11 @@ class Show:
         img = (img.astype(np.float32) * shade).astype(np.uint8)
         if bare: return img
         hk = s.e.get("hook")
-        # Series tag is always visible so For You viewers know it's a numbered series
-        tag = img[252:312, 150:860].astype(np.float32); img[252:312, 150:860] = (tag * .35).astype(np.uint8)
-        text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
+        # Series tag (2026-11-30 decluttered): only on the hook frame, the loop frame and the end card, where it tells
+        # a new viewer this is a numbered series; no handle, TikTok already shows it
+        if (hk and t < 2.2) or sh.get("loop") or (x["end"] and x["end"][0] <= t):
+            tag = img[252:312, 250:760].astype(np.float32); img[252:312, 250:760] = (tag * .35).astype(np.uint8)
+            text(img, f"THE RULE BOOK  ·  EP {s.n}", 505, 250, 34, track=2, glow=.2)
         if hk and (t < 2.2 or sh.get("loop")):
             hk_a = 1 if sh.get("loop") else 1 - ease((t - 2.05) / .15)
             # 80-day countdown badge (eps 21-100 = DAY 1-80, the Collector's deadline): progress hook like 'Day 1 to Day 30'
@@ -1228,19 +1464,67 @@ class Show:
                 ov_ = img.copy(); cv2.rectangle(ov_, (505 - vw // 2, 330), (505 + vw // 2, 392), (40, 200, 255), -1)
                 img = cv2.addWeighted(ov_, .95 * hk_a, img, 1 - .95 * hk_a, 0)
                 text(img, vt, 505, 330, 38, col=(20, 20, 24), alpha=hk_a, track=2, glow=0)
+            for dz in range(9, 0, -1):  # 3D extrusion: stacked dark copies down-right
+                text(img, hk, 505 + dz, (410 if vr else 390) + dz, 108, col=(40 + dz * 4, 30 + dz * 3, 70 + dz * 6), alpha=hk_a, glow=0)
             text(img, hk, 505, 410 if vr else 390, 108, alpha=hk_a)
-        stt = s.e.get("status")  # status bar (2026-11-30): up to 3 short stakes chips under the series tag, e.g. ["68 DAYS LEFT", "PAGES 3/100"]
-        if stt and not (hk and (t < 2.2 or sh.get("loop"))) and not (x["end"] and x["end"][0] <= t) and not (x["card"] and x["card"][0] <= t):
-            chips = [str(c_).upper()[:14] for c_ in stt[:3]]; ws_ = [len(c_) * 19 + 34 for c_ in chips]
+        # live status bar (2026-11-30): up to 3 stakes chips under the series tag that can change mid-episode
+        # (line option {"status": [...]}): a changed chip pops and flashes; a chip starting with "!" is a red danger chip;
+        # in a "mystery" shot the numbers glitch to "?"
+        cur_st, chg_t, chg = [], -9.0, set()
+        for i_e, (te, ch_) in enumerate(s.stat_ev):
+            if te <= t:
+                prev_ = cur_st; cur_st = ch_
+                if i_e: chg = {j for j, c_ in enumerate(ch_) if j >= len(prev_) or prev_[j] != c_}; chg_t = te
+        if cur_st and not (hk and (t < 2.2 or sh.get("loop"))) and not (x["end"] and x["end"][0] <= t) and not (x["card"] and x["card"][0] <= t):
+            chips = []
+            for c_ in cur_st[:2]:
+                c_ = str(c_).upper(); red_ = c_.startswith("!"); c_ = c_.lstrip("!")[:14]
+                if sh.get("mystery") and int(t * 12) % 3: c_ = "".join("?" if ch.isdigit() else ch for ch in c_)
+                chips.append((c_, red_))
+            ws_ = [len(c_) * 19 + 34 for c_, _ in chips]
             gx = 505 - (sum(ws_) + 14 * (len(ws_) - 1)) // 2
-            for c_, w_ in zip(chips, ws_):
-                ov_ = img.copy(); cv2.rectangle(ov_, (gx, 326), (gx + w_, 372), (24, 22, 30), -1)
-                img = cv2.addWeighted(ov_, .78, img, .22, 0)
-                text(img, c_, gx + w_ // 2, 322, 30, col=(90, 230, 255), track=2, glow=0); gx += w_ + 14
-        if cur:
+            for j, ((c_, red_), w_) in enumerate(zip(chips, ws_)):
+                dtc = t - chg_t; pop_ = j in chg and dtc < .45
+                bgc = (40, 40, 200) if red_ or (pop_ and dtc < .25) else ((90, 30, 110) if sh.get("mystery") else (24, 22, 30))
+                sc_ = X.bounce(dtc, .3) if pop_ else 1.0
+                ov_ = img.copy(); pad = int(6 * (sc_ - 1) * 4)
+                cv2.rectangle(ov_, (gx - pad, 326 - pad), (gx + w_ + pad, 372 + pad), bgc, -1)
+                img = cv2.addWeighted(ov_, .85, img, .15, 0)
+                text(img, c_, gx + w_ // 2, 322 - pad, int(30 * sc_), col=(255, 255, 255) if red_ or pop_ else (90, 230, 255), track=2, glow=0)
+                if "%" in c_:  # progress meter: a bar fills along the chip's bottom edge
+                    try: pc_ = clamp(float("".join(ch for ch in c_.split("%")[0][-3:] if ch.isdigit())) / 100)
+                    except ValueError: pc_ = 0
+                    cv2.rectangle(img, (gx + 6, 364), (gx + w_ - 6, 370), (60, 60, 70), -1)
+                    cv2.rectangle(img, (gx + 6, 364), (gx + 6 + int((w_ - 12) * pc_), 370), (80, 220, 120), -1)
+                gx += w_ + 14
+        # callout pop-up above the speaker (line option {"callout": "LIED!"}, add "good": true for a green one)
+        if cur and len(cur[2]) > 2 and isinstance(cur[2][2], dict) and cur[2][2].get("callout") and cur[2][0] in cast and not (x["card"] and x["card"][0] <= t):
+            o_ = cur[2][2]; dtc = t - cur[0] - .15
+            if dtc > 0:
+                Mm = getattr(s, "_M", None); wx = cast[cur[2][0]]["x"]
+                sx_ = int(clamp(Mm[0, 0] * wx + Mm[0, 2], 250, 830)) if Mm is not None else 505
+                good_ = o_.get("good"); ct = str(o_["callout"]).upper()[:14]
+                sc_ = X.bounce(dtc, .25); fs_ = int((58 if len(ct) <= 9 else 46) * sc_); cw_ = int(len(ct) * fs_ * .74 + 56)
+                cy_ = 560
+                ov_ = img.copy()
+                cv2.rectangle(ov_, (sx_ - cw_ // 2, cy_), (sx_ + cw_ // 2, cy_ + int(84 * sc_)), (60, 160, 40) if good_ else (36, 36, 220), -1)
+                img = cv2.addWeighted(ov_, .95, img, .05, 0)
+                cv2.rectangle(img, (sx_ - cw_ // 2, cy_), (sx_ + cw_ // 2, cy_ + int(84 * sc_)), (250, 250, 250), 5)
+                text(img, ct, sx_, cy_ + 4, fs_, track=3, glow=0)
+        # WHAT IF shot (2026-12-01): the losing vote option played out, framed like a phone screen with a banner
+        if sh.get("whatif") and not (x["end"] and x["end"][0] <= t) and not (s.e.get("hook") and t < 2.2):
+            g_ = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); img = cv2.addWeighted(img, .6, g_, .4, 0)
+            cv2.rectangle(img, (34, 200), (W - 34, H - 260), (245, 245, 245), 14, cv2.LINE_AA)
+            ov_ = img.copy(); cv2.rectangle(ov_, (330, 404), (750, 478), (40, 200, 255), -1); img = cv2.addWeighted(ov_, .95, img, .05, 0)
+            text(img, "WHAT IF...", 540, 404, 56, col=(20, 20, 24), track=4, glow=0)
+        # mystery shot: purple light and a glitch flicker on the whole frame
+        if sh.get("mystery") and not (x["end"] and x["end"][0] <= t):
+            ov_ = np.full_like(img, (150, 40, 120)); img = cv2.addWeighted(img, .82, ov_, .18, 0)
+            if int(t * FPS) % 17 in (0, 1): img = X.glitch(img, .5, int(t * FPS))
+        if cur or vo_:
             if STYLE == "illus":
-                s.words(img, cur, t)
-                if s.has_tr(cur, t) and not (s.e.get("hook") and t < 2.2): s.subline(img, cur, t)
+                s.words(img, cur or vo_, t)
+                if cur and s.has_tr(cur, t) and not (s.e.get("hook") and t < 2.2): s.subline(img, cur, t)
             else: s.bubble(img, cur, t, cast, A)
         if STYLE == "anime" and cur and cast.get(spk, {}).get("mood") == "shock" and t - cur[0] < .7:
             img = speed_lines(img, t, .8)
@@ -1254,19 +1538,14 @@ class Show:
             text(img, sh["card"], 505, 640, 104, col=A, alpha=k)
         if x["end"] and x["end"][0] <= t:
             k = ease((t - x["end"][0]) / .2)
-            img = (img * (1 - .72 * k)).astype(np.uint8)
-            day = s.e.get("day") or (s.n - 20 if 21 <= s.n <= 100 else None)
-            if day:  # 80-day countdown badge lives here now (2026-11-30), not on the hook frame
-                bw = 280; bx = 505 - bw // 2; by = 430
-                ov_ = img.copy(); cv2.rectangle(ov_, (bx, by), (bx + bw, by + 64), (30, 40, 220), -1)
-                img = cv2.addWeighted(ov_, .9 * k, img, 1 - .9 * k, 0)
-                text(img, f"DAY {day}/80", 505, by + 2, 40, alpha=k, track=4, glow=.15)
+            img = (img * (1 - .6 * k)).astype(np.uint8)
+            # 2026-11-30: DAY N/80 badge and handle removed from the end card (the status bar carries the countdown)
             ef_ = 96 if len(sh["end"]) <= 13 else max(58, int(96 * 13 / len(sh["end"])))  # long questions shrink to fit the width
             text(img, sh["end"], 505, 540 + (96 - ef_) // 2, ef_, alpha=k, n=typed(sh["end"], t, x["end"][0] + .05, 30))
             vote = s.e.get("vote")
             if vote and t > x["end"][0] + 1.0:  # viewer vote shown on screen (TikTok polls can't be made via API)
                 kv = ease((t - x["end"][0] - 1.0) / .2); nv = len(vote[:3])
-                py0 = 800; ph = 70 + nv * 108 + 80
+                py0 = 800 + int(260 * (1 - X.bounce(t - x["end"][0] - 1.0, .35))); ph = 70 + nv * 108 + 80
                 ov_ = img.copy(); cv2.rectangle(ov_, (90, py0), (990, py0 + ph), (22, 20, 28), -1)
                 img = cv2.addWeighted(ov_, .88 * kv, img, 1 - .88 * kv, 0)
                 cv2.rectangle(img, (90, py0), (990, py0 + ph), tuple(int(c_ * kv) for c_ in A), 5)
@@ -1274,8 +1553,7 @@ class Show:
                     text(img, "%s  %s" % ("ABC"[i], o.upper()), 540, py0 + 40 + i * 108, 66, alpha=ease((t - x["end"][0] - 1.1 - .15 * i) / .2), track=2, glow=.2)
                 lets = ", ".join("ABC"[:nv][:-1]) + " OR " + "ABC"[nv - 1]
                 text(img, "COMMENT " + lets, 540, py0 + 50 + nv * 108, 46, col=A, alpha=ease((t - x["end"][0] - 1.5) / .2), track=4, glow=.2)
-            if t > x["end"][0] + 1.6:
-                text(img, S["handle"], 505, 1330, 40, alpha=.85 * ease((t - x["end"][0] - 1.6) / .2), track=5, glow=.2)
+
         if sh.get("promo"):
             k = ease(st / .2)
             img = (img * (1 - .84 * k)).astype(np.uint8)
@@ -1300,14 +1578,14 @@ class Show:
             if dd < .07: img = (img * (dd / .07)).astype(np.uint8)
         if STYLE == "illus" and not getattr(s, "_inner", False):
             img = s.rewatch_layer(img, t)
-            if getattr(s, "fx", False): img = X.grain(img, t)
+            if getattr(s, "fx", False) and LOOK != "flat": img = X.grain(img, t)
         return img
 
     def rewatch_layer(s, img, t):
         """Rewatch bait. (1) Planted punchline: 2-frame ghost flashes of the cliffhanger card early in the video,
         so a second watch reveals it was coming. (2) Secret frame: one frame at a fixed spot (frame 150 = 5.0 s)
         with a hidden message, for pause-hunters. Both are invisible at normal speed."""
-        endx = next((x for x in s.tl if x["end"]), None)
+        endx = None  # 2026-11-30: ghost flashes removed; on a phone they looked like a second video bleeding through
         if endx is not None:
             for ft in (3.2, 10.4):
                 if ft <= t < ft + 2 / FPS and t < endx["end"][0] - 1:
@@ -1503,6 +1781,28 @@ class Show:
                         add(fx, x["end"][0] - 1.0, X.riser(1.0, rng), .55)
                         for j_ in range(len(x["sh"]["end"])):  # typewriter clicks while the question types on
                             if x["sh"]["end"][j_] != " ": add(fx, x["end"][0] + .05 + j_ / 30, X.click(rng), .5)
+        # 2026-11-30 edit layer sounds: music cut + BRAAM on twists and the cliffhanger, UI ticks, callout buzz/chime,
+        # tape rewind, follow-button tap
+        mg = np.ones(N, np.float32); mutes = []
+        if STYLE == "illus":
+            for i_e, (te, _) in enumerate(s.stat_ev):
+                if i_e: add(fx, te + .02, X.tick(), 1.0); add(fx, te + .09, X.tick(), .7)
+            for x in s.tl:
+                if x.get("rw"): add(fx, x["rw"][0], X.tape(x["rw"][1] - x["rw"][0], rng), 1.0)
+                for a_, b_, ln in x["lines"]:
+                    o_ = ln[2] if len(ln) > 2 and isinstance(ln[2], dict) else {}
+                    if o_.get("callout"): add(fx, a_ + .15, X.chime() if o_.get("good") else X.buzz(), .9)
+                if x["sh"].get("mystery"): add(fx, x["a"], X.braam(), 1.3); mutes.append((x["a"], x["b"]))
+                if getattr(s, "cine", False):
+                    if x["end"]: add(fx, x["end"][0], X.braam(), 1.4); mutes.append((x["end"][0], x["end"][1]))
+            for d_ in s.drops:
+                xx = s.shot_at(d_); add(fx, d_, X.braam(), 1.4); mutes.append((d_, min(xx["b"], d_ + 3.0)))
+            for a_, b_ in mutes:
+                i, j = int(a_ * sr), int(b_ * sr); f_ = int(.03 * sr)
+                mg[i:j] = 0
+                mg[max(0, i - f_):i] = np.minimum(mg[max(0, i - f_):i], np.linspace(1, 0, i - max(0, i - f_)))
+                if j < N: mg[j:j + int(.4 * sr)] = np.minimum(mg[j:j + int(.4 * sr)], np.linspace(0, 1, len(mg[j:j + int(.4 * sr)])))
+        m = m * mg
         for x in s.tl:
             if x["card"]: add(fx, x["card"][0], kick(.9), 1)
             if x["end"]: add(fx, x["end"][0], kick(1.0), 1)
@@ -1526,6 +1826,7 @@ class Show:
 from film import window, typed
 import voices as V
 import fx as X
+import cine as C
 
 def render(ep):
     s = Show(ep); b = f"{OUT}/ep{ep:03d}"

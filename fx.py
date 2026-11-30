@@ -26,12 +26,15 @@ _rng = np.random.default_rng(7)
 # soft, clumpy grain at 1/3 res: reads as film texture but stays cheap for the video encoder
 _GRAIN = [cv2.GaussianBlur(_rng.normal(0, 1, (H // 3, W // 3)).astype(np.float32), (0, 0), .7) for _ in range(4)]
 
-def grade(img):
+def grade(img, flat=False):
     """Warm grade + soft bloom on highlights + vignette. Applied to the scene before text overlays."""
     img = cv2.LUT(img, _LUT)
     # contrast/saturation nudge in HSV-free form: blend toward a slightly punchier copy
     small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     hi = cv2.threshold(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY), 200, 255, cv2.THRESH_TOZERO)[1]
+    if flat:  # crisp flat cartoon: no bloom, no vignette, just a little extra colour
+        hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32); hsv[..., 1] = np.clip(hsv[..., 1] * 1.12, 0, 255)
+        return cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
     bloom = cv2.GaussianBlur(cv2.bitwise_and(small, small, mask=(hi > 0).astype(np.uint8)), (0, 0), 6)
     bloom = cv2.resize(bloom, (W, H), interpolation=cv2.INTER_LINEAR)
     out = np.clip(img.astype(np.float32) * _VIG + bloom.astype(np.float32) * .12, 0, 255).astype(np.uint8)
@@ -49,7 +52,8 @@ def grain(img, t, amt=1.6):
 # ---------- transitions ----------
 KINDS = ("whip", "zoom", "glitch")
 def kind_for(k):
-    return KINDS[(k * 7 + 1) % 3]
+    # 2026-11-30: mostly clean hard cuts and zooms; whips sometimes; glitch only into mystery shots (set by the caller)
+    return ("cut", "zoom", "cut", "whip", "cut", "zoom")[(k * 7 + 1) % 6]
 
 def _hblur(img, n):
     n = max(1, int(n)) | 1
@@ -86,6 +90,7 @@ def transition(img, t, cuts, dur=.08):
         if -dur <= d < dur:
             side = -1 if d < 0 else 1
             p = 1 - abs(d) / dur; p = p * p * (3 - 2 * p)
+            if kind == "cut": return img
             if kind == "whip": return whip(img, p, side)
             if kind == "zoom": return zoom(img, p)
             return glitch(img, p, int(t * FPS) + i)
@@ -151,3 +156,48 @@ def zap(rng):
     f = 1800 * np.exp(-q * 14) + 120
     sq = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR))
     return (sq * np.exp(-q * 12) * .35 + rng.normal(0, .15, len(q)) * np.exp(-q * 30)).astype(np.float32)
+
+# ---------- 2026-11-30 additions: twist hit, UI ticks, callout buzz/chime, tape rewind ----------
+def braam():
+    """Deep trailer 'BRAAM' for twists and the cliffhanger: detuned low saws, distorted, slow decay."""
+    q = _q(2.2)
+    e = np.minimum(1, q / .04) * np.exp(-q * 1.6)
+    x = sum(np.sign(np.sin(2 * np.pi * f * q + ph)) * .5 + np.sin(2 * np.pi * f * q + ph)
+            for f, ph in ((55, 0), (55.6, 1.1), (82.4, 2.0), (41.2, .4)))
+    x = np.convolve(x, np.ones(18) / 18, "same")  # soften the saw edges (cheap low-pass)
+    return (np.tanh(x * 1.3) * e * .9).astype(np.float32)
+
+def tick():
+    """Short digital UI tick for a counter changing."""
+    q = _q(.05); return (np.sign(np.sin(2 * np.pi * 2400 * q)) * np.exp(-q * 120) * .35).astype(np.float32)
+
+def buzz():
+    """Error buzzer for a red callout."""
+    q = _q(.32); x = np.sign(np.sin(2 * np.pi * 140 * q)) * .5 + np.sign(np.sin(2 * np.pi * 147 * q)) * .5
+    return (x * np.minimum(1, q / .01) * np.exp(-q * 4) * .35).astype(np.float32)
+
+def chime():
+    """Success chime for a green callout (two rising bells)."""
+    a = _q(.18); b = _q(.6)
+    x = np.concatenate([np.sin(2 * np.pi * 1046 * a) * np.exp(-a * 9), np.sin(2 * np.pi * 1568 * b) * np.exp(-b * 5)])
+    return (x * .45).astype(np.float32)
+
+def tape(d=.7, rng=None):
+    """VHS rewind: fast squealing pitch sweep over hiss."""
+    q = _q(d); rng = rng or np.random.default_rng(9)
+    f = 900 + 2600 * (q / d) + 300 * np.sin(2 * np.pi * 23 * q)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + rng.normal(0, .25, len(q))
+    return (x * np.minimum(1, q / .03) * np.minimum(1, (d - q) / .05)).astype(np.float32)
+
+def vhs(img, t, seed=0):
+    """VHS rewind look: desaturated, chroma split, scanlines, tracking bands."""
+    r = np.random.default_rng(int(t * 60) + seed)
+    g = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+    out = cv2.addWeighted(img, .45, g, .55, 0)
+    out[..., 2] = np.roll(out[..., 2], 9, axis=1); out[..., 0] = np.roll(out[..., 0], -9, axis=1)
+    out[::4] = (out[::4] * .72).astype(np.uint8)
+    for _ in range(3):
+        y = int(r.integers(0, H - 60)); h = int(r.integers(14, 60))
+        out[y:y + h] = np.roll(out[y:y + h], int(r.integers(-60, 60)), axis=1)
+        out[y:y + h] = cv2.addWeighted(out[y:y + h], .7, np.full_like(out[y:y + h], 230), .3, 0)
+    return out
