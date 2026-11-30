@@ -4,11 +4,11 @@
  "title": "SLIDES AT THE FALLS",
  "lesson": "Prepare for the place, not the photo",
  "hook": "SLIDES AT\nTHE FALLS",
- "caption": "Wore the wrong shoes for the pics? Can Clyde stop: A) Solo grabs him B) The pages fly? THE RULE BOOK Ep 34 (Day 14/80). Mom posted the address on purpose. Score: SOLO 7, US 6. Send this to your Clyde. #liferules #adulting #fitcheck #stickman",
+ "caption": "Dressed for the pics, not the place? Grab your friend or the pages: A or B? THE RULE BOOK Ep 34 (Day 14/80). Clyde wore slides to a waterfall. Score: SOLO 7, US 6. Send this to your Clyde. #liferules #adulting #fitcheck #stickman",
  "secret": "MOM'S POST\nWAS BAIT\nCOMMENT 67",
  "vote": [
-  "Solo grabs him",
-  "The pages fly"
+  "Grab Clyde",
+  "Grab the pages"
  ],
  "shots": [
   {
@@ -73,7 +73,9 @@
       "mood": "happy"
      }
     ]
-   ]
+   ],
+   "prop": "phone",
+   "phone_text": "SHOW-OFF"
   },
   {
    "set": "falls",
@@ -120,7 +122,7 @@
   },
   {
    "set": "falls",
-   "end": "CAN CLYDE STOP?",
+   "end": "WHO DO YOU GRAB?",
    "crowd": 16,
    "cast": [
     {

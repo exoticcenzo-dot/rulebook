@@ -676,7 +676,8 @@
    "punchline_technique": "MISDIRECT (soft family moral -> 'Mom has caller ID')",
    "no_votes_note": "Ep 32 got 0 comments; story followed option A (tell the truth).",
    "trend": "'Me correcting myself' (trends.json fits)",
-   "new_set": "vicfalls"
+   "new_set": "vicfalls",
+   "label": "LIES: 3 (Clyde's phone)"
   },
   {
    "ep": 34,
@@ -684,19 +685,20 @@
    "time": "20:00",
    "set": "falls",
    "rule": "Dress for the place, not the post (card: 'DRESS FOR / THE PLACE, / NOT THE POST'; punchline: 'Dress for the Falls. Or you'll do one.')",
-   "cliffhanger": "Day 14/80. Mama Grace confesses the Prof made her post the party address (ep 33 vote: no votes yet, A 'Post the address' chosen for the story): the Collector is being lured to the party. On the wet rainforest path at the Falls (new set falls), Clyde does a fit check in slides 'for the drip'; Solo appears: 'Slides? On a wet bridge? Bold.' (score SOLO 7, US 6). Clyde starts sliding: 'I'm cooked.' Cenzo's rule. Clyde slides toward the railing: 'Guys... the pages are in my pock-' (cut). Ep 35 (REVELATION) opens on who stops him / where the pages go; follow ep 34's A/B vote (Solo grabs him / The pages fly).",
+   "cliffhanger": "Day 14/80. Mama Grace confesses the Prof made her post the party address (ep 33 vote: no votes yet, A 'Post the address' chosen for the story): the Collector is being lured to the party. On the wet rainforest path at the Falls (new set falls), Clyde does a fit check in slides 'for the drip'; Solo appears: 'Slides? On a wet bridge? Bold.' (score SOLO 7, US 6). Clyde starts sliding: 'I'm cooked.' Cenzo's rule. Clyde slides toward the railing: 'Guys... the pages are in my pock-' (cut). Ep 35 (REVELATION) opens on who stops him / where the pages go; follow ep 34's A/B vote (Grab Clyde / Grab the pages).",
    "structure": "slapstick fit-check gag on the Falls path (physical DANGER), Solo rivalry point",
    "cliffhanger_type": "DANGER",
    "secret": "MOM'S POST / WAS BAIT / COMMENT 67",
    "vote": [
-    "Solo grabs him",
-    "The pages fly"
+    "Grab Clyde",
+    "Grab the pages"
    ],
    "solo_score": "SOLO 7, US 6 (Solo roasts Clyde's slides)",
    "punchline_technique": "MISDIRECT/pun (Dress for the Falls. Or you'll do one.)",
    "no_votes_note": "Ep 33 not yet published when ep 34 was made; story followed option A (post the address).",
    "trend": "Fit check (#fitcheck)",
-   "new_set": "falls"
+   "new_set": "falls",
+   "label": "SHOW-OFF (Clyde's phone)"
   }
  ],
  "masterplan": {
@@ -1196,7 +1198,7 @@
    },
    {
     "id": "clyde_slides",
-    "question": "Clyde is sliding toward the Falls railing in slides with the pages in his pocket: who stops him, and do the pages survive? (ep 34 vote Solo grabs him / The pages fly)",
+    "question": "Clyde is sliding toward the Falls railing with the pages in his pocket: who and what gets saved? (ep 34 vote Grab Clyde / Grab the pages)",
     "size": "small",
     "opened": 34,
     "pays_off_by": 35,
