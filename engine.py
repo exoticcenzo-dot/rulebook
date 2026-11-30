@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Episode engine. Post N -> arc (N-1)//3, episode (N-1)%3. Arcs wrap around the bank.
 usage: engine.py still POST t1 t2.. | engine.py post POST | engine.py poster"""
-import sys, os, json, math, random, subprocess, wave
+import sys, os, math, random, subprocess, wave
 import numpy as np, cv2
 import film as F
 from film import W, H, FPS, FLOOR, BH, BW, clamp, ease, out, mix, Cam, line, circle, quad, ik, POSES, pose_mix, text, window, typed, ipt, slot
@@ -83,7 +83,7 @@ def dim(c, k=.62): return tuple(int(v * k) for v in c)
 
 def fig(img, cam, x, y, P, L, t, mood="neutral"):
     z = cam.z
-    suit = tuple(L["suit"]); ac = tuple(L["accent"]); bk = dim(suit)
+    suit = tuple(L["suit"]); ac = tuple(L["accent"])
     Wp = lambda q: cam.p(x + q[0], y + q[1])
     hip, neck = P["hip"], P["neck"]
     sh = (mix(hip[0], neck[0], .93), mix(hip[1], neck[1], .93))
@@ -589,7 +589,6 @@ def fig_illus(img, cam, x, y, P, L, t, mood="neutral"):
         else:
             _ol(img, (hc[0] - R - 2 * zh, hc[1] - 10 * zh), (hc[0] + R + 2 * zh, hc[1] - 10 * zh), 16 * zh, dk(ac, .8), o * .6)
             _oc(img, (hc[0], hc[1] - R * 1.12), 12 * zh, ac, o * .6)
-        nm = L.get("cap_text")
     elif hair == "crown":
         pts = [(-.8, -.75), (-.85, -1.5), (-.4, -1.05), (0, -1.65), (.4, -1.05), (.85, -1.5), (.8, -.75)]
         _op(img, [(hc[0] + a * R, hc[1] + b * R) for a, b in pts], (60, 200, 245), o * .7)

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """THE RULE BOOK: script-driven dialogue episodes.
 usage: show.py still EP t1 t2.. | show.py render EP"""
-import sys, os, json, math, random, subprocess, wave, textwrap
+import sys, os, json, math, random, subprocess, wave, textwrap, zlib
 import numpy as np, cv2
 import film as F
 import engine as E
-from film import W, H, FPS, clamp, ease, out, mix, line, circle, quad, text, POSES, pose_mix
+from film import W, H, FPS, clamp, ease, out, line, circle, quad, text, POSES
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = HERE + "/out"
 S = json.load(open(HERE + "/series.json")); CAST = S["characters"]
 FLOOR = 1360
@@ -693,7 +693,7 @@ LOCAL_STYLE = {"tokyo": [(30, 30, 34), (60, 60, 66), (235, 235, 240), (160, 90, 
 
 def extras(img, sh, t, ep):
     """Everyday people who belong in this place; a different crowd each episode."""
-    name = sh["set"]; shot_s = abs(hash(("x", name, ep, sh.get("card", "")))) % 100000
+    name = sh["set"]; shot_s = zlib.crc32(repr(("x", name, ep, sh.get("card", ""))).encode()) % 100000  # stable across runs (hash() is randomised per process)
     r = random.Random(ep * 97 + shot_s)
     outdoors = name in ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station", "vicfalls", "falls")
     want = sh.get("crowd", 0)
@@ -1073,7 +1073,7 @@ class Show:
         if (sp and len(sh.get("cast", [])) >= 2 and STYLE == "illus" and not getattr(s, "_inner", False)
                 and not (x["card"] and x["card"][0] <= t) and not (x["end"] and x["end"][0] <= t)
                 and not (s.e.get("hook") and t < 2.2) and not sh.get("loop")):
-            hw = W // 2; q = W // 4
+            hw = W // 2
             halves = []
             for c_ in sh["cast"][:2]:  # crop each half around where that character's face lands
                 fr = s._frame(t, focus=c_["who"], bare=True); c0 = int(clamp(s._fx - hw / 2, 0, W - hw))

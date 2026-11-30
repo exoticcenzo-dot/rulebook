@@ -1,5 +1,5 @@
 """Real character voices using the local Kokoro model. Lines are cached by hash."""
-import os, re, hashlib, wave
+import os, re, hashlib
 import numpy as np
 MODEL = "/home/claude/tts/kokoro-v1.0.onnx"; VOICES = "/home/claude/tts/voices-v1.0.bin"
 CACHE = os.path.dirname(os.path.abspath(__file__)) + "/out/tts"; os.makedirs(CACHE, exist_ok=True)
