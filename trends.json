@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-25",
+ "checked": "2026-11-30",
  "note": "Use a trend's format and joke inside the story. Life-rule lessons only from Ep 16. Do not put copyrighted songs in the video file.",
  "sources": [
   "https://newengen.com/insights/tiktok-trends/",
@@ -106,79 +106,72 @@
   "H4UNT - baldgirl"
  ],
  "joke_bank": {
-  "checked": "2026-11-25",
-  "how": "Ready jokes for eps 25-30 (Zimbabwe, the Collector chapter). Each line under 50 characters; rewrite freely.",
+  "checked": "2026-11-30",
+  "how": "Ready jokes for eps 33-40 (Victoria Falls, Mama Grace's party, chapter 4). Each line under 50 characters; rewrite freely.",
   "jokes": [
    {
-    "trend": "POV: you're the villain but...",
-    "rule": "Don't make it easy for people to use you",
+    "trend": "Me correcting myself",
+    "rule": "Family wants your time, not a title",
     "lines": [
-     "COLLECTOR (PHONE): POV: I'M THE VILLAIN",
-     "COLLECTOR: BUT CLYDE SENDS ME HIS LOCATION",
-     "COLLECTOR: ...DAILY. WITH SELFIES."
+     "MTORIRO: I'M A CEO.",
+     "MTORIRO: ...A MANAGER. AN INTERN.",
+     "MTORIRO: I SELL AIRTIME."
+    ],
+    "used_ep": 33
+   },
+   {
+    "trend": "Fit check",
+    "rule": "Dress for the place, not the post",
+    "lines": [
+     "CLYDE: FIT CHECK: SLIDES. FOR THE DRIP.",
+     "SOLO: ON A WET BRIDGE? BOLD.",
+     "CLYDE: I'M COOKED."
+    ],
+    "used_ep": 34
+   },
+   {
+    "trend": "Year wrapped (generic)",
+    "rule": "Count what you finish, not what you start",
+    "lines": [
+     "CLYDE: MY YEAR WRAPPED: 312 PLANS.",
+     "CENZO: AND HOW MANY WORKED?",
+     "CLYDE: ...TOP GENRE: EXCUSES."
     ]
    },
    {
     "trend": "Tsundere camera shy",
-    "rule": "Let people be proud of you",
+    "rule": "Let people celebrate you",
     "lines": [
-     "(SOLO TURNS AWAY FROM CLYDE'S PHONE)",
-     "(SOLO: NO. NO. ...ONE PHOTO.)",
-     "(SOLO DOES A TINY VICTORY DANCE)"
+     "(SOLO: NO PHOTOS.)",
+     "(MAMA GRACE: ONE FOR FACEBOOK.)",
+     "(SOLO DOES A TINY DANCE)"
     ]
    },
    {
-    "trend": "Everybody goes out partying except me",
-    "rule": "Your season isn't their season",
+    "trend": "You paid me no mind",
+    "rule": "Read the room before you pitch",
     "lines": [
-     "CLYDE: ALL BULAWAYO IS PARTYING.",
-     "CLYDE: AND I'M GUARDING A BOX.",
-     "CENZO: THE BOX IS WORTH MORE THAN THE PARTY."
+     "CLYDE: TRUST ME, I HAVE A PLAN.",
+     "(EVERYONE IS LOOKING AT THE FALLS)",
+     "CLYDE: ...I'LL WAIT."
     ]
    },
    {
-    "trend": "Friendsgiving / Thanksgiving",
-    "rule": "Say thank you to people, not things",
+    "trend": "Festive season / aunties",
+    "rule": "You don't owe everyone an answer",
     "lines": [
-     "CLYDE: I'M THANKFUL FOR MY WATCH.",
-     "CENZO: THE TRACKER?",
-     "CLYDE: ...AND FOR YOU GUYS. MOSTLY THE WATCH."
+     "AUNTY: WHEN ARE YOU GETTING MARRIED?",
+     "CLYDE: WHEN ARE YOU GETTING WIFI?",
+     "CENZO: BOTH ARE LOADING."
     ]
    },
    {
-    "trend": "Black Friday deals",
-    "rule": "A deal on what you don't need is still spending",
+    "trend": "Same spot, years apart",
+    "rule": "Keep the promise, even late",
     "lines": [
-     "CLYDE: 3 UMBRELLAS FOR THE PRICE OF 1!",
-     "CENZO: IT HASN'T RAINED IN 4 MONTHS.",
-     "CLYDE: SO I'M EARLY. BIG W."
-    ]
-   },
-   {
-    "trend": "What I spent in a day",
-    "rule": "Know where your money goes",
-    "lines": [
-     "CLYDE: DAY 6. BUS 2. SNACKS 3.",
-     "CLYDE: 'PREMIUM' TRACKER APP: 15.",
-     "CLYDE: I PAID TO WATCH A DOT."
-    ]
-   },
-   {
-    "trend": "He wanna pay full price",
-    "rule": "A deal on what you don't need is still spending",
-    "lines": [
-     "CLYDE: 70% OFF A TREADMILL!",
-     "CENZO: YOU HAVE NO ROOM.",
-     "CLYDE: IT'S A COAT RACK. AT FULL PRICE ENERGY."
-    ]
-   },
-   {
-    "trend": "POV: you're the villain but...",
-    "rule": "Don't brag before it's done",
-    "lines": [
-     "COLLECTOR (PHONE): POV: I ALREADY WON—",
-     "(CALL DROPS)",
-     "CLYDE: ZESA SAID NO."
+     "GRACE: HE TOOK THIS PHOTO HERE IN 1998.",
+     "CLYDE: SAME SPOT. SAME BUCKET HAT?",
+     "CENZO: ...WAIT."
     ]
    }
   ]
@@ -864,6 +857,54 @@
    "I was just a normal girl (SZA song)",
    "GTA 6 loading screen (copyrighted game)",
    "Last Christmas edit (copyrighted song)"
+  ]
+ },
+ "weekly_2026_11_30": {
+  "sources": [
+   "https://www.socialpilot.co/blog/tiktok-trends"
+  ],
+  "formats": [
+   {
+    "name": "Me correcting myself",
+    "how": "Big claim, then smaller and smaller corrections",
+    "fit": "Used ep 33: Mtoriro CEO -> intern -> airtime seller."
+   },
+   {
+    "name": "Fit check (evergreen)",
+    "how": "Show off an outfit to camera",
+    "fit": "Used ep 34: Clyde's slides at the Falls; also December party outfits vs aunties."
+   },
+   {
+    "name": "Tsundere 'camera shy' (original sound)",
+    "how": "Someone refuses, then gives in and dances",
+    "fit": "Solo refuses a photo at the party, then does a tiny dance. Never use the audio."
+   },
+   {
+    "name": "'You paid me no mind' (original sound)",
+    "how": "Being ignored moment",
+    "fit": "Clyde explaining his plan while everyone watches the Falls; spoken as our own line, no audio."
+   },
+   {
+    "name": "Same spot, years apart",
+    "how": "Recreate an old photo in the same place",
+    "fit": "The Prof's old photo at the Falls vs the crew today (clue). Do NOT use the Pink Floyd audio."
+   },
+   {
+    "name": "Year-in-review / 'wrapped' recaps (early December, generic)",
+    "how": "Your year in stats",
+    "fit": "Clyde's 'year wrapped': 312 plans, 0 worked. No brand names."
+   },
+   {
+    "name": "Festive season begins (December)",
+    "how": "Holiday prep, family visits",
+    "fit": "December at home: aunties, party pressure, broke January."
+   }
+  ],
+  "skipped": [
+   "My Moon My Man (Finneas song)",
+   "Same Spot Years Apart audio (Pink Floyd 'Time')",
+   "You're Under Arrest (ILLIT song)",
+   "All I Want for Christmas Is You (Mariah Carey song)"
   ]
  }
 }

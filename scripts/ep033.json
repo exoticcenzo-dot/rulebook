@@ -1,0 +1,177 @@
+{
+ "ep": 33,
+ "chapter": "THE PROF'S TRAIL",
+ "title": "I'M NOT A CEO",
+ "lesson": "Family wants your time, not a fake title",
+ "hook": "HE'S NOT\nA CEO",
+ "caption": "Lied to your mom about your job? What did the Prof ask her to do: A) Post the address B) Hide a page? THE RULE BOOK Ep 33 (Day 13/80). Mtoriro came clean... Mom already knew. #family #honesty #meme #stickman",
+ "secret": "MOM KNEW\nTHE PLAN\nCOMMENT 68",
+ "vote": [
+  "Post the address",
+  "Hide a page"
+ ],
+ "shots": [
+  {
+   "set": "vicfalls",
+   "cast": [
+    {
+     "who": "nia",
+     "x": 300,
+     "pose": "walk",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "grace",
+     "x": 740,
+     "pose": "stand",
+     "face": "l",
+     "mood": "angry"
+    }
+   ],
+   "lines": [
+    [
+     "nia",
+     "MOM, I LIED. I'M NOT A CEO.",
+     {
+      "mood": "shock"
+     }
+    ],
+    [
+     "grace",
+     "WHO PAYS FOR MY PARTY?!",
+     {
+      "mood": "angry"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "cast": [
+    {
+     "who": "nia",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    },
+    {
+     "who": "clyde",
+     "x": 740,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smug"
+    }
+   ],
+   "lines": [
+    [
+     "nia",
+     "OKAY... I'M AN INTERN. NO CAP."
+    ],
+    [
+     "nia",
+     "FINE. I SELL AIRTIME.",
+     {
+      "mood": "shock"
+     }
+    ],
+    [
+     "clyde",
+     "LOWKEY CEO OF THE CORNER."
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "cast": [
+    {
+     "who": "grace",
+     "x": 520,
+     "pose": "stand",
+     "face": "l",
+     "mood": "happy"
+    }
+   ],
+   "lines": [
+    [
+     "grace",
+     "I KNOW. CEOS CALL THEIR MOMS.",
+     {
+      "mood": "happy"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "card": "MOM WANTS\nA CALL,\nNOT A CEO",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smug"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "DROP THE CEO ACT. MOM HAS CALLER ID.",
+     {
+      "mood": "happy"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "end": "WHAT DID HE ASK?",
+   "cast": [
+    {
+     "who": "grace",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    },
+    {
+     "who": "nia",
+     "x": 740,
+     "pose": "stand",
+     "face": "l",
+     "mood": "shock"
+    }
+   ],
+   "lines": [
+    [
+     "grace",
+     "MY TURN. YOUR UNCLE ASKED ME TO-",
+     {
+      "mood": "focus"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "happy"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "SAY IT, MTORIRO..."
+    ]
+   ]
+  }
+ ]
+}

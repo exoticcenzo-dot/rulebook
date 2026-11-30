@@ -491,6 +491,66 @@ def auction():
 
 BUILDERS["auction"] = auction
 
+def baobab(i, x, sc=1.0):
+    trunk = (70, 96, 120)
+    quad(i, [(x - 70 * sc, FLOOR - 20), (x + 70 * sc, FLOOR - 20), (x + 46 * sc, FLOOR - 420 * sc), (x - 46 * sc, FLOOR - 420 * sc)], trunk)
+    for a in (-60, -25, 10, 45, 80):
+        ex = x + int(150 * sc * math.sin(math.radians(a))); ey = FLOOR - int((470 + 60 * math.cos(math.radians(a))) * sc)
+        cv2.line(i, (int(x), int(FLOOR - 400 * sc)), (ex, ey), trunk, max(4, int(18 * sc)), cv2.LINE_AA)
+        cv2.ellipse(i, (ex, ey - int(10 * sc)), (int(46 * sc), int(22 * sc)), 0, 0, 360, (70, 130, 80), -1, cv2.LINE_AA)
+
+def mist(i, cx, top, w, seed=3):
+    r = random.Random(seed); ov = i.copy()
+    for _ in range(40):
+        cv2.circle(ov, (cx + r.randint(-w, w), top + r.randint(-40, 260)), r.randint(50, 120), (245, 245, 242), -1, cv2.LINE_AA)
+    cv2.addWeighted(ov, .55, i, .45, 0, i)
+
+def vicfalls():
+    """Victoria Falls town (Ep 33): station sign, curio stalls with wooden carvings, a baobab, and the
+    spray of the Falls rising over the trees in the distance ('the smoke that thunders')."""
+    i = base((215, 170, 120), (170, 215, 240))
+    for k in range(-1, 12): cv2.ellipse(i, (k * 100, 820), (90, 60), 0, 180, 360, (60, 120, 70), -1, cv2.LINE_AA)
+    rect(i, 0, 810, W, 900, (60, 120, 70))
+    mist(i, 640, 380, 200, 7)
+    label(i, "MOSI-OA-TUNYA", 520, 760, .7, (255, 255, 255))
+    rect(i, 300, 850, 700, 935, (40, 70, 40)); rect(i, 310, 860, 690, 925, (235, 235, 230))
+    label(i, "VICTORIA FALLS", 340, 910, 1.0, (40, 60, 40))
+    x = -10
+    for n_, w, c, a in (("CURIOS", 270, (110, 160, 205), (40, 90, 170)), ("CRAFT MARKET", 340, (150, 190, 215), (40, 140, 60)), ("SAFARI TOURS", 320, (130, 170, 190), (40, 60, 180)), ("SNACKS", 200, (160, 200, 170), (30, 140, 230))):
+        shopfront(i, x, w, FLOOR - 400, c, n_, a); x += w
+    for k in range(7):  # carved animals on the curio table
+        cx = 40 + k * 34; rect(i, cx, FLOOR - 120, cx + 22, FLOOR - 60, (50, 80, 110)); circle(i, (cx + 11, FLOOR - 128), 12, (50, 80, 110))
+    rect(i, 20, FLOOR - 60, 290, FLOOR - 40, (40, 70, 100))
+    baobab(i, 980, .9)
+    road(i, (90, 120, 150))
+    return i, None
+
+def falls():
+    """Victoria Falls rainforest path (Ep 34): a wall of falling water across the gorge, spray, a rainbow,
+    wet green rainforest and the slippery viewpoint railing in front ('NO RUNNING ON THE BRIDGE')."""
+    i = base((200, 185, 160), (215, 225, 230))
+    rect(i, 0, 380, W, 520, (70, 110, 80))  # far lip of the gorge
+    rect(i, 0, 520, W, 1040, (225, 212, 200))
+    r = random.Random(34)
+    for _ in range(260):  # falling water streaks
+        x = r.randint(0, W); y = r.randint(520, 980); cv2.line(i, (x, y), (x + r.randint(-3, 3), y + r.randint(60, 200)), r.choice(((250, 250, 248), (215, 200, 185), (235, 225, 210))), r.choice((6, 8, 10)), cv2.LINE_AA)
+    for x in range(0, W, 60): cv2.line(i, (x, 520), (x, 1040), (205, 205, 200), 2)
+    mist(i, 540, 900, 560, 34)
+    for k, c in enumerate(((60, 60, 230), (40, 160, 245), (60, 230, 245), (80, 200, 80), (220, 140, 60), (200, 70, 120))):
+        cv2.ellipse(i, (760, 1120), (380 - k * 14, 380 - k * 14), 0, 200, 300, c, 10, cv2.LINE_AA)
+    for tx in (60, 1030):
+        cv2.line(i, (tx, FLOOR), (tx, 600), (40, 60, 70), 26)
+        for k in range(7): cv2.ellipse(i, (tx + r.randint(-70, 70), 560 + k * 70), (120, 50), r.randint(-20, 20), 0, 360, (50 + r.randint(0, 30), 120 + r.randint(0, 30), 60), -1, cv2.LINE_AA)
+    rect(i, 0, FLOOR - 26, W, H, (80, 110, 90))
+    for k in range(30): cv2.ellipse(i, (r.randint(0, W), r.randint(FLOOR + 10, H - 40)), (r.randint(30, 80), 8), 0, 0, 360, (150, 170, 175), -1, cv2.LINE_AA)  # puddles
+    for x in range(-10, W, 130): rect(i, x, FLOOR - 220, x + 14, FLOOR - 20, (40, 70, 110))  # railing posts
+    rect(i, 0, FLOOR - 226, W, FLOOR - 206, (40, 70, 110)); rect(i, 0, FLOOR - 140, W, FLOOR - 128, (40, 70, 110))
+    rect(i, 60, FLOOR - 330, 72, FLOOR - 226, (40, 70, 110)); label(i, "SLIPPERY WHEN WET", 40, FLOOR - 300, .7, (255, 255, 255), (40, 60, 40))
+    return i, None
+
+BUILDERS["vicfalls"] = vicfalls
+BUILDERS["falls"] = falls
+
 def grade_bg(img):
     """Push backgrounds back so the white-headed cast pops (WCAG-style 3:1 separation):
     mute saturation, lower value, and darken the ground band where captions and TikTok UI sit."""
@@ -635,10 +695,10 @@ def extras(img, sh, t, ep):
     """Everyday people who belong in this place; a different crowd each episode."""
     name = sh["set"]; shot_s = abs(hash(("x", name, ep, sh.get("card", "")))) % 100000
     r = random.Random(ep * 97 + shot_s)
-    outdoors = name in ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station")
+    outdoors = name in ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station", "vicfalls", "falls")
     want = sh.get("crowd", 0)
     style = LOCAL_STYLE.get(name, CLOTH)
-    pick = lambda: (r.choice(SKIN if name in ("harare", "bulawayo", "alley", "station", "bulawayo_station") else SKIN + SKIN[3:]), r.choice(style), r.choice(CLOTH[5:8] + [(70, 60, 45)]))
+    pick = lambda: (r.choice(SKIN if name in ("harare", "bulawayo", "alley", "station", "bulawayo_station", "vicfalls") else SKIN + SKIN[3:]), r.choice(style), r.choice(CLOTH[5:8] + [(70, 60, 45)]))
     if outdoors:
         # crowd reacts to big moments: walkers freeze and turn toward the action, a few film it on their phones
         rt = REACT.get("t"); rx = REACT.get("x", 540)
@@ -703,7 +763,7 @@ class Cam2:
 CURRENT_EP = 1
 REACT = {}
 SIGNS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "signs.json")))
-OUTDOOR_SETS = ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station")
+OUTDOOR_SETS = ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station", "vicfalls", "falls")
 
 def pun_sign(img, name, ep):
     """Running background gag: a sign whose joke changes every episode (Bob's Burgers 'store next door' style)."""
@@ -725,7 +785,7 @@ def pun_sign(img, name, ep):
 # Regulars: the same background people in the same places every episode (Simpsons-style), ready to be promoted later
 REGULARS = {
     "harare": [("tout", 160), ("aunty", 760)], "bulawayo": [("aunty", 220), ("vendor", 640)],
-    "station": [("tout", 330), ("vendor", 980)], "bulawayo_station": [("tout", 330), ("vendor", 980)], "paris": [("baguette", 260)], "pariscafe": [("baguette", 980)],
+    "station": [("tout", 330), ("vendor", 980)], "bulawayo_station": [("tout", 330), ("vendor", 980)], "paris": [("baguette", 260)], "vicfalls": [("vendor", 640), ("aunty", 900)], "falls": [("aunty", 880)], "pariscafe": [("baguette", 980)],
 }
 def regular(img, kind, x, t, ep):
     y = FLOOR - 28

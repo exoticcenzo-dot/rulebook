@@ -1,0 +1,171 @@
+{
+ "ep": 34,
+ "chapter": "THE PROF'S TRAIL",
+ "title": "SLIDES AT THE FALLS",
+ "lesson": "Prepare for the place, not the photo",
+ "hook": "SLIDES AT\nTHE FALLS",
+ "caption": "Wore the wrong shoes for the pics? Can Clyde stop: A) Solo grabs him B) The pages fly? THE RULE BOOK Ep 34 (Day 14/80). Mom posted the address on purpose. Score: SOLO 7, US 6. Send this to your Clyde. #liferules #adulting #fitcheck #stickman",
+ "secret": "MOM'S POST\nWAS BAIT\nCOMMENT 67",
+ "vote": [
+  "Solo grabs him",
+  "The pages fly"
+ ],
+ "shots": [
+  {
+   "set": "falls",
+   "cast": [
+    {
+     "who": "grace",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "smug"
+    },
+    {
+     "who": "nia",
+     "x": 740,
+     "pose": "walk",
+     "face": "l",
+     "mood": "shock"
+    }
+   ],
+   "lines": [
+    [
+     "grace",
+     "YOUR UNCLE MADE ME POST OUR ADDRESS."
+    ],
+    [
+     "nia",
+     "SO THE COLLECTOR COMES TO YOUR PARTY?!",
+     {
+      "mood": "shock"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "falls",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 300,
+     "pose": "walk",
+     "face": "r",
+     "mood": "smug"
+    },
+    {
+     "who": "zeke",
+     "x": 760,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smug"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "FIT CHECK: SLIDES. FOR THE DRIP."
+    ],
+    [
+     "zeke",
+     "SLIDES? ON A WET BRIDGE? BOLD.",
+     {
+      "mood": "happy"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "falls",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 520,
+     "pose": "walk",
+     "face": "r",
+     "mood": "shock"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "I'M COOKED. WHY IS THE FLOOR MOVING?!",
+     {
+      "mood": "shock"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "falls",
+   "card": "DRESS FOR\nTHE PLACE,\nNOT THE POST",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smug"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "DRESS FOR THE FALLS. OR YOU'LL DO ONE.",
+     {
+      "mood": "happy"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "falls",
+   "end": "CAN CLYDE STOP?",
+   "crowd": 16,
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 760,
+     "pose": "walk",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "cenzo",
+     "x": 280,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "GUYS... THE PAGES ARE IN MY POCK-",
+     {
+      "mood": "shock"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "falls",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "SLIDES. AT THE FALLS. WE SHOULD RUN."
+    ]
+   ]
+  }
+ ]
+}
