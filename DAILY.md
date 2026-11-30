@@ -115,3 +115,6 @@ So use moods deliberately: "shock", "angry", "happy" and "smug" show on the face
 
 ## Crisp flat look (2026-12-01, series.json "look": "flat")
 Backgrounds use the builders' own flat shapes with thin clean ink edges (no painterly filter); no grain, no bloom, no vignette, only a whisper of depth blur in close-ups; parallax camera, ground shadows and the tilt stay. Group shots frame the cast to fill the screen. Voices are no longer pitch-shifted. Shot field "props": [{"kind": sign|car|cake|money|box|bag|trophy|balloon, "x": 540, "text": "NOT TO:\nREUNION", "col": [B,G,R]}]: use a sign for literal sign gags, money for money jokes (it rains), etc. Set "look": "painted" to go back.
+
+## Painted backgrounds (2026-12-01)
+A location with an image at assets/bg/<set>.jpg (9:16, ground line at about 70% height, no people) uses that painted semi-realistic background instead of the code-drawn set, with real lens blur in close-ups. Painted so far: vicfalls, falls. Other sets still use the code-drawn version until a painting is added. The renderer keeps the camera inside the picture.

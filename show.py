@@ -640,9 +640,29 @@ def flat_bg(img):
     g = np.ones((H, 1, 1), np.float32); g[FLOOR - 40:] = np.linspace(1, .86, H - FLOOR + 40)[:, None, None]  # light ground falloff
     return np.clip(p * g, 0, 255).astype(np.uint8)
 
+BG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "bg")
+PAINTED_BG = set()
+
+def painted_plate(n):
+    """Painted semi-realistic background plate (2026-12-01): assets/bg/<set>.jpg|png, generated once per location
+    and reused every episode. Cropped to fill 1080x1920; the ground line sits at about 70% height like FLOOR."""
+    for ext in (".jpg", ".png", ".webp"):
+        f = os.path.join(BG_DIR, n + ext)
+        if os.path.exists(f):
+            im = cv2.imread(f, cv2.IMREAD_COLOR)
+            if im is None: return None
+            h0, w0 = im.shape[:2]; sc = max(W / w0, H / h0)
+            im = cv2.resize(im, (int(round(w0 * sc)), int(round(h0 * sc))), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
+            y0 = (im.shape[0] - H) // 2; x0 = (im.shape[1] - W) // 2
+            return np.ascontiguousarray(im[y0:y0 + H, x0:x0 + W])
+    return None
+
 def get_set(n):
     k = (n, STYLE, LOOK)
     if k not in SETS:
+        plate = painted_plate(n) if STYLE == "illus" else None
+        if plate is not None:  # painted location: use it as-is (it is already finished art)
+            PAINTED_BG.add(n); SETS[k] = (plate, None); return SETS[k]
         back, front = BUILDERS[n]()
         if STYLE == "anime":
             back = painted(back) if n in ("harare", "bulawayo", "home", "villa") else cel(back)
@@ -1438,7 +1458,7 @@ class Show:
             close_ = bool(focus) or (STYLE == "illus" and cur is not None and not (x["card"] and x["card"][0] <= t) and not wide_)
             walk_ = bool(cast) and all(c_.get("pose") == "walk" for c_ in cast.values())
             dirw = (1 if next(iter(cast.values())).get("face", "r") == "r" else -1) if walk_ else 0
-            img = C.compose(img, bg0, M, sh["set"], t, close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat")
+            img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
         else:
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
         if getattr(s, "fx", False): img = X.grade(img, flat=LOOK == "flat")

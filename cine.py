@@ -67,6 +67,9 @@ def compose(comp, bg0, M, set_name, t, close, wide, tilt=0.0, travel=0.0, flat=F
     sx, sy = W / 2, H * .45
     px, py = (sx - M[0, 2]) / z, (sy - M[1, 2]) / M[1, 1]  # world point at screen centre
     Mb = np.array([[zb, 0, sx - zb * px + travel * zb * .55], [0, zb, sy - zb * py]], np.float32)  # travel: ground moves under walkers
+    if not travel:  # keep the background camera inside the picture (no smeared edges)
+        zb = max(zb, 1.0); Mb[0, 0] = Mb[1, 1] = zb
+        Mb[0, 2] = min(0.0, max(W - zb * W, float(Mb[0, 2]))); Mb[1, 2] = min(0.0, max(H - zb * H, float(Mb[1, 2])))
     if tilt:
         T = tilt_matrix(tilt, 1 + .085 * abs(tilt) / 2.5)
         M = (T @ np.vstack([M, [0, 0, 1]]))[:2]; Mb = (T @ np.vstack([Mb, [0, 0, 1]]))[:2]
