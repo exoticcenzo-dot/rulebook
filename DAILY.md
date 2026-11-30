@@ -4,6 +4,9 @@
 
 One new episode a day, published at 20:00 Africa/Harare (13:00 US Eastern) on TikTok through vidIQ (since 2026-11-19; Metricool is no longer used). Episodes up to 24 went out twice a day; from Episode 25 (22 Nov) it is one a day at 20:00 only. Story and content rules live in `rules_for_daily_scripts` and `masterplan` in `series.json`.
 
+## Length check (2026-11-30)
+Scripts are 6-7 lines, one fewer than before: 8-line episodes ran 25.6-29.6 s against the 20-25 s limit. Before committing a script, run `python3 show.py duration N`. If it prints more than 25.0, cut or shorten a line and run it again.
+
 ## Script format
 Copy `scripts/ep005.json`. Fields: ep, chapter, title, lesson, hook, caption, optional next, and shots[]. Each shot has set, cast (who, x, pose, face, mood), lines ([who, text, optional {mood, pose}]), and optional card, end, outro.
 - who: cenzo, clyde, nia (displays MTORIRO), zeke (displays SOLO), maya (displays JAMAL). New characters go in `series.json` and `voices.py`.
