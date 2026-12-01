@@ -1,0 +1,86 @@
+{
+ "ep": 35,
+ "chapter": "THE PROF'S TRAIL",
+ "title": "THANKS, BUT",
+ "lesson": "Say thank you before you complain",
+ "hook": "I SAVED HIM.\nHE SAID 'BUT'",
+ "caption": "Someone helps you and you say 'thanks, but'? THE RULE BOOK Ep 35 (Day 15/80). Clyde slipped at Victoria Falls with the Rule Book pages in his pocket. Cenzo caught him. Clyde complained about his slides. Then the wet page showed the Prof's secret ink. Score: SOLO 7, US 6. Bucket Hat Guy is in the crowd again. Spot him? What is the B: A) Bucket hat or B) Birthday cake? Comment CAST ME to join the story. #gratitude #friendship #meme #stickman",
+ "secret": "INK LOVES\nWATER\nCOMMENT 66",
+ "status": ["65 DAYS LEFT", "SOLO 7-6 US"],
+ "vote": ["Bucket hat", "Birthday cake"],
+ "shots": [
+  {
+   "set": "falls",
+   "crowd": 12,
+   "cast": [
+    {"who": "cenzo", "x": 380, "pose": "stand", "face": "r", "mood": "focus"},
+    {"who": "clyde", "x": 700, "pose": "walk", "face": "l", "mood": "shock"}
+   ],
+   "lines": [
+    ["clyde", "DON'T LET GO! I OWE MY AUNTY $20!", {"mood": "shock"}]
+   ]
+  },
+  {
+   "set": "falls",
+   "cast": [
+    {"who": "clyde", "x": 320, "pose": "stand", "face": "r", "mood": "angry", "label": "UNGRATEFUL"},
+    {"who": "cenzo", "x": 740, "pose": "stand", "face": "l", "mood": "neutral"}
+   ],
+   "lines": [
+    ["clyde", "YOU GRABBED ME... BUT NOT MY SLIDES?!", {"mood": "angry"}]
+   ]
+  },
+  {
+   "set": "falls",
+   "card": "SAY THANKS\nBEFORE\nTHE 'BUT'",
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "l", "mood": "smug"}
+   ],
+   "lines": [
+    ["cenzo", "THANKS FIRST. YOUR 'BUT' NEARLY FELL.", {"mood": "happy"}]
+   ]
+  },
+  {
+   "set": "falls",
+   "cast": [
+    {"who": "clyde", "x": 520, "pose": "stand", "face": "l", "mood": "happy"}
+   ],
+   "lines": [
+    ["clyde", "BET. THANKS, BRO. BUT-", {"mood": "happy"}]
+   ]
+  },
+  {
+   "set": "falls",
+   "prop": "book",
+   "cast": [
+    {"who": "clyde", "x": 340, "pose": "stand", "face": "r", "mood": "neutral"},
+    {"who": "nia", "x": 740, "pose": "stand", "face": "l", "mood": "shock"}
+   ],
+   "lines": [
+    ["nia", "WAIT. UNCLE'S SECRET INK IS SHOWING!", {"mood": "shock"}]
+   ]
+  },
+  {
+   "set": "falls",
+   "end": "LOOK FOR THE B?",
+   "crowd": 16,
+   "cast": [
+    {"who": "nia", "x": 300, "pose": "stand", "face": "r", "mood": "focus"},
+    {"who": "cenzo", "x": 740, "pose": "stand", "face": "l", "mood": "focus"}
+   ],
+   "lines": [
+    ["nia", "'I'M ALREADY HERE. LOOK FOR THE B-'", {"mood": "focus"}]
+   ]
+  },
+  {
+   "set": "falls",
+   "outro": true,
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "r", "mood": "happy"}
+   ],
+   "lines": [
+    ["cenzo", "NEXT TIME I GRAB THE SLIDES."]
+   ]
+  }
+ ]
+}

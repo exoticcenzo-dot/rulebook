@@ -699,6 +699,26 @@
    "trend": "Fit check (#fitcheck)",
    "new_set": "falls",
    "label": "SHOW-OFF (Clyde's phone)"
+  },
+  {
+   "ep": 35,
+   "date": "2026-12-02",
+   "time": "20:00",
+   "set": "falls",
+   "rule": "Say thank you before you complain (card: 'SAY THANKS / BEFORE / THE 'BUT''; punchline: 'Thanks first. Your 'but' nearly fell.')",
+   "cliffhanger": "Day 15/80. Cenzo grabbed Clyde at the Falls railing (ep 34 vote: no votes yet, A 'Grab Clyde' chosen for the story; the pages stayed in Clyde's pocket and got soaked). Clyde: 'Don't let go! I owe my aunty $20!', then complains Cenzo didn't save his slides. Cenzo's rule; button: Clyde 'Bet. Thanks, bro. But-'. Mtoriro sees the Prof's hidden ink appear on the wet page: 'I'm already here. Look for the B-' (cut). Ep 36 (DECISION) opens on what B is; follow ep 35's A/B vote (Bucket hat / Birthday cake).",
+   "structure": "rescue-and-complain argument at the Falls railing (one-line-per-shot rapid cuts), not a sentence loop; addresses a 'this is so confusing' comment with a self-contained setup in line 1 and the caption",
+   "cliffhanger_type": "REVELATION",
+   "secret": "INK LOVES / WATER / COMMENT 66",
+   "vote": [
+    "Bucket hat",
+    "Birthday cake"
+   ],
+   "solo_score": "SOLO 7, US 6 (Solo in caption/status only)",
+   "punchline_technique": "MISDIRECT/pun ('but' / butt) + BUTTON (Clyde says 'thanks, but' instantly)",
+   "no_votes_note": "Ep 34 not yet published when ep 35 was made; story followed option A (grab Clyde).",
+   "trend": "#meme reaction frame (Clyde's 'YOU GRABBED ME... BUT NOT MY SLIDES?!'); Bucket Hat Guy wink in caption",
+   "label": "UNGRATEFUL (Clyde)"
   }
  ],
  "masterplan": {
@@ -938,6 +958,10 @@
     {
      "ep": 34,
      "hint": "Secret frame 'MOM'S POST / WAS BAIT': the Prof had her post the address to lure the Collector to the party; he plans to be there in disguise (Bucket Hat Guy candidate)."
+    },
+    {
+     "ep": 35,
+     "hint": "The Prof's water-activated ink on the soaked page: 'I'm already here. Look for the B-' (B = bucket hat or birthday cake per the vote; both point to the Prof being at the party in disguise, chapter 4 twist)."
     }
    ],
    "payoff_ep": 40,
@@ -1210,6 +1234,14 @@
     "size": "small",
     "opened": 34,
     "pays_off_by": 35,
+    "status": "open"
+   },
+   {
+    "id": "look_for_the_b",
+    "question": "The Prof's hidden ink says 'I'm already here. Look for the B-': what is B?",
+    "size": "small",
+    "opened": 35,
+    "pays_off_by": 36,
     "status": "open"
    }
   ]
