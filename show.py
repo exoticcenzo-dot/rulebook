@@ -1327,8 +1327,22 @@ class Show:
             cast[cur[2][0]]["_md"] = (cur[2][2].get("mood") if len(cur[2]) > 2 else None)
         img = back.copy()
         closeup_ = STYLE == "illus" and cur is not None and not (x["card"] and x["card"][0] <= t)
-        if STYLE == "illus" and not sh.get("promo") and not closeup_: pun_sign(img, sh["set"], s.n)
-        if not sh.get("promo"):
+        painted_ = sh["set"] in PAINTED_BG
+        if painted_ and not sh.get("promo"):
+            # painted location (2026-12-01): background people and the pun sign live INSIDE the painting:
+            # smaller, further back, softened and coloured by the painting's light. Indoors the painting's own
+            # seats and furniture do the job, so no code-drawn crowd there.
+            lay = np.zeros_like(img)
+            if not closeup_: pun_sign(lay, sh["set"], s.n)
+            if sh["set"] in OUTDOOR_SETS: extras(lay, sh, t, s.n)
+            m = (lay.max(axis=2) > 6).astype(np.float32)
+            if m.any():
+                amb = cv2.GaussianBlur(img, (0, 0), 25).astype(np.float32)
+                lay = lay.astype(np.float32) * .55 + amb * .45
+                lay = cv2.GaussianBlur(lay, (0, 0), 2.2); m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None] * .92
+                img = np.clip(img.astype(np.float32) * (1 - m) + lay * m, 0, 255).astype(np.uint8)
+        elif STYLE == "illus" and not sh.get("promo") and not closeup_: pun_sign(img, sh["set"], s.n)
+        if not sh.get("promo") and not painted_:
             if STYLE in ("anime", "illus"):
                 lay = np.zeros_like(img); extras(lay, sh, t, s.n)
                 m = (lay.max(axis=2) > 6).astype(np.uint8); ring = cv2.dilate(m, np.ones((5, 5), np.uint8)) - m
@@ -1458,7 +1472,7 @@ class Show:
             close_ = bool(focus) or (STYLE == "illus" and cur is not None and not (x["card"] and x["card"][0] <= t) and not wide_)
             walk_ = bool(cast) and all(c_.get("pose") == "walk" for c_ in cast.values())
             dirw = (1 if next(iter(cast.values())).get("face", "r") == "r" else -1) if walk_ else 0
-            img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
+            img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, plate=back if sh["set"] in PAINTED_BG else None, close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
         else:
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
         if getattr(s, "fx", False): img = X.grade(img, flat=LOOK == "flat")

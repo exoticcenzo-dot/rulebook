@@ -60,7 +60,20 @@ def tilt_matrix(angle, scale):
     R = cv2.getRotationMatrix2D((W / 2, H * .45), angle, scale)
     return np.vstack([R, [0, 0, 1]]).astype(np.float32)
 
-def compose(comp, bg0, M, set_name, t, close, wide, tilt=0.0, travel=0.0, flat=False):
+_LIGHT = {}
+def plate_light(bg):
+    """Read a painted plate's lighting once: key-light side, key colour (its brightest areas) and ambient colour."""
+    k = id(bg)
+    if k not in _LIGHT:
+        sm = cv2.resize(bg, (108, 192)).astype(np.float32); up = sm[:130]
+        lum = up.mean(2); thr = np.percentile(lum, 94)
+        ys, xs = np.nonzero(lum >= thr)
+        side = 1.0 if xs.mean() >= 54 else -1.0  # +1: key light from the right
+        key = up[lum >= thr].mean(0); amb = sm.mean((0, 1))
+        _LIGHT[k] = (side, key / max(key.max(), 1), amb / max(amb.mean(), 1), float(lum.mean()) / 255)
+    return _LIGHT[k]
+
+def compose(comp, bg0, M, set_name, t, close, wide, tilt=0.0, travel=0.0, flat=False, plate=None):
     """comp: world frame with everything; bg0: same frame before the leads were drawn; M: the 2x3 camera."""
     al = layer_alpha(comp, bg0)
     z = float(M[0, 0]); zb = 1 + (z - 1) * .55
@@ -78,26 +91,70 @@ def compose(comp, bg0, M, set_name, t, close, wide, tilt=0.0, travel=0.0, flat=F
     if sig: bgw = cv2.GaussianBlur(bgw, (0, 0), sig)
     bgw = atmosphere_back(bgw, set_name, t, flat)
     fgw = cv2.warpAffine(comp, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    a = cv2.warpAffine(al, M, (W, H), flags=cv2.INTER_LINEAR)[..., None]
     # match the leads to the scene's light (cool at night, warm indoors): 18% pull toward the set's average colour
     mc = bgw.reshape(-1, 3).mean(0) + 1; tint = mc / mc.mean()
-    if not flat: fgw = np.clip(fgw.astype(np.float32) * (1 + .18 * (tint - 1)), 0, 255).astype(np.uint8)
-    a = cv2.warpAffine(al, M, (W, H), flags=cv2.INTER_LINEAR)[..., None]
+    if plate is not None:  # painted location: relight the cast to sit inside the painting
+        side, keyc, ambc, bright = plate_light(plate)
+        a2 = a[..., 0]; ys_, xs_ = np.nonzero(a2 > .5)
+        f = fgw.astype(np.float32)
+        if len(xs_):
+            x0, x1 = xs_.min(), xs_.max() + 1; y0, y1 = ys_.min(), ys_.max() + 1
+            gx = np.linspace(-1, 1, W, dtype=np.float32)[None, :] * side   # +1 on the side facing the light
+            gy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+            yrel = np.clip((gy * H - y0) / max(1, y1 - y0), 0, 1)
+            shade = (1 + .10 * gx) * (1.04 - .2 * yrel)                     # lit side brighter, feet darker
+            f = f * shade[..., None]
+            f = f * (1 + .30 * (ambc - 1))                                  # ambient colour of the place
+            f = f * (.82 + .3 * bright)                                     # overall exposure of the painting
+        lw = cv2.GaussianBlur(bgw, (0, 0), 9).astype(np.float32)             # light wrap: the painting glows round the edges
+        edge = np.clip(cv2.GaussianBlur(a2, (0, 0), 3) - cv2.erode(a2, np.ones((7, 7), np.uint8)), 0, 1)[..., None]
+        f = f * (1 - .2 * edge) + lw * .2 * edge
+        fgw = np.clip(f, 0, 255).astype(np.uint8)
+        fgw = cv2.GaussianBlur(fgw, (0, 0), .55)                             # match the painting's softness
+    elif not flat: fgw = np.clip(fgw.astype(np.float32) * (1 + .18 * (tint - 1)), 0, 255).astype(np.uint8)
     out = bgw.astype(np.float32) * (1 - a) + fgw.astype(np.float32) * a
     # rim light: warm edge on the side facing the key light (upper right)
     m = (a[..., 0] > .5).astype(np.float32)
     k = max(4, int(3.2 * z))
-    sh = np.zeros_like(m); sh[k:, :-k] = m[:-k, k:]  # mask moved toward the light
-    rim = cv2.GaussianBlur(np.clip(m - sh, 0, 1), (0, 0), 1.4)[..., None] * (.0 if flat else .7)
-    out = out * (1 - rim) + np.array([175, 225, 255], np.float32) * rim
+    sh = np.zeros_like(m)
+    if plate is not None and plate_light(plate)[0] < 0: sh[k:, k:] = m[:-k, :-k]  # key light from the left
+    else: sh[k:, :-k] = m[:-k, k:]  # mask moved toward the light
+    rim = cv2.GaussianBlur(np.clip(m - sh, 0, 1), (0, 0), 2.2 if plate is not None else 1.4)[..., None] * (.0 if flat else (.85 if plate is not None else .7))
+    rimc = (np.clip(plate_light(plate)[1] * 255 * 1.15, 0, 255) if plate is not None else np.array([175, 225, 255], np.float32))
+    out = out * (1 - rim) + rimc * rim
     # 3D toon shading: a soft core shadow on the side away from the light, so heads and bodies read as round
     sh2 = np.zeros_like(m); sh2[:-k * 3, k * 3:] = m[k * 3:, :-k * 3]  # mask moved away from the light
     core = cv2.GaussianBlur(np.clip(m - sh2, 0, 1), (0, 0), 4.0 * max(1, z * .8))[..., None] * m[..., None] * (.0 if flat else .32)
     out = out * (1 - core) + out * core * np.array([.55, .45, .5], np.float32)
+    if plate is not None:
+        # painted location: real cel-shaded volume, per shape. Inside every inked shape, the band next to the
+        # outline on the side AWAY from the painting's key light falls into a cool toon shadow; the band next to
+        # the outline on the lit side catches the key colour. Read from the cast's own ink lines.
+        side = plate_light(plate)[0]; d = max(8, int(16 * z)); hd = d // 2
+        lum = out.mean(2); ink = ((lum < 60) & (m > .5)).astype(np.float32)
+        def band(dx, dy):  # pixels that have ink within d px in direction (dx, dy)
+            acc = np.zeros_like(ink)
+            for k_ in range(2, d + 1, 2):
+                acc = np.maximum(acc, np.roll(np.roll(ink, -int(dx * k_), 1), -int(dy * k_), 0))
+            return acc
+        inside = (m > .5) & (ink < .5) & (lum > 70)
+        dark = band(-side, .5) * inside       # ink on the far side -> shadow
+        litb = band(side, -.6) * inside       # ink on the near (lit) side -> highlight
+        dark = cv2.GaussianBlur(dark, (0, 0), 1.2)[..., None]
+        shadow = np.array([.60, .56, .70], np.float32) * (plate_light(plate)[2] ** .5)
+        out = out * (1 - .5 * dark) + out * shadow * .5 * dark
+        hd = d // 2; sx = int(-side * d)
+        litb = cv2.GaussianBlur(litb, (0, 0), 1.2)[..., None] * .16
+        out = out * (1 - litb) + np.clip(plate_light(plate)[1] * 255 * 1.1, 0, 255) * litb
     # ambient occlusion: darken where the leads meet the ground
     ao = np.zeros_like(m); ao[:-int(12 * z)] = m[int(12 * z):]
     ao = cv2.GaussianBlur(np.clip(ao - m, 0, 1), (0, 0), 6)[..., None] * .25
     out = out * (1 - ao)
     out = np.clip(out, 0, 255).astype(np.uint8)
+    if plate is not None:  # one shared film grain over painting and cast so they read as one picture
+        g = np.random.default_rng(int(t * 24)).normal(0, 3.2, (H // 2, W // 2)).astype(np.float32)
+        out = np.clip(out.astype(np.float32) + cv2.resize(g, (W, H))[..., None], 0, 255).astype(np.uint8)
     return out if flat else atmosphere_front(out, set_name, t)
 
 def atmosphere_back(img, set_name, t, flat=False):
