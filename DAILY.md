@@ -82,7 +82,7 @@ Script options:
 Render time is about 5 minutes per episode with the cinematic layer.
 
 ## Less text on screen (2026-11-30)
-The series tag "THE RULE BOOK · EP N" shows only on the hook frame, the loop frame and the end card (no handle: TikTok shows it). No DAY badge anywhere; no handle on the end card; no fake Follow button. Status bar: 2 chips at most. Keep it that way: every extra line of text competes with the captions.
+The watermark tag "THE RULE BOOK · EP N · @EXOTICCENZO" shows on every frame (restored 2026-12-01). No DAY badge anywhere; no handle on the end card; no fake Follow button. Status bar: 2 chips at most. Keep it that way: every extra line of text competes with the captions.
 
 ## Chapter blueprint (2026-11-30)
 Before scripting the first episode of a chapter, write series.json `chapter_plans` for it (goal, pressure, the 10 endings first, 3 hints, turn, setback, vote, twist, next hook) and follow the 10 slots in the CHAPTER BLUEPRINT rule: opener, escalate, small win, but wait, mid-chapter turn, fallout, the stranger, setback, vote, finale.

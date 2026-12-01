@@ -1293,6 +1293,8 @@ class Show:
                 lt = str(lb).upper()[:12]; cx_ = hw // 2 + i_ * hw; lw = int(len(lt) * 26 + 40)
                 cv2.rectangle(img, (cx_ - lw // 2, 340), (cx_ + lw // 2, 404), colr, -1)
                 text(img, lt, cx_, 340, 40, track=3, glow=0)
+            tag = img[252:312, 130:880].astype(np.float32); img[252:312, 130:880] = (tag * .35).astype(np.uint8)
+            text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
             cur = None
             for a, b, ln in x["lines"]:
                 if a <= t < b: cur = (a, b, ln)
@@ -1485,9 +1487,9 @@ class Show:
         hk = s.e.get("hook")
         # Series tag (2026-11-30 decluttered): only on the hook frame, the loop frame and the end card, where it tells
         # a new viewer this is a numbered series; no handle, TikTok already shows it
-        if (hk and t < 2.2) or sh.get("loop") or (x["end"] and x["end"][0] <= t):
-            tag = img[252:312, 250:760].astype(np.float32); img[252:312, 250:760] = (tag * .35).astype(np.uint8)
-            text(img, f"THE RULE BOOK  ·  EP {s.n}", 505, 250, 34, track=2, glow=.2)
+        if True:  # watermark on every frame (Vincenzo, 2026-12-01)
+            tag = img[252:312, 130:880].astype(np.float32); img[252:312, 130:880] = (tag * .35).astype(np.uint8)
+            text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
         if hk and (t < 2.2 or sh.get("loop")):
             hk_a = 1 if sh.get("loop") else 1 - ease((t - 2.05) / .15)
             # 80-day countdown badge (eps 21-100 = DAY 1-80, the Collector's deadline): progress hook like 'Day 1 to Day 30'

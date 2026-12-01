@@ -1029,7 +1029,7 @@
   },
   {
    "date": "2026-11-30",
-   "note": "Decluttered on-screen text: series tag only on the hook frame, loop frame and end card (no handle); end card has no DAY badge and no handle; status bar shows 2 chips at most; the fake Follow button was dropped because TikTok's own Follow button is already on screen. Do not add these back."
+   "note": "Decluttered on-screen text: end card has no DAY badge and no separate handle; status bar shows 2 chips at most; no fake Follow button. The watermark tag 'THE RULE BOOK · EP N · @EXOTICCENZO' stays on every frame (Vincenzo restored it on 2026-12-01)."
   }
  ],
  "cliffhanger_plan": {
