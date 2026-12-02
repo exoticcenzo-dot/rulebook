@@ -1,0 +1,207 @@
+{
+ "ep": 36,
+ "chapter": "THE PROF'S TRAIL",
+ "title": "THE WRONG CAKE",
+ "lesson": "If it has someone's name on it, ask first",
+ "hook": "HE ATE THE\nWRONG CAKE",
+ "voted": "B: BIRTHDAY CAKE",
+ "caption": "Ever eaten the food Mom saved for guests? THE RULE BOOK Ep 36 (Day 16/80), the silent episode: the cake said DO NOT TOUCH. Clyde touched it. Score: SOLO 7, US 6. Wait up at midnight or fix the cake: A or B? Save this rule for later. #family #meme #stickman",
+ "secret": "THE PROF\nNEVER MISSED\nCOMMENT 65",
+ "status": [
+  "64 DAYS LEFT",
+  "MOM'S CALM 90%"
+ ],
+ "vote": [
+  "Wait up tonight",
+  "Fix the cake"
+ ],
+ "shots": [
+  {
+   "set": "home",
+   "props": [
+    {
+     "kind": "cake",
+     "x": 380
+    },
+    {
+     "kind": "cake",
+     "x": 760
+    },
+    {
+     "kind": "sign",
+     "x": 760,
+     "text": "B-DAY 2\nDO NOT\nTOUCH"
+    }
+   ],
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 580,
+     "pose": "walk",
+     "face": "r",
+     "mood": "smug",
+     "label": "SNACK THIEF"
+    },
+    {
+     "who": "nia",
+     "x": 240,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "(SLICES THE CAKE MARKED 'DO NOT TOUCH')",
+     {
+      "beat": 1.7,
+      "mood": "smug"
+     }
+    ],
+    [
+     "nia",
+     "(B... WAS FOR BIRTHDAY CAKE?!)",
+     {
+      "beat": 1.3,
+      "mood": "shock",
+      "react": "jawdrop"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "props": [
+    {
+     "kind": "cake",
+     "x": 640
+    }
+   ],
+   "cast": [
+    {
+     "who": "grace",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "angry",
+     "act": "hips"
+    },
+    {
+     "who": "clyde",
+     "x": 740,
+     "pose": "stand",
+     "face": "l",
+     "mood": "shock"
+    }
+   ],
+   "lines": [
+    [
+     "grace",
+     "(SEES THE SLICE. TAKES OFF HER SLIPPER.)",
+     {
+      "beat": 1.6,
+      "mood": "angry",
+      "status": [
+       "64 DAYS LEFT",
+       "!MOM'S CALM 5%"
+      ],
+      "blackout": 1.2
+     }
+    ],
+    [
+     "clyde",
+     "IN MY DEFENSE... IT WAS BUSSIN.",
+     {
+      "mood": "cry",
+      "gloss": "BUSSIN = REALLY TASTY",
+      "callout": "CAUGHT"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "card": "IF IT HAS\nA NAME, IT\nHAS A MOM",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "home",
+   "end": "WAIT UP OR FIX?",
+   "props": [
+    {
+     "kind": "cake",
+     "x": 520
+    }
+   ],
+   "cast": [
+    {
+     "who": "nia",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "cenzo",
+     "x": 740,
+     "pose": "stand",
+     "face": "l",
+     "mood": "focus"
+    }
+   ],
+   "lines": [
+    [
+     "nia",
+     "(FOIL IN THE CAKE: 'SEE YOU AT MIDNIGHT. -P')",
+     {
+      "beat": 1.9,
+      "mood": "shock",
+      "drop": true
+     }
+    ],
+    [
+     "cenzo",
+     "(LOOKS AT THE CLOCK... THEN AT CLYDE)",
+     {
+      "beat": 1.3,
+      "mood": "sideeye",
+      "react": "freeze"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "happy"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "(QUIETLY EATS THE EVIDENCE)",
+     {
+      "beat": 1.4,
+      "mood": "happy"
+     }
+    ]
+   ]
+  }
+ ]
+}

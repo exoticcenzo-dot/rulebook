@@ -722,6 +722,28 @@
    "no_votes_note": "Ep 34 not yet published when ep 35 was made; story followed option A (grab Clyde).",
    "trend": "#meme reaction frame (Clyde's 'YOU GRABBED ME... BUT NOT MY SLIDES?!'); Bucket Hat Guy wink in caption",
    "label": "UNGRATEFUL (Clyde)"
+  },
+  {
+   "ep": 36,
+   "date": "2026-12-03",
+   "time": "20:00",
+   "set": "home (Mama Grace's living room, Victoria Falls)",
+   "rule": "If it has a name on it, ask first (card: 'IF IT HAS / A NAME, IT / HAS A MOM')",
+   "cliffhanger": "Day 16/80. SILENT EPISODE (chapter 4). 'Look for the B-' = BIRTHDAY CAKE (ep 35 vote: no votes yet, B 'Birthday cake' chosen for the story; bucket hat kept for the finale). At Mama Grace's house there are two cakes; the second is signed 'B-DAY CAKE 2 / FOR MY BROTHER / DO NOT TOUCH'. Clyde slices it; Grace takes off her slipper (blackout); Clyde's only spoken line: 'In my defense... it was bussin.' Rule card. Inside the slice, foil: 'SEE YOU AT MIDNIGHT. -P'. Cenzo looks at the clock, then at Clyde (cut). Ep 37 (COUNTDOWN to midnight) follows ep 36's A/B vote (Wait up tonight / Fix the cake).",
+   "structure": "silent episode: beat captions, literal sign gag on the cake, slipper blackout, one spoken line; not a sentence loop (outro 'quietly eats the evidence' loops visually into hook 'HE ATE THE WRONG CAKE')",
+   "cliffhanger_type": "DECISION",
+   "secret": "THE PROF / NEVER MISSED / COMMENT 65",
+   "vote": [
+    "Wait up tonight",
+    "Fix the cake"
+   ],
+   "solo_score": "SOLO 7, US 6 (Solo in caption only)",
+   "punchline_technique": "MISDIRECT on the card ('if it has a name, it has a mom')",
+   "no_votes_note": "Ep 35 not yet published when ep 36 was made; story followed option B (birthday cake).",
+   "trend": "'the food is for visitors' mom meme (#meme)",
+   "label": "SNACK THIEF (Clyde)",
+   "meter": "MOM'S CALM 90% -> !5%",
+   "silent": true
   }
  ],
  "masterplan": {
@@ -965,6 +987,10 @@
     {
      "ep": 35,
      "hint": "The Prof's water-activated ink on the soaked page: 'I'm already here. Look for the B-' (B = bucket hat or birthday cake per the vote; both point to the Prof being at the party in disguise, chapter 4 twist)."
+    },
+    {
+     "ep": 36,
+     "hint": "Secret frame 'THE PROF / NEVER MISSED': the second birthday cake ('FOR MY BROTHER') has been eaten every year because the Prof never missed one; foil note in the cake: 'See you at midnight. -P'."
     }
    ],
    "payoff_ep": 40,
@@ -985,7 +1011,7 @@
   },
   {
    "date": "2026-11-17",
-   "note": "Chapter 2 (eps 11-20) had no silent episode; chapter 3 must include one (CREATOR PLAYBOOK 3). Ep 24 was not silent (renderer has no silent mode; shots need a line); the chapter 3 silent episode is still due in eps 25-29. Ep 25 was the Sunday CLYDE'S PLAN (not silent); the chapter 3 silent episode is still due in eps 26-29. Ep 26 (DANGER) was not silent either; the chapter 3 silent episode is now due in eps 27-29 (ep 28 suggested). Ep 27 (BETRAYAL, list gag) was not silent; the chapter 3 silent episode is now due in ep 28 or 29. Ep 28 was the chapter 3 silent episode: renderer now supports silent beats (line option {\"beat\": seconds} = on-screen action caption, no voice). Chapter 4 silent episode not done yet in 31-34; due in eps 35-39 (ep 37 COUNTDOWN suggested)."
+   "note": "Chapter 2 (eps 11-20) had no silent episode; chapter 3 must include one (CREATOR PLAYBOOK 3). Ep 24 was not silent (renderer has no silent mode; shots need a line); the chapter 3 silent episode is still due in eps 25-29. Ep 25 was the Sunday CLYDE'S PLAN (not silent); the chapter 3 silent episode is still due in eps 26-29. Ep 26 (DANGER) was not silent either; the chapter 3 silent episode is now due in eps 27-29 (ep 28 suggested). Ep 27 (BETRAYAL, list gag) was not silent; the chapter 3 silent episode is now due in ep 28 or 29. Ep 28 was the chapter 3 silent episode: renderer now supports silent beats (line option {\"beat\": seconds} = on-screen action caption, no voice). Chapter 4 silent episode not done yet in 31-34; due in eps 35-39 (ep 37 COUNTDOWN suggested). Ep 36 was the chapter 4 silent episode."
   },
   {
    "date": "2026-11-30",
@@ -1057,10 +1083,20 @@
   "34": "DANGER (Victoria Falls spray/edge, funny-physical)",
   "35": "REVELATION (the Prof's trail heats up)",
   "36": "DECISION",
-  "37": "COUNTDOWN",
-  "38": "BETRAYAL (reversed in 39)",
-  "39": "DECISION. VIEWER VOTE EPISODE (A/B/C)",
-  "40": "TWIST (chapter 4 finale)"
+  "37": "COUNTDOWN: the crew waits up for midnight to catch whoever eats the second cake (follow ep 36 vote Wait up tonight / Fix the cake); cut at 11:59 as the door handle turns.",
+  "38": "BETRAYAL (reversed in 39): the midnight visitor seems to be someone they trust (Mama Grace or Solo) carrying the cake out to a black car; ep 39 reverses it.",
+  "39": "DECISION. VIEWER VOTE EPISODE (A/B/C). Sunday: CLYDE'S PLAN at Mama Grace's birthday party (the Collector is invited by the bait post).",
+  "40": "TWIST (chapter 4 finale, Day 20/80): the Prof has been at every birthday in disguise; he is Bucket Hat Guy. Closing card 'ANOTHER PAGE. ANOTHER RULE.'",
+  "41": "COUNTDOWN (chapter 5 opener: the ship to New York leaves in minutes; world-rule hook)",
+  "42": "MISTAKE",
+  "43": "ARRIVAL",
+  "44": "CONFESSION",
+  "45": "REVELATION (mid-chapter turn)",
+  "46": "DANGER",
+  "47": "ARRIVAL (the stranger, mystery mode)",
+  "48": "BETRAYAL (setback; reversed in 49)",
+  "49": "DECISION. VIEWER VOTE EPISODE (A/B/C)",
+  "50": "TWIST (chapter 5 finale, Day 30/80)"
  },
  "open_loops": {
   "how": "See CONTINUITY LEDGER. Each loop: id, question, size (small/medium/long), opened (ep), pays_off_by (ep or range), status open/closed, closed_ep.",
@@ -1258,7 +1294,9 @@
     "size": "small",
     "opened": 34,
     "pays_off_by": 35,
-    "status": "open"
+    "status": "closed",
+    "closed_ep": 35,
+    "note": "Ep 35: Cenzo grabbed Clyde; pages soaked, showing the Prof ink."
    },
    {
     "id": "look_for_the_b",
@@ -1266,13 +1304,50 @@
     "size": "small",
     "opened": 35,
     "pays_off_by": 36,
+    "status": "closed",
+    "closed_ep": 36,
+    "note": "Ep 36: B = birthday cake (the second cake, for her brother)."
+   },
+   {
+    "id": "midnight_cake",
+    "question": "Foil in the second cake: 'See you at midnight. -P'. Do they wait up or fix the cake, and who comes at midnight? (ep 36 vote Wait up tonight / Fix the cake)",
+    "size": "small",
+    "opened": 36,
+    "pays_off_by": "37-38",
     "status": "open"
    }
   ]
  },
  "cine_from": 35,
  "chapter_plans": {
-  "how": "One entry per chapter, written on the chapter's first run (see CHAPTER BLUEPRINT): goal, pressure, endings (10 beats, written first), hints (3), turn_ep5, setback_ep8, vote_ep9, twist_ep10, next_hook. Chapter 4 (eps 31-40) predates the blueprint: write its plan for eps 35-40 on the next run, keeping what eps 31-34 already set up."
+  "how": "One entry per chapter, written on the chapter's first run (see CHAPTER BLUEPRINT): goal, pressure, endings (10 beats, written first), hints (3), turn_ep5, setback_ep8, vote_ep9, twist_ep10, next_hook. Chapter 4 (eps 31-40) predates the blueprint: write its plan for eps 35-40 on the next run, keeping what eps 31-34 already set up.",
+  "4": {
+   "goal": "Meet the Prof at Mama Grace's birthday party at Victoria Falls before the Collector (lured by the bait post) gets to him or the page.",
+   "pressure": "The Collector (GOLDRING80) knows the address; Clyde's own mess-ups; the Prof only shows himself on his own terms.",
+   "endings": {
+    "31": "Who just got on the train? (his mom)",
+    "32": "GOLDRING80 liked Mom's post",
+    "33": "What did the Prof ask Mom to do?",
+    "34": "Clyde sliding at the Falls with the pages",
+    "35": "The ink: 'Look for the B-'",
+    "36": "Foil in the cake: 'See you at midnight. -P' (wait up or fix the cake?)",
+    "37": "11:59, the door handle turns",
+    "38": "The midnight visitor seems to carry the cake to a black car (BETRAYAL)",
+    "39": "Party starts; the Collector's car arrives; A/B/C vote",
+    "40": "TWIST: Bucket Hat Guy takes off his hat: the Prof, at every birthday all along"
+   },
+   "hints": [
+    "ep 31 secret: she bakes for two (the second cake always eaten by morning)",
+    "ep 35/36: B = birthday cake; the note is signed -P",
+    "ep 36 secret: THE PROF NEVER MISSED (every birthday)"
+   ],
+   "turn_ep5": "ep 35: the Prof's hidden ink proves he is already here",
+   "setback_ep8": "ep 38: the midnight visitor seems to take the cake (and the page in it) to a black car; status bar red",
+   "vote_ep9": "ep 39: how to handle the Collector at the party (A/B/C)",
+   "twist_ep10": "ep 40: the Prof is Bucket Hat Guy and kept his promise every year",
+   "next_hook": "The Prof hands over a page and says the next piece is across the ocean: New York by ship (chapter 5).",
+   "note": "Written on the ep 36 run; eps 31-35 kept as made."
+  }
  },
  "look": "flat"
 }
