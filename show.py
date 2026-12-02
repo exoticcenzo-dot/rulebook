@@ -1496,7 +1496,7 @@ class Show:
                 xs_ = [c_["x"] for c_ in cast.values()]; fxc = (min(xs_) + max(xs_)) / 2
                 zc = clamp(1.5 - (max(xs_) - min(xs_)) / 1400, 1.2, 1.5) + .03 * pr; hy += 90
             ox_ = clamp(W / 2 - zc * fxc, W - zc * W, 0)
-            oy_ = clamp(800 - zc * hy, H - zc * H, 0)
+            oy_ = clamp((800 if wide_ else 690) - zc * hy, H - zc * H, 0)  # 2026-12-02: face sits above the caption band
             dt = t - cur[0]; md_ = cast[spk].get("mood")
             if md_ in ("shock", "angry", "happy"):
                 # punch-in on reactions/punchlines: snap ~14% tighter, hold, then ease back out
@@ -1628,7 +1628,7 @@ class Show:
             if cr_ and dl_ > .1:  # fan idea credit (only real commenters): "IDEA BY @USER"
                 cr_ = cr_ if isinstance(cr_, dict) else {"user": str(cr_)}
                 ct_ = ("%s BY @%s" % (str(cr_.get("what", "IDEA")).upper()[:14], str(cr_["user"]).lstrip("@").upper()[:20]))
-                cw_ = int(len(ct_) * 19 + 110); yb_ = 1395 + int(70 * (1 - min(1, (dl_ - .1) / .25)) ** 2)
+                cw_ = int(len(ct_) * 19 + 110); yb_ = 1448 + int(70 * (1 - min(1, (dl_ - .1) / .25)) ** 2)
                 ov_ = img.copy(); cv2.rectangle(ov_, (540 - cw_ // 2, yb_), (540 + cw_ // 2, yb_ + 62), (24, 22, 30), -1)
                 img = cv2.addWeighted(ov_, .88, img, .12, 0)
                 cv2.circle(img, (540 - cw_ // 2 + 38, yb_ + 27), 15, (60, 220, 255), -1, cv2.LINE_AA)
@@ -1810,14 +1810,14 @@ class Show:
             for i_, w_ in zip(ch, wl):
                 on = i_ == k; key = X.is_key(ws[i_])
                 c_ = ((90, 235, 255) if key else col) if on else (255, 255, 255)
-                text(img, ws[i_].upper(), x + w_ / 2, 1240 + yb_, int(wsz(i_) * f_ / 2) * 2, col=c_)
+                text(img, ws[i_].upper(), x + w_ / 2, 1300 + yb_, int(wsz(i_) * f_ / 2) * 2, col=c_)
                 x += w_ + sp * sc_ * f_
             return
         wl = [(font.getlength(ws[i_].upper()) + 3 * len(ws[i_])) * ((size + pop) / size if i_ == k else 1) for i_ in ch]
         x = 505 - (sum(wl) + sp * (len(ch) - 1)) / 2
         for i_, w_ in zip(ch, wl):
             on = i_ == k
-            text(img, ws[i_].upper(), x + w_ / 2, 1240, int(size + (pop if on else 0)), col=col if on else (255, 255, 255))
+            text(img, ws[i_].upper(), x + w_ / 2, 1300, int(size + (pop if on else 0)), col=col if on else (255, 255, 255))
             x += w_ + sp
 
     def bubble(s, img, cur, t, cast, A):

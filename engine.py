@@ -565,7 +565,7 @@ def fig_illus(img, cam, x, y, P, L, t, mood="neutral", mo=None, look=(0.0, 0.0),
     # head (big, like trending cartoon stickmen)
     zh = z * 1.22
     hc, R = Wp(P["head"]), 60 * zh
-    hc = (hc[0] + 4 * zh, hc[1] - 34 * zh)
+    hc = (hc[0] + 4 * zh, hc[1] - 34 * zh - (mo or 0) * 6 * zh)  # 2026-12-02: head lifts on stressed syllables
     hair = L.get("hair"); hcol = tuple(L.get("hair_col", (36, 34, 40)))
     hl = (hlag[0] * zh, hlag[1] * zh)  # follow-through: hair trails the head's motion
     if hair == "afro": _oc(img, (hc[0] - 4 * zh + hl[0], hc[1] - 14 * zh + hl[1]), R * 1.32, hcol, o)
@@ -602,28 +602,44 @@ def fig_illus(img, cam, x, y, P, L, t, mood="neutral", mo=None, look=(0.0, 0.0),
     red = L.get("red_eyes"); scl = (200, 196, 252) if red else (255, 255, 255)
     # idle blink every ~3-4 s, offset per character (never while shocked)
     bph = (sum(map(ord, str(L.get("name", "")))) % 17) / 5.0
-    blink = mood not in ("shock", "relief") and ((t + bph) % 3.6) < .11
+    bk_ = (t + bph) % 3.6
+    blink = mood not in ("shock", "relief") and .033 <= bk_ < .1  # closed frames
+    half_ = mood not in ("shock", "relief") and (bk_ < .033 or .1 <= bk_ < .133)  # 2026-12-02: half-open frame either side
     if mood == "sideeye": look = (-1.1, .1)  # 2026-12-01 expressions: side-eye looks away, flat lids
     for e_ in (e1, e2):
-        ry = 13 if mood == "shock" else 11
+        ex_ = 15.5 if mood == "shock" else 11.5; ry = 18.5 if mood == "shock" else 12.5  # 2026-12-02: bigger eyes, shock 1.45x
         if mood == "relief":  # closed happy/relieved eyes: upward arcs
             cv2.ellipse(img, ipt((e_[0], e_[1] + 3 * zh)), (int(10 * zh * 8), int(8 * zh * 8)), 0, 200, 340, INK, max(1, int(4.2 * zh)), cv2.LINE_AA, 3)
             continue
         if blink:
             line(img, (e_[0] - 10 * zh, e_[1] + 2 * zh), (e_[0] + 10 * zh, e_[1] + 2 * zh), 4.2 * zh, INK)
             continue
-        cv2.ellipse(img, ipt(e_), (int((10 * zh + o * .6) * 8), int((ry * zh + o * .6) * 8)), 0, 0, 360, INK, -1, cv2.LINE_AA, 3)
-        cv2.ellipse(img, ipt(e_), (int(10 * zh * 8), int(ry * zh * 8)), 0, 0, 360, scl, -1, cv2.LINE_AA, 3)
-        pr = 3.6 if mood == "shock" else 5.2
+        e_ = (e_[0], e_[1] - (4 * zh if mood == "shock" else 0))
+        cv2.ellipse(img, ipt(e_), (int((ex_ * zh + o * .6) * 8), int((ry * zh + o * .6) * 8)), 0, 0, 360, INK, -1, cv2.LINE_AA, 3)
+        cv2.ellipse(img, ipt(e_), (int(ex_ * zh * 8), int(ry * zh * 8)), 0, 0, 360, scl, -1, cv2.LINE_AA, 3)
+        pr = 2.6 if mood == "shock" else (5.0 if mood == "angry" else 6.0)  # pinprick pupils in shock
         lx_, ly_ = look  # eye-line (2026-11-30): pupils look at whoever they are listening to
         px_, py_ = e_[0] + (3 + 4 * lx_) * zh, e_[1] + (1 + 4 * ly_) * zh
         circle(img, (px_, py_), pr * zh, INK)
         circle(img, (px_ - 1.5 * zh, py_ - 2.5 * zh), 1.5 * zh, (255, 255, 255))
-        if red or mood in ("smug", "focus", "sideeye", "determined"):  # heavy lids
-            lid = (e_[1] - (ry - 1) * zh, e_[1] - (2 if red else 4) * zh)
-            cv2.rectangle(img, ipt((e_[0] - 12 * zh, lid[0] - 3 * zh)), ipt((e_[0] + 12 * zh, lid[1])), skin, -1, cv2.LINE_AA, 3)
-            line(img, (e_[0] - 10 * zh, lid[1]), (e_[0] + 10 * zh, lid[1]), 3.4 * zh, INK)
-    br = {"focus": 5, "angry": 8, "shock": -7, "smug": -2, "happy": -3, "determined": 9, "sideeye": 3, "relief": -4}.get(mood, 0) * zh
+        if half_ or (red and mood != "shock") or mood in ("smug", "focus", "sideeye", "determined", "angry"):  # lids (shock pops even sleepy eyes open)
+            lid_lo = 0 if half_ else (2 if red else ({"focus": 7, "angry": 6}.get(mood, 4)))
+            lid = (e_[1] - (ry - 1) * zh, e_[1] - lid_lo * zh)
+            # 2026-12-02: the lid is clipped to the eye shape (no skin box over the hair); angry lids slant to the nose
+            sl_ = 0.0
+            if mood == "angry" and not half_ and not red: sl_ = (.35 if e_[0] < hc[0] + 22 * zh else -.35)
+            if half_: lid = (lid[0], e_[1] + 1 * zh)
+            pts_, cut_ = [], []
+            for a_ in range(0, 360, 10):
+                px2 = e_[0] + ex_ * zh * math.cos(math.radians(a_)); py2 = e_[1] + ry * zh * math.sin(math.radians(a_))
+                yc_ = lid[1] + sl_ * (px2 - e_[0])
+                if py2 > yc_: cut_.append((px2, yc_)); py2 = yc_
+                pts_.append((px2, py2))
+            cv2.fillPoly(img, [np.array([ipt(q_) for q_ in pts_])], skin, cv2.LINE_AA, 3)
+            if cut_:
+                xs2 = [q_[0] for q_ in cut_]; xa_, xb_ = min(xs2), max(xs2)
+                line(img, (xa_, lid[1] + sl_ * (xa_ - e_[0])), (xb_, lid[1] + sl_ * (xb_ - e_[0])), 3.6 * zh, INK)
+    br = {"focus": 5, "angry": 11, "shock": -9, "smug": -2, "happy": -3, "determined": 9, "sideeye": 3, "relief": -4}.get(mood, 0) * zh
     if mood == "sad":  # worried brows: inner ends up
         line(img, (e1[0] - 11 * zh, e1[1] - 17 * zh), (e1[0] + 9 * zh, e1[1] - 24 * zh), 5 * zh, INK)
         line(img, (e2[0] - 9 * zh, e2[1] - 24 * zh), (e2[0] + 11 * zh, e2[1] - 17 * zh), 5 * zh, INK)
@@ -631,14 +647,30 @@ def fig_illus(img, cam, x, y, P, L, t, mood="neutral", mo=None, look=(0.0, 0.0),
         line(img, (e1[0] - 11 * zh, e1[1] - 19 * zh), (e1[0] + 9 * zh, e1[1] - 19 * zh), 5 * zh, INK)
         line(img, (e2[0] - 9 * zh, e2[1] - 26 * zh), (e2[0] + 11 * zh, e2[1] - 30 * zh), 5 * zh, INK)
     else:
-        line(img, (e1[0] - 11 * zh, e1[1] - 19 * zh - br * .2), (e1[0] + 9 * zh, e1[1] - 19 * zh + br), 5 * zh, INK)
-        line(img, (e2[0] - 9 * zh, e2[1] - 19 * zh + br), (e2[0] + 11 * zh, e2[1] - 19 * zh - br * .2), 5 * zh, INK)
+        by_ = (27 if mood == "shock" and hair not in ("cap", "beanie") else 21) * zh  # 2026-12-02: thicker brows that read at phone size; shock lifts them
+        line(img, (e1[0] - 13 * zh, e1[1] - by_ - br * .2), (e1[0] + 10 * zh, e1[1] - by_ + br), 6.5 * zh, INK)
+        line(img, (e2[0] - 10 * zh, e2[1] - by_ + br), (e2[0] + 13 * zh, e2[1] - by_ - br * .2), 6.5 * zh, INK)
     mc = (hc[0] + 22 * zh, hc[1] + 30 * zh)
     if mo is not None and mo > .08 and mood != "happy":
         # lip-sync (2026-11-30): mouth size follows the voice; the face keeps its real expression
-        mw, mh = (8 + 7 * mo) * zh, (3 + 11 * mo) * zh
-        cv2.ellipse(img, ipt((mc[0], mc[1] + 2 * zh)), (int(mw * 8), int(mh * 8)), 0, 0, 360, INK, -1, cv2.LINE_AA, 3)
-        if mo > .45: cv2.ellipse(img, ipt((mc[0], mc[1] + 2 * zh + mh * .45)), (int(mw * .6 * 8), int(mh * .35 * 8)), 0, 0, 360, (90, 90, 220), -1, cv2.LINE_AA, 3)
+        # 2026-12-02 mouth library (from a 5.9M-view 2D skit): small O, open with top teeth, wide with tongue;
+        # angry talks through gritted teeth, shock talks in a tall O
+        my_ = mc[1] + 2 * zh
+        if mood == "angry":
+            gw_, gh_ = 11 * zh, (4 + 6 * mo) * zh
+            cv2.rectangle(img, ipt((mc[0] - gw_ - 2 * zh, my_ - gh_ - 2 * zh)), ipt((mc[0] + gw_ + 2 * zh, my_ + gh_ + 2 * zh)), INK, -1, cv2.LINE_AA, 3)
+            cv2.rectangle(img, ipt((mc[0] - gw_, my_ - gh_)), ipt((mc[0] + gw_, my_ + gh_)), (250, 250, 250), -1, cv2.LINE_AA, 3)
+            line(img, (mc[0] - gw_, my_), (mc[0] + gw_, my_), 2.2 * zh, INK)
+            for k_ in (-.5, 0, .5): line(img, (mc[0] + gw_ * k_, my_ - gh_), (mc[0] + gw_ * k_, my_ + gh_), 2 * zh, INK)
+        elif mood == "shock" or mo < .28:
+            mw, mh = ((7 + 5 * mo) * zh, (8 + 10 * mo) * zh) if mood == "shock" else ((6 + 6 * mo) * zh, (4 + 9 * mo) * zh)
+            cv2.ellipse(img, ipt((mc[0], my_)), (int(mw * 8), int(mh * 8)), 0, 0, 360, INK, -1, cv2.LINE_AA, 3)
+            if mood == "shock": cv2.ellipse(img, ipt((mc[0], my_ + mh * .5)), (int(mw * .6 * 8), int(mh * .35 * 8)), 0, 0, 360, (90, 90, 220), -1, cv2.LINE_AA, 3)
+        else:
+            mw, mh = (11 + 6 * mo) * zh, (5 + 11 * mo) * zh
+            cv2.ellipse(img, ipt((mc[0], my_)), (int(mw * 8), int(mh * 8)), 0, 0, 360, INK, -1, cv2.LINE_AA, 3)
+            cv2.ellipse(img, ipt((mc[0], my_ - mh + 3.5 * zh)), (int(mw * .78 * 8), int(3.2 * zh * 8)), 0, 0, 180, (250, 250, 250), -1, cv2.LINE_AA, 3)
+            if mo > .55: cv2.ellipse(img, ipt((mc[0], my_ + mh * .5)), (int(mw * .55 * 8), int(mh * .38 * 8)), 0, 0, 360, (90, 90, 220), -1, cv2.LINE_AA, 3)
     elif mood == "happy" and mo is not None and mo > .08:
         cv2.ellipse(img, ipt(mc), (int(15 * zh * 8), int((7 + 9 * mo) * zh * 8)), 0, 0, 180, INK, -1, cv2.LINE_AA, 3)
         cv2.ellipse(img, ipt((mc[0], mc[1] + (3 + 5 * mo) * zh)), (int(7 * zh * 8), int(4 * zh * 8)), 0, 0, 180, (90, 90, 220), -1, cv2.LINE_AA, 3)

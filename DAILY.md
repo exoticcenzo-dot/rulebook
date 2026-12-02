@@ -130,3 +130,13 @@ A location with an image at assets/bg/<set>.jpg (9:16, ground line at about 70% 
 - Cast field `intro` (40 chars, lower case): NEW CHARACTER banner + name tag on that character's first line of the episode.
 - Top-level `blank` (26 chars): fill-in-the-blank comment bar under the vote, e.g. "CLYDE SHOULD ___".
 - End card now says TOP COMMENT PICKS: A OR B. Status chips with numbers count up/down when they change.
+
+## Faces and framing (2026-12-02, from a 5.9M-view 2D skit breakdown and a frame critique of Ep 35)
+All automatic:
+- Close-ups put the face above the caption band (captions moved down to y 1300), so the mouth and lip-sync are never covered.
+- Bigger eyes; "shock" eyes grow about 1.45x with pinprick pupils and lifted brows, and pop open even on sleepy/red-eyed characters (Clyde).
+- Thicker brows that read at phone size; "angry" gets steep brows and lids that slant toward the nose.
+- Eyelids stay inside the eye shape (no skin-coloured box over hair or hats).
+- Mouth library while talking: small O on quiet syllables, open mouth with a top-teeth bar, wide open with tongue on loud ones; "angry" talks through gritted teeth, "shock" in a tall O.
+- Blinks have a half-closed frame either side; the head lifts slightly on stressed syllables.
+So pick moods for each line: shock and angry now read from across the room.
