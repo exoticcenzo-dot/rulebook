@@ -201,3 +201,14 @@ def vhs(img, t, seed=0):
         out[y:y + h] = np.roll(out[y:y + h], int(r.integers(-60, 60)), axis=1)
         out[y:y + h] = cv2.addWeighted(out[y:y + h], .7, np.full_like(out[y:y + h], 230), .3, 0)
     return out
+
+# ---------- 2026-12-02: impact by omission ----------
+def slam(rng=None):
+    """Off-screen hit for a blackout: noise crack plus a deep thud and a short ring-out."""
+    rng = rng or np.random.default_rng(7)
+    q = _q(1.0)
+    crack = rng.normal(0, 1, len(q)) * np.exp(-q * 55)
+    f = 32 + 90 * np.exp(-q * 14)
+    thud = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-q * 4)
+    ring = np.sin(2 * np.pi * 2093 * q) * np.exp(-q * 6) * .08
+    return (np.tanh((crack * .8 + thud * 1.2) * 1.4) * .8 + ring).astype(np.float32)

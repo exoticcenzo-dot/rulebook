@@ -119,3 +119,14 @@ Backgrounds use the builders' own flat shapes with thin clean ink edges (no pain
 ## Painted backgrounds (2026-12-01)
 A location with an image at assets/bg/<set>.jpg (9:16, ground line at about 70% height, no people) uses that painted semi-realistic background instead of the code-drawn set, with real lens blur in close-ups. Painted so far: vicfalls, falls. Other sets still use the code-drawn version until a painting is added. The renderer keeps the camera inside the picture.
 - On painted locations the cast is relit from the painting (2026-12-01): key-light side and colour read from the painting, per-shape toon shadows on the far side of every inked shape, lit edges in the key colour, ambient colour and exposure matched, a soft light wrap, the painting's softness, and one shared film grain. Background people and pun signs are drawn inside the painting (smaller, softened, coloured by its light); indoor painted sets have no code-drawn crowd. Rendering takes about 1 s per frame (about 13 minutes per episode).
+
+## Format toolkit (2026-12-02, from vidIQ outlier research; see the FORMAT TOOLKIT rule)
+- Line option `gloss` (24 chars): a word explained in a cream pill under the status bar, e.g. "IWE = HEY YOU". Not on the first line.
+- Line option `fact`: a green REAL: pill, e.g. "REAL: THE FALLS ARE 108 M TALL" (true facts only).
+- Line option `notif`: {"from": "THE PROF", "text": "I'M ALREADY HERE"}: a phone notification drops in for the line (with a blip).
+- Line option `blackout`: true or seconds into the line: 0.45 s black frame with a slam, music cut. The hit happens off screen.
+- Line option `credit`: {"user": "handle", "what": "IDEA"} (or just the handle): "IDEA BY @HANDLE" pill under the captions with a chime. Real commenters only.
+- Shot field `timecard`: "3 HOURS LATER..." full-screen purple sunburst card before the shot (adds 1.0 s; counts toward 25 s).
+- Cast field `intro` (40 chars, lower case): NEW CHARACTER banner + name tag on that character's first line of the episode.
+- Top-level `blank` (26 chars): fill-in-the-blank comment bar under the vote, e.g. "CLYDE SHOULD ___".
+- End card now says TOP COMMENT PICKS: A OR B. Status chips with numbers count up/down when they change.

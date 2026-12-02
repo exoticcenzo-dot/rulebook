@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """THE RULE BOOK: script-driven dialogue episodes.
 usage: show.py still EP t1 t2.. | show.py render EP"""
-import sys, os, json, math, random, subprocess, wave, textwrap, zlib
+import sys, os, re, json, math, random, subprocess, wave, textwrap, zlib
 import numpy as np, cv2
 import film as F
 import engine as E
@@ -1218,10 +1218,14 @@ class Show:
         t = 0; s.tl = []; s.ev = []; s.info = {}; s.sp = []
         s.stat_ev = [(0.0, list(s.e.get("status") or []))]  # live status bar: (time, chips)
         s.drops = []  # music cuts (start time) for twists
+        s.blackouts = []; s.intros = []  # 2026-12-02 research tools
         for sh in s.e["shots"]:
             a = t; lines = []; rw = None
             if sh.get("rewind") and s.tl:  # VHS rewind into this shot (replays the previous shot backwards)
                 rw = (t, t + .7); t += .7
+            tc = None
+            if sh.get("timecard"):  # 2026-12-02: full-screen time-skip card ("3 HOURS LATER...") before the shot
+                tc = (t, t + 1.0); t += 1.0
             for ln in sh["lines"]:
                 # silent beat (silent episodes): {"beat": seconds} shows the text as an on-screen action caption, no voice
                 bt = ln[2].get("beat") if len(ln) > 2 and isinstance(ln[2], dict) else None
@@ -1231,6 +1235,11 @@ class Show:
                 o_ = ln[2] if len(ln) > 2 and isinstance(ln[2], dict) else {}
                 if o_.get("status") is not None: s.stat_ev.append((t, list(o_["status"])))
                 if o_.get("drop"): s.drops.append(t)
+                if o_.get("blackout"):  # impact by omission: the hit happens off screen, on a black frame
+                    off_ = 0.0 if o_["blackout"] is True else float(o_["blackout"]); s.blackouts.append((t + off_, t + off_ + .45))
+                for c_ in sh.get("cast", []):  # NEW CHARACTER intro on their first line of the episode
+                    if c_.get("intro") and c_["who"] == ln[0] and c_["who"] not in {w_ for _, w_, _ in s.intros}:
+                        s.intros.append((t, c_["who"], str(c_["intro"])))
                 lines.append((t, t + d, ln)); t += d
             card = end = None
             if sh.get("card"):
@@ -1242,7 +1251,7 @@ class Show:
                 d = max(1.3, (len(x) + len(y)) / 44100 + .25)
                 if s.e.get("vote"): d += 1.3  # on-screen vote: time to read the options
                 end = (t, t + d); t += d
-            s.tl.append(dict(a=a, b=t, sh=sh, lines=lines, card=card, end=end, rw=rw))
+            s.tl.append(dict(a=a, b=t, sh=sh, lines=lines, card=card, end=end, rw=rw, tc=tc))
         if s.e.get("promo"):
             x = V.say("cenzo", "NEED A VIDEO LIKE THIS FOR YOUR BUSINESS? MESSAGE ME. WE MAKE THEM.")
             s.sp.append((t + .25, x)); d = max(4.5, len(x) / 44100 + 1.0)
@@ -1269,6 +1278,16 @@ class Show:
         divider and a label on each side; captions run across the bottom as usual. Rule card, end card and the
         hook frame stay full-screen."""
         x = s.shot_at(t); sh = x["sh"]; sp = sh.get("split")
+        if not getattr(s, "_inner", False) and any(a_ <= t < b_ for a_, b_ in getattr(s, "blackouts", [])):
+            img = np.zeros((H, W, 3), np.uint8)  # impact by omission: black frame, the sound does the work
+            text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
+            return img
+        tc = x.get("tc")
+        if tc and tc[0] <= t < tc[1] and not getattr(s, "_inner", False):
+            img = s.timecard(str(sh["timecard"]), t - tc[0])
+            text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
+            if getattr(s, "fx", False): img = X.transition(img, t, s.cuts)
+            return img
         rw = x.get("rw")
         if rw and rw[0] <= t < rw[1] and not getattr(s, "_inner", False):
             k_ = s.tl.index(x); pv_ = s.tl[k_ - 1]; p_ = (t - rw[0]) / (rw[1] - rw[0])
@@ -1304,6 +1323,28 @@ class Show:
             if getattr(s, "fx", False) and LOOK != "flat": img = X.grain(img, t)
             return img
         return s._frame(t)
+
+    _RAYS = None
+    def timecard(s, txt, u):
+        """Time-skip card (2026-12-02, from Savage Mum / 30-day series research): purple sunburst that turns slowly,
+        the text slams in big and yellow with a 3D extrusion, then holds. Our own design, no borrowed show assets."""
+        if Show._RAYS is None:
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            Show._RAYS = (np.arctan2(yy - H * .45, xx - W / 2), np.hypot(yy - H * .45, xx - W / 2) / H)
+        ang, rad = Show._RAYS
+        ray = (np.sin(ang * 14 + u * .9) > 0).astype(np.float32)
+        base = np.array((70, 22, 60), np.float32); lit = np.array((120, 40, 105), np.float32)
+        img = base + (lit - base) * (ray * .55 + .45 * (1 - np.clip(rad * 1.6, 0, 1)))[..., None]
+        img = img.astype(np.uint8)
+        txt = txt.upper().strip()
+        lines_ = textwrap.wrap(txt, 12)[:3]; body = "\n".join(lines_)
+        fs = 128 if max(len(l_) for l_ in lines_) <= 9 else 104
+        sc = X.bounce(u, .32); fz = int(fs * sc / 2) * 2
+        y0 = 700 - (len(lines_) - 1) * fs // 2
+        for dz in range(10, 0, -1):
+            text(img, body, 540 + dz, y0 + dz, fz, col=(30 + dz * 3, 20 + dz * 2, 60 + dz * 5), glow=0)
+        text(img, body, 540, y0, fz, col=(60, 225, 255), glow=.3)
+        return img
 
     def _frame(s, t, focus=None, bare=False):
         x = s.shot_at(t); sh = x["sh"]; st = t - x["a"]
@@ -1506,15 +1547,20 @@ class Show:
         # live status bar (2026-11-30): up to 3 stakes chips under the series tag that can change mid-episode
         # (line option {"status": [...]}): a changed chip pops and flashes; a chip starting with "!" is a red danger chip;
         # in a "mystery" shot the numbers glitch to "?"
-        cur_st, chg_t, chg = [], -9.0, set()
+        cur_st, chg_t, chg = [], -9.0, set(); old_st = []
         for i_e, (te, ch_) in enumerate(s.stat_ev):
             if te <= t:
                 prev_ = cur_st; cur_st = ch_
-                if i_e: chg = {j for j, c_ in enumerate(ch_) if j >= len(prev_) or prev_[j] != c_}; chg_t = te
+                if i_e: chg = {j for j, c_ in enumerate(ch_) if j >= len(prev_) or prev_[j] != c_}; chg_t = te; old_st = prev_
         if cur_st and not (hk and (t < 2.2 or sh.get("loop"))) and not (x["end"] and x["end"][0] <= t) and not (x["card"] and x["card"][0] <= t):
             chips = []
-            for c_ in cur_st[:2]:
+            for jj_, c_ in enumerate(cur_st[:2]):
                 c_ = str(c_).upper(); red_ = c_.startswith("!"); c_ = c_.lstrip("!")[:14]
+                if jj_ in chg and t - chg_t < .6 and jj_ < len(old_st):  # 2026-12-02: numbers count up/down to the new value
+                    n_new = re.search(r"\d+", c_); n_old = re.search(r"\d+", str(old_st[jj_]))
+                    if n_new and n_old:
+                        v_ = round(int(n_old.group()) + (int(n_new.group()) - int(n_old.group())) * ease((t - chg_t) / .6))
+                        c_ = c_[:n_new.start()] + str(v_) + c_[n_new.end():]
                 if sh.get("mystery") and int(t * 12) % 3: c_ = "".join("?" if ch.isdigit() else ch for ch in c_)
                 chips.append((c_, red_))
             ws_ = [len(c_) * 19 + 34 for c_, _ in chips]
@@ -1547,6 +1593,60 @@ class Show:
                 img = cv2.addWeighted(ov_, .95, img, .05, 0)
                 cv2.rectangle(img, (sx_ - cw_ // 2, cy_), (sx_ + cw_ // 2, cy_ + int(84 * sc_)), (250, 250, 250), 5)
                 text(img, ct, sx_, cy_ + 4, fs_, track=3, glow=0)
+        # 2026-12-02 research tools (see DAILY.md): gloss / fact pills, phone notification, fan idea credit, NEW CHARACTER intro
+        lnc_ = cur or vo_
+        o_ = lnc_[2][2] if lnc_ and len(lnc_[2]) > 2 and isinstance(lnc_[2][2], dict) else {}
+        busy_ = (x["card"] and x["card"][0] <= t) or (x["end"] and x["end"][0] <= t) or (s.e.get("hook") and t < 2.2)
+        if o_ and not busy_:
+            dl_ = t - lnc_[0]; py_ = 396
+            if o_.get("gloss"):  # Shona/slang word explained, e.g. "IWE = HEY YOU"
+                gt_ = str(o_["gloss"]).upper()[:24]; gw_ = int(len(gt_) * 19 + 44); sc_ = X.bounce(dl_, .22)
+                ov_ = img.copy(); cv2.rectangle(ov_, (540 - gw_ // 2, py_), (540 + gw_ // 2, py_ + 54), (235, 246, 250), -1)
+                img = cv2.addWeighted(ov_, .95, img, .05, 0); cv2.rectangle(img, (540 - gw_ // 2, py_), (540 + gw_ // 2, py_ + 54), (24, 22, 30), 3)
+                text(img, gt_, 540, py_ + 4, int(32 * sc_), col=(24, 22, 30), track=2, glow=0); py_ += 70
+            if o_.get("fact"):  # a REAL fact that makes the joke land, e.g. "REAL: THE FALLS ARE 108 M TALL"
+                ft_ = str(o_["fact"]).upper(); ft_ = ft_ if ft_.startswith("REAL") else "REAL: " + ft_
+                fl_ = textwrap.wrap(ft_, 30)[:2]; fh_ = 50 + 40 * (len(fl_) - 1); fw_ = int(max(len(l_) for l_ in fl_) * 18 + 50)
+                ov_ = img.copy(); cv2.rectangle(ov_, (540 - fw_ // 2, py_), (540 + fw_ // 2, py_ + fh_), (40, 110, 30), -1)
+                img = cv2.addWeighted(ov_, .9 * ease(dl_ / .2), img, 1 - .9 * ease(dl_ / .2), 0)
+                text(img, "\n".join(fl_), 540, py_ + 4, 30, alpha=ease(dl_ / .2), track=1, glow=0)
+            nf_ = o_.get("notif")
+            if nf_:  # phone push notification dropping from the top (texts, DMs, bank alerts, posts)
+                nf_ = nf_ if isinstance(nf_, dict) else {"from": "MESSAGE", "text": str(nf_)}
+                yv_ = int(-170 + (420 + 170) * X.bounce(dl_, .3) if dl_ < .3 else 420)
+                if lnc_[1] - t < .2: yv_ = int(420 - (1 - (lnc_[1] - t) / .2) * 590)
+                if yv_ > -160:
+                    ov_ = img.copy(); cv2.rectangle(ov_, (70, yv_), (1010, yv_ + 150), (248, 246, 244), -1)
+                    for cx_ in (70, 1010):
+                        for cy_ in (yv_, yv_ + 150): cv2.circle(ov_, (cx_, cy_), 2, (248, 246, 244), -1)
+                    img = cv2.addWeighted(ov_, .97, img, .03, 0)
+                    cv2.circle(img, (140, yv_ + 75), 38, (90, 200, 70), -1, cv2.LINE_AA)
+                    text(img, str(nf_.get("from", "M")).upper()[:1], 140, yv_ + 46, 46, glow=0)
+                    text(img, str(nf_.get("from", "MESSAGE")).upper()[:22] + "  ·  NOW", 560, yv_ + 18, 30, col=(90, 90, 100), track=1, glow=0)
+                    text(img, "\n".join(textwrap.wrap('"%s"' % str(nf_.get("text", "")).upper(), 28)[:2]), 560, yv_ + 62, 36, col=(24, 22, 30), glow=0)
+            cr_ = o_.get("credit")
+            if cr_ and dl_ > .1:  # fan idea credit (only real commenters): "IDEA BY @USER"
+                cr_ = cr_ if isinstance(cr_, dict) else {"user": str(cr_)}
+                ct_ = ("%s BY @%s" % (str(cr_.get("what", "IDEA")).upper()[:14], str(cr_["user"]).lstrip("@").upper()[:20]))
+                cw_ = int(len(ct_) * 19 + 110); yb_ = 1395 + int(70 * (1 - min(1, (dl_ - .1) / .25)) ** 2)
+                ov_ = img.copy(); cv2.rectangle(ov_, (540 - cw_ // 2, yb_), (540 + cw_ // 2, yb_ + 62), (24, 22, 30), -1)
+                img = cv2.addWeighted(ov_, .88, img, .12, 0)
+                cv2.circle(img, (540 - cw_ // 2 + 38, yb_ + 27), 15, (60, 220, 255), -1, cv2.LINE_AA)
+                cv2.rectangle(img, (540 - cw_ // 2 + 32, yb_ + 40), (540 - cw_ // 2 + 44, yb_ + 50), (200, 200, 200), -1)
+                text(img, ct_, 540 + 25, yb_ + 8, 32, col=(140, 255, 170), track=2, glow=0)
+        for ti_, who_, sub_ in s.intros:
+            if ti_ <= t < ti_ + 2.0 and who_ in cast and not busy_:
+                di_ = t - ti_; ki_ = ease(di_ / .2) * (1 - ease((di_ - 1.75) / .25))
+                ov_ = img.copy(); cv2.rectangle(ov_, (300, 400), (780, 462), (40, 190, 250), -1)
+                img = cv2.addWeighted(ov_, .95 * ki_, img, 1 - .95 * ki_, 0)
+                text(img, "NEW CHARACTER", 540, 404, 40, col=(20, 20, 24), alpha=ki_, track=4, glow=0)
+                nm_ = str(CAST.get(who_, {}).get("name", who_)).upper(); xo_ = int(-500 * (1 - ease(di_ / .25)))
+                nw_ = int(len(nm_) * 34 + 60); sw_ = int(len(sub_) * 17 + 50)
+                ov_ = img.copy(); cv2.rectangle(ov_, (540 - nw_ // 2 + xo_, 476), (540 + nw_ // 2 + xo_, 556), (40, 190, 250), -1)
+                cv2.rectangle(ov_, (540 - sw_ // 2 + xo_, 556), (540 + sw_ // 2 + xo_, 608), (24, 22, 30), -1)
+                img = cv2.addWeighted(ov_, .95 * ki_, img, 1 - .95 * ki_, 0)
+                text(img, nm_, 540 + xo_, 480, 60, col=(20, 20, 24), alpha=ki_, track=3, glow=0)
+                text(img, sub_.lower()[:40], 540 + xo_, 562, 32, alpha=ki_, track=1, glow=0)
         # WHAT IF shot (2026-12-01): the losing vote option played out, framed like a phone screen with a banner
         if sh.get("whatif") and not (x["end"] and x["end"][0] <= t) and not (s.e.get("hook") and t < 2.2):
             g_ = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); img = cv2.addWeighted(img, .6, g_, .4, 0)
@@ -1588,7 +1688,14 @@ class Show:
                 for i, o in enumerate(vote[:3]):
                     text(img, "%s  %s" % ("ABC"[i], o.upper()), 540, py0 + 40 + i * 108, 66, alpha=ease((t - x["end"][0] - 1.1 - .15 * i) / .2), track=2, glow=.2)
                 lets = ", ".join("ABC"[:nv][:-1]) + " OR " + "ABC"[nv - 1]
-                text(img, "COMMENT " + lets, 540, py0 + 50 + nv * 108, 46, col=A, alpha=ease((t - x["end"][0] - 1.5) / .2), track=4, glow=.2)
+                text(img, "TOP COMMENT PICKS: " + lets, 540, py0 + 50 + nv * 108, 44, col=A, alpha=ease((t - x["end"][0] - 1.5) / .2), track=3, glow=.2)
+                bl_ = s.e.get("blank")  # 2026-12-02: fill-in-the-blank comment bar, e.g. "MTORIRO SHOULD ___"
+                if bl_ and t > x["end"][0] + 1.6:
+                    kb_ = ease((t - x["end"][0] - 1.6) / .2); by_ = py0 + ph + 34
+                    ov_ = img.copy(); cv2.rectangle(ov_, (110, by_), (970, by_ + 96), (248, 246, 244), -1)
+                    img = cv2.addWeighted(ov_, .96 * kb_, img, 1 - .96 * kb_, 0)
+                    cv2.circle(img, (172, by_ + 48), 24, tuple(int(c_ * kb_) for c_ in (90, 200, 70)), -1, cv2.LINE_AA)
+                    text(img, str(bl_).upper()[:26], 565, by_ + 22, 44, col=(60, 60, 70), alpha=kb_, track=1, glow=0)
 
         if sh.get("promo"):
             k = ease(st / .2)
@@ -1828,9 +1935,15 @@ class Show:
                 for a_, b_, ln in x["lines"]:
                     o_ = ln[2] if len(ln) > 2 and isinstance(ln[2], dict) else {}
                     if o_.get("callout"): add(fx, a_ + .15, X.chime() if o_.get("good") else X.buzz(), .9)
+                    if o_.get("notif"): add(fx, a_ + .05, X.notify(), 1.0)
+                    if o_.get("credit"): add(fx, a_ + .1, X.chime(), .5)
+                    if o_.get("gloss") or o_.get("fact"): add(fx, a_ + .02, X.tick(), .8)
+                if x.get("tc"): add(fx, x["tc"][0], X.boom(), 1.0); add(fx, x["tc"][0] + .05, X.chime(), .4)
                 if x["sh"].get("mystery"): add(fx, x["a"], X.braam(), 1.3); mutes.append((x["a"], x["b"]))
                 if getattr(s, "cine", False):
                     if x["end"]: add(fx, x["end"][0], X.braam(), 1.4); mutes.append((x["end"][0], x["end"][1]))
+            for i_, _, _ in s.intros: add(fx, i_ + .05, X.chime(), .7)
+            for a_, b_ in s.blackouts: add(fx, a_, X.slam(rng), 1.5); mutes.append((a_, b_ + .15))
             for d_ in s.drops:
                 xx = s.shot_at(d_); add(fx, d_, X.braam(), 1.4); mutes.append((d_, min(xx["b"], d_ + 3.0)))
             for a_, b_ in mutes:
