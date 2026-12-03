@@ -1281,11 +1281,12 @@ class Show:
         if not getattr(s, "_inner", False) and any(a_ <= t < b_ for a_, b_ in getattr(s, "blackouts", [])):
             img = np.zeros((H, W, 3), np.uint8)  # impact by omission: black frame, the sound does the work
             text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
-            return img
+            return s.rewatch_layer(img, t)
         tc = x.get("tc")
         if tc and tc[0] <= t < tc[1] and not getattr(s, "_inner", False):
             img = s.timecard(str(sh["timecard"]), t - tc[0])
             text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
+            img = s.rewatch_layer(img, t)  # 2026-12-03: the secret frame at 5.0 s also shows when a timecard covers it
             if getattr(s, "fx", False): img = X.transition(img, t, s.cuts)
             return img
         rw = x.get("rw")

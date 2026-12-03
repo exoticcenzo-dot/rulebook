@@ -744,6 +744,28 @@
    "label": "SNACK THIEF (Clyde)",
    "meter": "MOM'S CALM 90% -> !5%",
    "silent": true
+  },
+  {
+   "ep": 37,
+   "date": "2026-12-04",
+   "time": "20:00",
+   "set": "home (Mama Grace's living room, Victoria Falls, night)",
+   "rule": "Set alarms, not intentions (card: 'SET ALARMS, / NOT / INTENTIONS'; punchline: 'Willpower sleeps at 11. Alarms don't.')",
+   "cliffhanger": "Day 17/80. The crew waits up for midnight to catch whoever comes for the Prof's cake (ep 36 vote: no votes, A 'Wait up tonight' chosen for the story). Clyde swears he'll stay awake ('No cap'); vo: he has never once seen midnight. 11:30 PM timecard: Clyde asleep 'resting my eyes' (AWAKE 100% -> !5%). Cenzo's rule. Button: Clyde sets the alarm for 12 PM. Mystery shot at 11:59: Mtoriro whispers 'Guys... the door handle is turn-' (cut). Ep 38 (BETRAYAL) opens on who walks in; follow ep 37's A/B vote (Open the door / Hide and watch).",
+   "structure": "countdown clock gag with timecard and a falling AWAKE meter; sentence loop (outro 'HE'S ASLEEP. AND HE STILL SAYS...' -> 'I'M STAYING UP TILL MIDNIGHT. NO CAP.')",
+   "cliffhanger_type": "COUNTDOWN",
+   "secret": "HE ALWAYS / COMES AT 12 / COMMENT 64",
+   "vote": [
+    "Open the door",
+    "Hide and watch"
+   ],
+   "solo_score": "SOLO 7, US 6 (Solo in caption only)",
+   "punchline_technique": "RECEIPT (the 11 o'clock from the timecard) + BUTTON (alarm set for 12 PM)",
+   "no_votes_note": "Ep 36 not yet published when ep 37 was made; story followed option A (wait up).",
+   "trend": "'just resting my eyes' / staying-up-till-midnight relatable meme (#relatable)",
+   "label": "BIG TALK (Clyde)",
+   "meter": "AWAKE 100% -> !5%",
+   "chapter_slot": "7 THE STRANGER (mystery mode at the door; visitor unseen)"
   }
  ],
  "masterplan": {
@@ -1314,6 +1336,15 @@
     "size": "small",
     "opened": 36,
     "pays_off_by": "37-38",
+    "status": "open",
+    "note": "Ep 37: they waited up (A); Clyde fell asleep; at 11:59 the door handle turns. Ep 38 shows the visitor."
+   },
+   {
+    "id": "door_handle",
+    "question": "Who turns the door handle at 11:59? (ep 37 vote Open the door / Hide and watch)",
+    "size": "small",
+    "opened": 37,
+    "pays_off_by": 38,
     "status": "open"
    }
   ]
@@ -1339,7 +1370,8 @@
    "hints": [
     "ep 31 secret: she bakes for two (the second cake always eaten by morning)",
     "ep 35/36: B = birthday cake; the note is signed -P",
-    "ep 36 secret: THE PROF NEVER MISSED (every birthday)"
+    "ep 36 secret: THE PROF NEVER MISSED (every birthday)",
+    "ep 37 secret: HE ALWAYS COMES AT 12 (the Prof visits every birthday at midnight)"
    ],
    "turn_ep5": "ep 35: the Prof's hidden ink proves he is already here",
    "setback_ep8": "ep 38: the midnight visitor seems to take the cake (and the page in it) to a black car; status bar red",

@@ -1,0 +1,86 @@
+{
+ "ep": 37,
+ "chapter": "THE PROF'S TRAIL",
+ "title": "11:59",
+ "lesson": "Set an alarm, don't trust your willpower",
+ "hook": "HE SWORE HE'D\nSTAY AWAKE",
+ "voted": "A: WAIT UP TONIGHT",
+ "caption": "Always swear you'll stay up, then fall asleep first? Open the door or hide and watch: A or B? THE RULE BOOK Ep 37 (Day 17/80). Clyde set his alarm for 12 PM. Solo still leads 7-6. #discipline #relatable #stickman",
+ "secret": "HE ALWAYS\nCOMES AT 12\nCOMMENT 64",
+ "status": ["63 DAYS LEFT", "AWAKE 100%"],
+ "vote": ["Open the door", "Hide and watch"],
+ "shots": [
+  {
+   "set": "home",
+   "night": true,
+   "props": [{"kind": "cake", "x": 820}],
+   "cast": [
+    {"who": "clyde", "x": 560, "pose": "stand", "face": "l", "mood": "smug", "label": "BIG TALK"},
+    {"who": "cenzo", "x": 280, "pose": "stand", "face": "r", "mood": "sideeye"}
+   ],
+   "lines": [
+    ["clyde", "I'M STAYING UP TILL MIDNIGHT. NO CAP.", {"mood": "smug", "act": "flex"}],
+    ["vo", "Clyde has never once seen midnight.", {"on": "cenzo", "mood": "sideeye"}]
+   ]
+  },
+  {
+   "set": "home",
+   "night": true,
+   "timecard": "11:30 PM...",
+   "cast": [
+    {"who": "clyde", "x": 520, "pose": "sit", "face": "r", "mood": "relief"}
+   ],
+   "lines": [
+    ["clyde", "LOWKEY... JUST RESTING MY EYES...", {"mood": "relief", "status": ["63 DAYS LEFT", "!AWAKE 5%"], "callout": "ASLEEP"}]
+   ]
+  },
+  {
+   "set": "home",
+   "night": true,
+   "card": "SET ALARMS,\nNOT\nINTENTIONS",
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "l", "mood": "smirk"}
+   ],
+   "lines": [
+    ["cenzo", "WILLPOWER SLEEPS AT 11. ALARMS DON'T.", {"mood": "smirk"}]
+   ]
+  },
+  {
+   "set": "home",
+   "night": true,
+   "prop": "phone",
+   "phone_text": "ALARM 12:00 PM",
+   "cast": [
+    {"who": "clyde", "x": 520, "pose": "sit", "face": "r", "mood": "happy"}
+   ],
+   "lines": [
+    ["clyde", "BET. ALARM SET... FOR 12 PM.", {"mood": "happy", "gloss": "BET = OKAY, DEAL", "callout": "12 PM?!"}]
+   ]
+  },
+  {
+   "set": "home",
+   "night": true,
+   "mystery": true,
+   "end": "WHO'S AT THE DOOR?",
+   "props": [{"kind": "sign", "x": 820, "text": "11:59"}],
+   "cast": [
+    {"who": "nia", "x": 300, "pose": "stand", "face": "r", "mood": "shock"},
+    {"who": "cenzo", "x": 620, "pose": "stand", "face": "r", "mood": "focus"}
+   ],
+   "lines": [
+    ["nia", "GUYS... THE DOOR HANDLE IS TURN-", {"mood": "shock", "status": ["63 DAYS LEFT", "!1 MIN LEFT"]}]
+   ]
+  },
+  {
+   "set": "home",
+   "night": true,
+   "outro": true,
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "r", "mood": "focus"}
+   ],
+   "lines": [
+    ["cenzo", "HE'S ASLEEP. AND HE STILL SAYS..."]
+   ]
+  }
+ ]
+}
