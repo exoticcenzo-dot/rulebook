@@ -1207,6 +1207,17 @@ def trap_bed(N, sr, seed):
                 put(t0 + st2 * step, w.astype(np.float32), .13)
     return out_ / max(1e-6, np.abs(out_).max()) * .8
 
+def night_plate(img, sh):
+    """2026-12-07: the night grade for painted backgrounds (before, painted sets stayed in daylight at night)."""
+    f_ = img.astype(np.float32) * np.array((.6, .36, .3), np.float32)
+    cx_ = np.mean([c_["x"] for c_ in sh["cast"]]) if sh["cast"] else W / 2
+    hh_, ww_ = img.shape[:2]
+    yy_, xx_ = np.mgrid[0:hh_, 0:ww_].astype(np.float32)
+    pool = np.exp(-(((xx_ - cx_ * ww_ / W) / (430 * ww_ / W)) ** 2 + ((yy_ - (FLOOR - 260) * hh_ / H) / (560 * hh_ / H)) ** 2))[..., None]
+    f_ = f_ + pool * (img.astype(np.float32) * np.array((.5, .72, 1.0), np.float32) - f_) * .55
+    return np.clip(f_, 0, 255).astype(np.uint8)
+
+
 class Show:
     def __init__(s, ep):
         global CURRENT_EP, STYLE
@@ -1220,6 +1231,7 @@ class Show:
         s.drops = []  # music cuts (start time) for twists
         s.blackouts = []; s.intros = []  # 2026-12-02 research tools
         s.nametags = []; s._tagged = set()  # 2026-12-06 clarity tools
+        s.hushes = []  # 2026-12-07 story-craft tools
         for sh in s.e["shots"]:
             a = t; lines = []; rw = None
             if sh.get("rewind") and s.tl:  # VHS rewind into this shot (replays the previous shot backwards)
@@ -1228,6 +1240,9 @@ class Show:
             if sh.get("timecard"):  # 2026-12-02: full-screen time-skip card ("3 HOURS LATER...") before the shot
                 tc = (t, t + 1.0); t += 1.0
             for ln in sh["lines"]:
+                oh_ = ln[2] if len(ln) > 2 and isinstance(ln[2], dict) else {}
+                if oh_.get("hush"):  # 2026-12-07: half a second of dead silence + wide group reaction before the punchline
+                    hd_ = .5 if oh_["hush"] is True else float(oh_["hush"]); s.hushes.append((t, t + hd_)); t += hd_
                 # silent beat (silent episodes): {"beat": seconds} shows the text as an on-screen action caption, no voice
                 bt = ln[2].get("beat") if len(ln) > 2 and isinstance(ln[2], dict) else None
                 x = np.zeros(int(float(bt) * 44100), np.float32) if bt else V.say(ln[0], ln[1]); au = len(x) / 44100
@@ -1403,16 +1418,29 @@ class Show:
                 extras(img, sh, t, s.n)
         draw_props(img, sh, t, s.n)
         if sh.get("night") and STYLE == "illus":  # night scene (2026-12-01): cold dark set, warm pool of light on the cast
-            f_ = img.astype(np.float32) * np.array((.62, .42, .36), np.float32)
+            f_ = img.astype(np.float32) * np.array((.6, .36, .3), np.float32)
             cx_ = np.mean([c_["x"] for c_ in sh["cast"]]) if sh["cast"] else W / 2
             yy_, xx_ = np.mgrid[0:H, 0:W].astype(np.float32)
             pool = np.exp(-(((xx_ - cx_) / 430) ** 2 + ((yy_ - (FLOOR - 260)) / 560) ** 2))[..., None]
-            f_ = f_ + pool * (img.astype(np.float32) * np.array((.55, .85, 1.25), np.float32) - f_) * .85
+            f_ = f_ + pool * (img.astype(np.float32) * np.array((.5, .72, 1.0), np.float32) - f_) * .55  # 2026-12-07: darker, cooler night
             img = np.clip(f_, 0, 255).astype(np.uint8)
         cine_ = getattr(s, "cine", False) and not sh.get("promo")
         if cine_:
             bg0 = img.copy()  # background layer (set, sign, crowd) before the leads are drawn
         spk = cur[2][0] if cur else None
+        fspk = spk  # who the camera frames (2026-12-07: reaction cutaways, a cut every ~1.8 s like breakout cartoons)
+        if cur and spk in cast and len(cast) > 1 and not (x["card"] and x["card"][0] <= t):
+            oc_ = cur[2][2] if len(cur[2]) > 2 and isinstance(cur[2][2], dict) else {}
+            cu_ = oc_.get("cut", True); L_ = cur[1] - cur[0]
+            if cu_ is not False and (L_ >= 2.6 or isinstance(cu_, (str, dict))):
+                ca_ = cur[0] + max(1.0, L_ * .5)
+                if ca_ <= t < ca_ + .7:
+                    lw_ = cu_.get("who") if isinstance(cu_, dict) else (cu_ if isinstance(cu_, str) else None)
+                    if lw_ not in cast or lw_ == spk:
+                        oth_ = [c_ for c_ in cast if c_ != spk]; lw_ = min(oth_, key=lambda w_: abs(cast[w_]["x"] - cast[spk]["x"]))
+                    fspk = lw_
+                    if isinstance(cu_, dict) and cu_.get("mood"): cast[lw_]["mood"] = cu_["mood"]
+                    elif cast[lw_].get("mood") in (None, "neutral"): cast[lw_]["mood"] = "sideeye"
         order = list(cast.values())
         for c in order:  # eye-lines: look at the speaker (or the nearest other person); glance away now and then
             others = [o_ for o_ in order if o_ is not c]
@@ -1493,21 +1521,21 @@ class Show:
             prev = x["lines"][i_ - 1][2][0] if i_ else None
             zc = (1.38 if prev == spk else 1.78) + .04 * pr
             gi_ = sum(len(y_["lines"]) for y_ in s.tl if y_["a"] < x["a"]) + i_  # line number across the whole episode
-            wide_ = (gi_ % 4 == 3 and len(cast) > 1 and cast[spk].get("mood") not in ("shock", "angry", "happy"))
-            seated = cast[spk]["pose"] not in ("stand", "walk")
-            hy = FLOOR - (480 if seated else 560) * Z * glowup(spk, CAST[spk]).get("scale", 1)
-            fxc = cast[spk]["x"]
+            wide_ = (fspk == spk and gi_ % 4 == 3 and len(cast) > 1 and cast[spk].get("mood") not in ("shock", "angry", "happy"))
+            seated = cast[fspk]["pose"] not in ("stand", "walk")
+            hy = FLOOR - (480 if seated else 560) * Z * glowup(fspk, CAST[fspk]).get("scale", 1)
+            fxc = cast[fspk]["x"]
             if wide_:  # wide two-shot: everyone in frame, breaks the face-after-face rhythm
                 xs_ = [c_["x"] for c_ in cast.values()]; fxc = (min(xs_) + max(xs_)) / 2
                 zc = clamp(1.5 - (max(xs_) - min(xs_)) / 1400, 1.2, 1.5) + .03 * pr; hy += 90
             ox_ = clamp(W / 2 - zc * fxc, W - zc * W, 0)
             oy_ = clamp((800 if wide_ else 690) - zc * hy, H - zc * H, 0)  # 2026-12-02: face sits above the caption band
-            dt = t - cur[0]; md_ = cast[spk].get("mood")
+            dt = t - cur[0]; md_ = cast[fspk].get("mood") if fspk == spk else None
             if md_ in ("shock", "angry", "happy"):
                 # punch-in on reactions/punchlines: snap ~14% tighter, hold, then ease back out
                 k_ = 1.0 if dt < .9 else max(0.0, 1 - (dt - .9) / .3)
                 zc2 = zc * (1 + .14 * k_)
-                fx_ = cast[spk]["x"]; fy_ = hy + 120
+                fx_ = cast[fspk]["x"]; fy_ = hy + 120
                 ox_ = clamp(ox_ - (zc2 - zc) * fx_, W - zc2 * W, 0); oy_ = clamp(oy_ - (zc2 - zc) * fy_, H - zc2 * H, 0); zc = zc2
             if md_ in ("shock", "angry") and dt < .6:  # dutch tilt: short camera roll on shock/angry lines
                 tilt_ = 2.5 * (1 - dt / .6) ** 2 * (1 if (i_ + s.n) % 2 else -1)
@@ -1520,7 +1548,7 @@ class Show:
             close_ = bool(focus) or (STYLE == "illus" and cur is not None and not (x["card"] and x["card"][0] <= t) and not wide_)
             walk_ = bool(cast) and all(c_.get("pose") == "walk" for c_ in cast.values())
             dirw = (1 if next(iter(cast.values())).get("face", "r") == "r" else -1) if walk_ else 0
-            img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, plate=back if sh["set"] in PAINTED_BG else None, close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
+            img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, plate=(night_plate(back, sh) if sh.get("night") else back) if sh["set"] in PAINTED_BG else None, close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
         else:
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
         if getattr(s, "fx", False): img = X.grade(img, flat=LOOK == "flat")
@@ -1968,6 +1996,7 @@ class Show:
                     if x["end"]: add(fx, x["end"][0], X.braam(), 1.4); mutes.append((x["end"][0], x["end"][1]))
             for i_, _, _ in s.intros: add(fx, i_ + .05, X.chime(), .7)
             for a_, b_ in s.blackouts: add(fx, a_, X.slam(rng), 1.5); mutes.append((a_, b_ + .15))
+            for a_, b_ in s.hushes: mutes.append((a_, b_ + .25))  # music drops out for the beat of silence
             for d_ in s.drops:
                 xx = s.shot_at(d_); add(fx, d_, X.braam(), 1.4); mutes.append((d_, min(xx["b"], d_ + 3.0)))
             for a_, b_ in mutes:

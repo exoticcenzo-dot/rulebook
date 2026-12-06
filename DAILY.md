@@ -144,3 +144,8 @@ So pick moods for each line: shock and angry now read from across the room.
 ## New-viewer clarity (2026-12-06; see the NEW VIEWER CLARITY rule)
 - series.json `strap` ("2 ROOMMATES · 1 MISSING RULE BOOK · {days} DAYS LEFT") shows as a small green line under the watermark on the hook frames ({days} = the number in the first status chip). A script can override it with top-level `strap`.
 - Every character's first spoken line in an episode shows a name + role tag above the captions ("CLYDE · HIS BEST FRIEND") from `characters[who].tag`. Tags are queued so two never show at once. A cast `intro` replaces the tag for brand-new characters.
+
+## Story-craft tools (2026-12-07; see the STORY CRAFT rule)
+- Automatic reaction cutaway: on a spoken line of 2.6 s or more with 2+ characters in the shot, the camera cuts to the nearest listener for 0.7 s around the middle of the line (a neutral listener gets a side-eye); the voice carries on. Line option `cut`: false (off), "who" (choose the listener), or {"who": "clyde", "mood": "shock"}; a string or dict also forces a cut on short lines.
+- Line option `hush`: true (0.5 s) or seconds: dead silence before the line, music out, camera holds the wide group reaction. Use once per episode, right before the biggest punchline.
+- Night scenes (`night`: true) are darker and cooler, and the painted plate used to relight the cast gets the night grade too.
