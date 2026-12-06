@@ -148,4 +148,12 @@ So pick moods for each line: shock and angry now read from across the room.
 ## Story-craft tools (2026-12-07; see the STORY CRAFT rule)
 - Automatic reaction cutaway: on a spoken line of 2.6 s or more with 2+ characters in the shot, the camera cuts to the nearest listener for 0.7 s around the middle of the line (a neutral listener gets a side-eye); the voice carries on. Line option `cut`: false (off), "who" (choose the listener), or {"who": "clyde", "mood": "shock"}; a string or dict also forces a cut on short lines.
 - Line option `hush`: true (0.5 s) or seconds: dead silence before the line, music out, camera holds the wide group reaction. Use once per episode, right before the biggest punchline.
-- Night scenes (`night`: true) are darker and cooler, and the painted plate used to relight the cast gets the night grade too.
+- Night scenes: the painted background is left as it was; only the light used to relight the cast follows the night (backgrounds stay as Vincenzo approved them).
+
+## Blending the cast into the painted backgrounds (2026-12-07; backgrounds themselves are never altered)
+From breakdowns of 2D characters composited on photos (a gnome series at 98x its creator's median, a 2D skateboard cockroach on real footage at 339x) and a stick-figure skit (1.4M):
+- Cast shadow: on painted sets with the feet in frame, each character throws a soft shadow across the ground, away from the painting's key light, fading with distance.
+- Spray in front: at the Falls the mist drifts over the cast too, not only behind them.
+- Aerial perspective: wide shots get a 5% breath of the painting's colour over the cast.
+- Background people on painted sets: half the colour, the painting's light and softer edges, always solid (never see-through).
+- Shock take: 2-frame squash, a tall stretch held about 0.35 s while shaking, then a settle.

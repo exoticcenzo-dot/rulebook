@@ -1067,7 +1067,10 @@ def draw_char(canvas, c, t, speaking, shot_t, mouth=False):
         if ls is not None and ls < .6:
             md = c.get("_md") or c.get("mood", "neutral")
             A = {"shock": .16, "angry": .12, "happy": .09}.get(md, .06)
-            sy *= 1 - A * math.exp(-ls * 8) * math.cos(ls * 24)
+            if md == "shock":  # 2026-12-07 cartoon take: 2-frame squash, tall stretch held while shaking, settle
+                sy *= (1 - .14) if ls < .07 else (1 + .13 if ls < .42 else 1 + .13 * math.exp(-(ls - .42) * 14))
+            else:
+                sy *= 1 - A * math.exp(-ls * 8) * math.cos(ls * 24)
         sx = 1 / sy
         M_ = np.float32([[sx, 0, ox * (1 - sx)], [0, sy, fy * (1 - sy)]])
         patch = cv2.warpAffine(patch, M_, (pw, ph), flags=cv2.INTER_LINEAR)
@@ -1209,12 +1212,12 @@ def trap_bed(N, sr, seed):
 
 def night_plate(img, sh):
     """2026-12-07: the night grade for painted backgrounds (before, painted sets stayed in daylight at night)."""
-    f_ = img.astype(np.float32) * np.array((.6, .36, .3), np.float32)
+    f_ = img.astype(np.float32) * np.array((.62, .42, .36), np.float32)
     cx_ = np.mean([c_["x"] for c_ in sh["cast"]]) if sh["cast"] else W / 2
     hh_, ww_ = img.shape[:2]
     yy_, xx_ = np.mgrid[0:hh_, 0:ww_].astype(np.float32)
     pool = np.exp(-(((xx_ - cx_ * ww_ / W) / (430 * ww_ / W)) ** 2 + ((yy_ - (FLOOR - 260) * hh_ / H) / (560 * hh_ / H)) ** 2))[..., None]
-    f_ = f_ + pool * (img.astype(np.float32) * np.array((.5, .72, 1.0), np.float32) - f_) * .55
+    f_ = f_ + pool * (img.astype(np.float32) * np.array((.55, .85, 1.25), np.float32) - f_) * .85
     return np.clip(f_, 0, 255).astype(np.uint8)
 
 
@@ -1401,8 +1404,12 @@ class Show:
             m = (lay.max(axis=2) > 6).astype(np.float32)
             if m.any():
                 amb = cv2.GaussianBlur(img, (0, 0), 25).astype(np.float32)
-                lay = lay.astype(np.float32) * .55 + amb * .45
-                lay = cv2.GaussianBlur(lay, (0, 0), 2.2); m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None] * .92
+                # 2026-12-07: background people blend into the painting: half the colour, the painting's light,
+                # softer edges (never see-through: no ghosts), so they read as far-off people, not stickers
+                gl_ = lay.astype(np.float32).mean(2, keepdims=True)
+                lay = lay.astype(np.float32) * .5 + gl_ * .5
+                lay = lay * .4 + amb * .6
+                lay = cv2.GaussianBlur(lay, (0, 0), 2.6); m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None] * .97
                 img = np.clip(img.astype(np.float32) * (1 - m) + lay * m, 0, 255).astype(np.uint8)
         elif STYLE == "illus" and not sh.get("promo") and not closeup_: pun_sign(img, sh["set"], s.n)
         if not sh.get("promo") and not painted_:
@@ -1418,11 +1425,11 @@ class Show:
                 extras(img, sh, t, s.n)
         draw_props(img, sh, t, s.n)
         if sh.get("night") and STYLE == "illus":  # night scene (2026-12-01): cold dark set, warm pool of light on the cast
-            f_ = img.astype(np.float32) * np.array((.6, .36, .3), np.float32)
+            f_ = img.astype(np.float32) * np.array((.62, .42, .36), np.float32)
             cx_ = np.mean([c_["x"] for c_ in sh["cast"]]) if sh["cast"] else W / 2
             yy_, xx_ = np.mgrid[0:H, 0:W].astype(np.float32)
             pool = np.exp(-(((xx_ - cx_) / 430) ** 2 + ((yy_ - (FLOOR - 260)) / 560) ** 2))[..., None]
-            f_ = f_ + pool * (img.astype(np.float32) * np.array((.5, .72, 1.0), np.float32) - f_) * .55  # 2026-12-07: darker, cooler night
+            f_ = f_ + pool * (img.astype(np.float32) * np.array((.55, .85, 1.25), np.float32) - f_) * .85
             img = np.clip(f_, 0, 255).astype(np.uint8)
         cine_ = getattr(s, "cine", False) and not sh.get("promo")
         if cine_:
@@ -1548,7 +1555,7 @@ class Show:
             close_ = bool(focus) or (STYLE == "illus" and cur is not None and not (x["card"] and x["card"][0] <= t) and not wide_)
             walk_ = bool(cast) and all(c_.get("pose") == "walk" for c_ in cast.values())
             dirw = (1 if next(iter(cast.values())).get("face", "r") == "r" else -1) if walk_ else 0
-            img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, plate=(night_plate(back, sh) if sh.get("night") else back) if sh["set"] in PAINTED_BG else None, close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
+            img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, plate=(night_plate(back, sh) if sh.get("night") else back) if sh["set"] in PAINTED_BG else None, realset=sh["set"], close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
         else:
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
         if getattr(s, "fx", False): img = X.grade(img, flat=LOOK == "flat")

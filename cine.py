@@ -73,7 +73,7 @@ def plate_light(bg):
         _LIGHT[k] = (side, key / max(key.max(), 1), amb / max(amb.mean(), 1), float(lum.mean()) / 255)
     return _LIGHT[k]
 
-def compose(comp, bg0, M, set_name, t, close, wide, tilt=0.0, travel=0.0, flat=False, plate=None):
+def compose(comp, bg0, M, set_name, t, close, wide, tilt=0.0, travel=0.0, flat=False, plate=None, realset=None):
     """comp: world frame with everything; bg0: same frame before the leads were drawn; M: the 2x3 camera."""
     al = layer_alpha(comp, bg0)
     z = float(M[0, 0]); zb = 1 + (z - 1) * .55
@@ -113,7 +113,18 @@ def compose(comp, bg0, M, set_name, t, close, wide, tilt=0.0, travel=0.0, flat=F
         fgw = np.clip(f, 0, 255).astype(np.uint8)
         fgw = cv2.GaussianBlur(fgw, (0, 0), .55)                             # match the painting's softness
     elif not flat: fgw = np.clip(fgw.astype(np.float32) * (1 + .18 * (tint - 1)), 0, 255).astype(np.uint8)
-    out = bgw.astype(np.float32) * (1 - a) + fgw.astype(np.float32) * a
+    bgf = bgw.astype(np.float32)
+    if plate is not None:  # 2026-12-07: soft cast shadow thrown across the ground, away from the painting's light
+        ys0 = np.nonzero(a[..., 0].max(1) > .5)[0]
+        if len(ys0) and ys0.max() < H - 8:  # feet are in frame
+            yf = float(ys0.max()); kx = -.9 * plate_light(plate)[0]
+            S_ = np.float32([[1, -kx, kx * yf], [0, -.34, 1.34 * yf]])
+            shd = cv2.warpAffine(a[..., 0], S_, (W, H), flags=cv2.INTER_LINEAR)
+            shd = cv2.GaussianBlur(shd, (0, 0), 7 * max(1.0, z * .7))
+            fade = np.clip(1 - (np.arange(H, dtype=np.float32) - yf) / max(40.0, 260 * z), 0, 1)[:, None]
+            shd = (shd * fade)[..., None] * .55
+            bgf = bgf * (1 - shd) + bgf * np.array([.42, .38, .45], np.float32) * shd
+    out = bgf * (1 - a) + fgw.astype(np.float32) * a
     # rim light: warm edge on the side facing the key light (upper right)
     m = (a[..., 0] > .5).astype(np.float32)
     k = max(4, int(3.2 * z))
@@ -155,6 +166,13 @@ def compose(comp, bg0, M, set_name, t, close, wide, tilt=0.0, travel=0.0, flat=F
     if plate is not None:  # one shared film grain over painting and cast so they read as one picture
         g = np.random.default_rng(int(t * 24)).normal(0, 3.2, (H // 2, W // 2)).astype(np.float32)
         out = np.clip(out.astype(np.float32) + cv2.resize(g, (W, H))[..., None], 0, 255).astype(np.uint8)
+    if plate is not None and realset in ("falls", "vicfalls"):  # spray drifts in FRONT of the cast too
+        ms = _get_mist(); off = int((t * 75 + 400) % H)
+        mm = ms[H - off:2 * H - off][..., None] * .14
+        out = np.clip(out.astype(np.float32) * (1 - mm) + 245 * mm, 0, 255).astype(np.uint8)
+    if plate is not None and not close:  # aerial perspective: a breath of the painting's air over the cast in wide shots
+        amb_ = cv2.resize(cv2.resize(bgw, (16, 28)), (W, H)).astype(np.float32)
+        out = np.clip(out.astype(np.float32) * .95 + amb_ * .05, 0, 255).astype(np.uint8)
     return out if flat else atmosphere_front(out, set_name, t)
 
 def atmosphere_back(img, set_name, t, flat=False):
