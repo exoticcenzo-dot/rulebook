@@ -1,0 +1,193 @@
+{
+ "ep": 38,
+ "chapter": "THE PROF'S TRAIL",
+ "title": "FULL VOLUME",
+ "lesson": "Pay small debts fast, before they get loud",
+ "hook": "SOMEONE'S IN\nOUR HOUSE",
+ "voted": "B: HIDE AND WATCH",
+ "caption": "Ever dodged someone's calls over a small debt? THE RULE BOOK Ep 38 (Day 18/80): at midnight someone walked into our house, so we hid to watch. Then Clyde's aunty called about the $20 he owes her. On full volume. Follow the car or ask Mama Grace: A or B? Comment CAST ME to join the story. #moneyhabits #relatable #stickman",
+ "secret": "THE CAR HAS\nNO GOLD RING\nCOMMENT 62",
+ "status": [
+  "62 DAYS LEFT",
+  "STEALTH 90%"
+ ],
+ "vote": [
+  "Follow the car",
+  "Ask Mama Grace"
+ ],
+ "shots": [
+  {
+   "set": "home",
+   "night": true,
+   "props": [
+    {
+     "kind": "cake",
+     "x": 840
+    }
+   ],
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    },
+    {
+     "who": "clyde",
+     "x": 600,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smug",
+     "label": "NINJA"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "SHH. SOMEONE JUST WALKED IN. HIDE.",
+     {
+      "mood": "focus"
+     }
+    ],
+    [
+     "clyde",
+     "RELAX. I MOVE LIKE A NINJA.",
+     {
+      "mood": "smug",
+      "act": "flex",
+      "gloss": "NO CAP = NO LIE"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "night": true,
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    }
+   ],
+   "lines": [
+    [
+     "vo",
+     "Then his aunty called. On full volume.",
+     {
+      "on": "clyde",
+      "mood": "shock",
+      "notif": {
+       "from": "AUNTY",
+       "text": "WHERE IS MY $20?! PICK UP"
+      },
+      "status": [
+       "62 DAYS LEFT",
+       "!STEALTH 0%"
+      ]
+     }
+    ],
+    [
+     "clyde",
+     "DECLINE! WHY IS IT SO LOUD?!",
+     {
+      "mood": "angry",
+      "callout": "3 WEEKS LATE"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "night": true,
+   "card": "PAY SMALL\nDEBTS BEFORE\nTHEY GET LOUD",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "SMALL DEBTS ALWAYS CALL AT THE WORST TIME.",
+     {
+      "mood": "smirk"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "night": true,
+   "mystery": true,
+   "end": "WHOSE CAR IS THAT?",
+   "props": [
+    {
+     "kind": "car",
+     "x": 800,
+     "col": [
+      34,
+      30,
+      30
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "nia",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "grace",
+     "x": 640,
+     "pose": "walk",
+     "face": "r",
+     "mood": "focus"
+    }
+   ],
+   "lines": [
+    [
+     "nia",
+     "MAMA GRACE?! WHY'S THE CAKE IN THAT CA-",
+     {
+      "mood": "shock",
+      "status": [
+       "62 DAYS LEFT",
+       "!CAKE: GONE"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "night": true,
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "SHE HEARD THE RINGTONE. SHE NEVER TURNED."
+    ]
+   ]
+  }
+ ]
+}

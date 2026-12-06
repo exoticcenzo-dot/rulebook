@@ -140,3 +140,7 @@ All automatic:
 - Mouth library while talking: small O on quiet syllables, open mouth with a top-teeth bar, wide open with tongue on loud ones; "angry" talks through gritted teeth, "shock" in a tall O.
 - Blinks have a half-closed frame either side; the head lifts slightly on stressed syllables.
 So pick moods for each line: shock and angry now read from across the room.
+
+## New-viewer clarity (2026-12-06; see the NEW VIEWER CLARITY rule)
+- series.json `strap` ("2 ROOMMATES · 1 MISSING RULE BOOK · {days} DAYS LEFT") shows as a small green line under the watermark on the hook frames ({days} = the number in the first status chip). A script can override it with top-level `strap`.
+- Every character's first spoken line in an episode shows a name + role tag above the captions ("CLYDE · HIS BEST FRIEND") from `characters[who].tag`. Tags are queued so two never show at once. A cast `intro` replaces the tag for brand-new characters.

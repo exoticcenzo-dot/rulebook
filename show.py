@@ -1219,6 +1219,7 @@ class Show:
         s.stat_ev = [(0.0, list(s.e.get("status") or []))]  # live status bar: (time, chips)
         s.drops = []  # music cuts (start time) for twists
         s.blackouts = []; s.intros = []  # 2026-12-02 research tools
+        s.nametags = []; s._tagged = set()  # 2026-12-06 clarity tools
         for sh in s.e["shots"]:
             a = t; lines = []; rw = None
             if sh.get("rewind") and s.tl:  # VHS rewind into this shot (replays the previous shot backwards)
@@ -1237,6 +1238,9 @@ class Show:
                 if o_.get("drop"): s.drops.append(t)
                 if o_.get("blackout"):  # impact by omission: the hit happens off screen, on a black frame
                     off_ = 0.0 if o_["blackout"] is True else float(o_["blackout"]); s.blackouts.append((t + off_, t + off_ + .45))
+                if ln[0] != "vo" and ln[0] not in s._tagged:  # 2026-12-06: who's who for new viewers (first line per character)
+                    s._tagged.add(ln[0])
+                    if not any(c_.get("intro") for c_ in sh.get("cast", []) if c_["who"] == ln[0]): s.nametags.append((t, ln[0]))
                 for c_ in sh.get("cast", []):  # NEW CHARACTER intro on their first line of the episode
                     if c_.get("intro") and c_["who"] == ln[0] and c_["who"] not in {w_ for _, w_, _ in s.intros}:
                         s.intros.append((t, c_["who"], str(c_["intro"])))
@@ -1536,15 +1540,23 @@ class Show:
             hk_a = 1 if sh.get("loop") else 1 - ease((t - 2.05) / .15)
             # 80-day countdown badge (eps 21-100 = DAY 1-80, the Collector's deadline): progress hook like 'Day 1 to Day 30'
             # 2026-11-30: the DAY N/80 badge moved to the end card, so the first frame is only the hook
+            st_ = s.e.get("strap", S.get("strap"))  # 2026-12-06: one-line premise for viewers who land on a late episode
+            if st_ and not sh.get("loop"):
+                dm_ = re.search(r"\d+", str((s.e.get("status") or [""])[0])); st_ = str(st_).replace("{days}", dm_.group() if dm_ else "?").upper()
+                sw_ = int(len(st_) * 17 + 50)
+                ov_ = img.copy(); cv2.rectangle(ov_, (505 - sw_ // 2, 318), (505 + sw_ // 2, 366), (24, 22, 30), -1)
+                img = cv2.addWeighted(ov_, .85 * hk_a, img, 1 - .85 * hk_a, 0)
+                text(img, st_, 505, 322, 30, col=(140, 255, 170), alpha=hk_a, track=1, glow=0)
+            dy_ = 52 if (st_ and not sh.get("loop")) else 0
             vr = s.e.get("voted")  # vote result as a number on frame one, e.g. "87% OF YOU SAID LIE" (max 24 chars)
             if vr:
                 vt = str(vr).upper()[:24]; vw = int(len(vt) * 25 + 50)
-                ov_ = img.copy(); cv2.rectangle(ov_, (505 - vw // 2, 330), (505 + vw // 2, 392), (40, 200, 255), -1)
+                ov_ = img.copy(); cv2.rectangle(ov_, (505 - vw // 2, 330 + dy_), (505 + vw // 2, 392 + dy_), (40, 200, 255), -1)
                 img = cv2.addWeighted(ov_, .95 * hk_a, img, 1 - .95 * hk_a, 0)
-                text(img, vt, 505, 330, 38, col=(20, 20, 24), alpha=hk_a, track=2, glow=0)
+                text(img, vt, 505, 330 + dy_, 38, col=(20, 20, 24), alpha=hk_a, track=2, glow=0)
             for dz in range(9, 0, -1):  # 3D extrusion: stacked dark copies down-right
-                text(img, hk, 505 + dz, (410 if vr else 390) + dz, 108, col=(40 + dz * 4, 30 + dz * 3, 70 + dz * 6), alpha=hk_a, glow=0)
-            text(img, hk, 505, 410 if vr else 390, 108, alpha=hk_a)
+                text(img, hk, 505 + dz, (410 if vr else 390) + dy_ + dz, 108, col=(40 + dz * 4, 30 + dz * 3, 70 + dz * 6), alpha=hk_a, glow=0)
+            text(img, hk, 505, (410 if vr else 390) + dy_, 108, alpha=hk_a)
         # live status bar (2026-11-30): up to 3 stakes chips under the series tag that can change mid-episode
         # (line option {"status": [...]}): a changed chip pops and flashes; a chip starting with "!" is a red danger chip;
         # in a "mystery" shot the numbers glitch to "?"
@@ -1622,6 +1634,7 @@ class Show:
                         for cy_ in (yv_, yv_ + 150): cv2.circle(ov_, (cx_, cy_), 2, (248, 246, 244), -1)
                     img = cv2.addWeighted(ov_, .97, img, .03, 0)
                     cv2.circle(img, (140, yv_ + 75), 38, (90, 200, 70), -1, cv2.LINE_AA)
+                if yv_ > 24:  # text only once the banner is on screen (text() can't draw above the frame)
                     text(img, str(nf_.get("from", "M")).upper()[:1], 140, yv_ + 46, 46, glow=0)
                     text(img, str(nf_.get("from", "MESSAGE")).upper()[:22] + "  ·  NOW", 560, yv_ + 18, 30, col=(90, 90, 100), track=1, glow=0)
                     text(img, "\n".join(textwrap.wrap('"%s"' % str(nf_.get("text", "")).upper(), 28)[:2]), 560, yv_ + 62, 36, col=(24, 22, 30), glow=0)
@@ -1648,6 +1661,16 @@ class Show:
                 img = cv2.addWeighted(ov_, .95 * ki_, img, 1 - .95 * ki_, 0)
                 text(img, nm_, 540 + xo_, 480, 60, col=(20, 20, 24), alpha=ki_, track=3, glow=0)
                 text(img, sub_.lower()[:40], 540 + xo_, 562, 32, alpha=ki_, track=1, glow=0)
+        q_end_ = -9.0
+        for tn_, who_ in s.nametags:  # name + role tag on a character's first line: "CLYDE · HIS BEST FRIEND"
+            t0_ = max(tn_, 2.25 if s.e.get("hook") else 0, q_end_); q_end_ = t0_ + 1.5  # queued, never two at once
+            if t0_ <= t < t0_ + 1.5 and who_ in cast and not busy_:
+                kt_ = ease((t - t0_) / .15) * (1 - ease((t - t0_ - 1.3) / .2))
+                nm_ = str(CAST.get(who_, {}).get("name", who_)).upper(); rl_ = str(CAST.get(who_, {}).get("tag", "")).upper()
+                tt_ = nm_ + ("  ·  " + rl_ if rl_ else ""); tw_ = int(len(tt_) * 17 + 50)
+                ov_ = img.copy(); cv2.rectangle(ov_, (540 - tw_ // 2, 1226), (540 + tw_ // 2, 1272), (24, 22, 30), -1)
+                img = cv2.addWeighted(ov_, .85 * kt_, img, 1 - .85 * kt_, 0)
+                text(img, tt_, 540, 1229, 30, col=(60, 225, 255), alpha=kt_, track=1, glow=0)
         # WHAT IF shot (2026-12-01): the losing vote option played out, framed like a phone screen with a banner
         if sh.get("whatif") and not (x["end"] and x["end"][0] <= t) and not (s.e.get("hook") and t < 2.2):
             g_ = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); img = cv2.addWeighted(img, .6, g_, .4, 0)
