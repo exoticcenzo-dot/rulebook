@@ -261,6 +261,36 @@
    "hair": "bun",
    "voice": 290,
    "tag": "mtoriro's mom"
+  },
+  "prof": {
+   "name": "THE PROF",
+   "suit": [
+    225,
+    230,
+    230
+   ],
+   "top": [
+    60,
+    160,
+    60
+   ],
+   "pants": [
+    70,
+    60,
+    50
+   ],
+   "accent": [
+    40,
+    140,
+    245
+   ],
+   "gear": [
+    "glasses",
+    "beard"
+   ],
+   "hair": "bucket",
+   "bio": "The old man who wrote the Rule Book (Mtoriro's uncle, Mama Grace's little brother). Hid in plain sight as Bucket Hat Guy (orange bucket hat, green shirt) in every crowd. Calm, kind, speaks in riddles, never misses his sister's birthday.",
+   "tag": "wrote the rule book"
   }
  },
  "episodes_log": [
@@ -1172,7 +1202,7 @@
   "37": "COUNTDOWN: the crew waits up for midnight to catch whoever eats the second cake (follow ep 36 vote Wait up tonight / Fix the cake); cut at 11:59 as the door handle turns.",
   "38": "BETRAYAL (reversed in 39): the midnight visitor seems to be someone they trust (Mama Grace or Solo) carrying the cake out to a black car; ep 39 reverses it.",
   "39": "DECISION. VIEWER VOTE EPISODE (A/B/C). Sunday: CLYDE'S PLAN at Mama Grace's birthday party (the Collector is invited by the bait post).",
-  "40": "TWIST (chapter 4 finale, Day 20/80): the Prof has been at every birthday in disguise; he is Bucket Hat Guy. Closing card 'ANOTHER PAGE. ANOTHER RULE.'",
+  "40": "TWIST (chapter 4 finale, Day 20/80): the Prof has been at every birthday in disguise; he is Bucket Hat Guy. Closing card 'ANOTHER PAGE. ANOTHER RULE.' | 3D SPECIAL (Vincenzo, 2026-12-07): Ep 40 is made manually in 3D (script top-level \"render\": \"3d\", r3d/ep3d.py, about an hour of Blender rendering). The daily run must not make Ep 40; if Ep 40 is still not scheduled in vidIQ at the Wed 9 Dec 08:37 run, make it in 2D as usual (no render flag).",
   "41": "COUNTDOWN (chapter 5 opener: the ship to New York leaves in minutes; world-rule hook)",
   "42": "MISTAKE",
   "43": "ARRIVAL",

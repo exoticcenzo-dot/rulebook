@@ -933,6 +933,7 @@ OUTFITS = {
 def glowup(who, base_):
     """Appearance by chapter: changes every 10 episodes, starting at episode 11."""
     L = dict(base_); stage = max(0, (CURRENT_EP - 1) // 10)
+    if who == "prof": return L  # the Prof always wears his orange bucket hat and green shirt
     if who == "cenzo": L["muscle"] = min(1.0, stage * .34)
     if who == "clyde": L["scale"] = 1 + min(.09, stage * .03)
     look = (CURRENT_EP - 1) // 20
@@ -1558,6 +1559,8 @@ class Show:
             img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, plate=(night_plate(back, sh) if sh.get("night") else back) if sh["set"] in PAINTED_BG else None, realset=sh["set"], close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
         else:
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
+        if getattr(s, "layer3d", None) is not None and not sh.get("promo"):  # 3D special (r3d/ep3d.py): painted plate + 3D cast
+            img = s.layer3d(t, sh)
         if getattr(s, "fx", False): img = X.grade(img, flat=LOOK == "flat")
         if STYLE != "illus": img = (img.astype(np.float32) * F.vignette()).astype(np.uint8)
         if STYLE == "anime": img = palette(img)
@@ -2037,8 +2040,16 @@ import voices as V
 import fx as X
 import cine as C
 
+def attach3d(s, ep, build=True, f0=None, f1=None):
+    """3D specials: a script with "render": "3d" gets its cast from Blender (r3d/ep3d.py) on the painted plates."""
+    if s.e.get("render") != "3d": return
+    sys.path.insert(0, os.path.join(HERE, "r3d")); import ep3d
+    od = f"{OUT}/3d/ep{ep:03d}"
+    if build: print("3d frames", ep3d.run(sys.modules[__name__], s, od, f0, f1), flush=True)
+    if os.path.exists(od + "/plan.json"): s.layer3d = ep3d.Layer(sys.modules[__name__], od)
+
 def render(ep):
-    s = Show(ep); b = f"{OUT}/ep{ep:03d}"
+    s = Show(ep); b = f"{OUT}/ep{ep:03d}"; attach3d(s, ep)
     v, a, tmp, fin = b + ".v.mp4", b + ".wav", b + ".tmp.mp4", b + ".mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21" if s.fx else "18", "-maxrate", "8M" if s.fx else "40M", "-bufsize", "16M" if s.fx else "80M", "-pix_fmt", "yuv420p", v], stdin=subprocess.PIPE)
     for f in range(int(s.D * FPS)):
@@ -2049,8 +2060,11 @@ def render(ep):
     os.replace(tmp, fin); os.remove(v); os.remove(a); print(fin, round(s.D, 1), "s", flush=True)
 
 if __name__ == "__main__":
-    if sys.argv[1] == "still":
-        s = Show(int(sys.argv[2]))
+    if sys.argv[1] == "render3d":  # 3D frames only, optionally a frame range: render3d N [first last]
+        ep_ = int(sys.argv[2]); s = Show(ep_)
+        attach3d(s, ep_, True, int(sys.argv[3]) if len(sys.argv) > 3 else None, int(sys.argv[4]) if len(sys.argv) > 4 else None)
+    elif sys.argv[1] == "still":
+        s = Show(int(sys.argv[2])); attach3d(s, int(sys.argv[2]), build=False)
         for ts in sys.argv[3:]:
             cv2.imwrite(f"{OUT}/v{sys.argv[2]}_{ts}.jpg", s.frame(float(ts)), [cv2.IMWRITE_JPEG_QUALITY, 90])
     elif sys.argv[1] == "duration":

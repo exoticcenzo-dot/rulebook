@@ -188,6 +188,9 @@ def fig(img, cam, x, y, P, L, t, mood="neutral"):
         circle(img, mc, 8 * zf, ink)
     else:
         line(img, (mc[0] - 9 * zf, mc[1]), (mc[0] + 9 * zf, mc[1]), 4 * zf, ink)
+    if "beard" in gear:  # 2026-12-07: short grey beard (the Prof)
+        cv2.ellipse(img, ipt((hc[0] + 20 * zh, hc[1] + 50 * zh)), (int(34 * zh * 8), int(16 * zh * 8)), 0, 0, 360, (200, 200, 205), -1, cv2.LINE_AA, 3)
+        cv2.ellipse(img, ipt((hc[0] + 20 * zh, hc[1] + 50 * zh)), (int(34 * zh * 8), int(16 * zh * 8)), 0, 0, 360, INK, max(1, int(3 * zh)), cv2.LINE_AA, 3)
     if "glasses" in gear:
         for e in (e1, e2):
             cv2.circle(img, ipt(e), int(10.5 * zf * 8), ac, max(1, int(4 * zf)), cv2.LINE_AA, 3)
@@ -590,6 +593,11 @@ def fig_illus(img, cam, x, y, P, L, t, mood="neutral", mo=None, look=(0.0, 0.0),
         else:
             _ol(img, (hc[0] - R - 2 * zh, hc[1] - 10 * zh), (hc[0] + R + 2 * zh, hc[1] - 10 * zh), 16 * zh, dk(ac, .8), o * .6)
             _oc(img, (hc[0] + hl[0] * 1.8, hc[1] - R * 1.12 + hl[1] * 1.8), 12 * zh, ac, o * .6)
+    elif hair == "bucket":  # 2026-12-07: the Prof's orange bucket hat (Bucket Hat Guy)
+        hb = (40, 140, 245)
+        cv2.ellipse(img, ipt((hc[0], hc[1] - 26 * zh)), (int(R * 1.0 * 8), int(R * .8 * 8)), 0, 180, 360, hb, -1, cv2.LINE_AA, 3)
+        cv2.ellipse(img, ipt((hc[0], hc[1] - 26 * zh)), (int(R * 1.0 * 8), int(R * .8 * 8)), 0, 180, 360, INK, max(2, int(o)), cv2.LINE_AA, 3)
+        _ol(img, (hc[0] - R * 1.3, hc[1] - 26 * zh), (hc[0] + R * 1.3, hc[1] - 26 * zh), 14 * zh, dk(hb, .85), o * .6)
     elif hair == "crown":
         pts = [(-.8, -.75), (-.85, -1.5), (-.4, -1.05), (0, -1.65), (.4, -1.05), (.85, -1.5), (.8, -.75)]
         _op(img, [(hc[0] + a * R, hc[1] + b * R) for a, b in pts], (60, 200, 245), o * .7)

@@ -157,3 +157,8 @@ From breakdowns of 2D characters composited on photos (a gnome series at 98x its
 - Aerial perspective: wide shots get a 5% breath of the painting's colour over the cast.
 - Background people on painted sets: half the colour, the painting's light and softer edges, always solid (never see-through).
 - Shock take: 2-frame squash, a tall stretch held about 0.35 s while shaking, then a settle.
+
+## 3D specials (2026-12-07; Ep 40, the chapter 4 finale, is the first)
+- Top-level `"render": "3d"` renders the cast in Blender (r3d/ep3d.py): toon-shaded 3D characters built from each character's colours, hair and gear, ink outlines (Freestyle), lit by the painted background's own light, shadows cast onto the painting through a shadow catcher, close-ups on the speaker, reaction cutaways, the shock take, lip-sync, blinks and gestures. Everything else (voices, captions, watermark, hook, strap, name tags, rule card, end card, secret frame) is the normal renderer. Painted backgrounds are used as they are.
+- `python3 show.py render3d N [first last]` renders the 3D frames (10 fps, about 18 s per frame on 2 CPUs: about 1 hour for a 25 s episode; it resumes where it stopped), then `python3 show.py render N` makes the video. Only for specials; daily episodes stay 2D.
+- New character "prof" (THE PROF, Bucket Hat Guy: orange bucket hat, green shirt, glasses, grey beard), voice bm_fable, works in 2D and 3D.
