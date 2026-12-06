@@ -800,6 +800,31 @@
    "meter": "STEALTH 90% -> !0%",
    "toolkit": "notif, gloss, callout, strap, name tags",
    "made_by": "manual run 2026-12-06 after the scheduled run hit the usage limit"
+  },
+  {
+   "ep": 39,
+   "date": "2026-12-08",
+   "time": "20:00",
+   "set": "home (Mama Grace's living room) then vicfalls (party street)",
+   "rule": "Never type what you won't say to their face (card: 'NEVER TYPE / WHAT YOU / WON'T SAY'; punchline: 'Text like she's reading. She is.')",
+   "cliffhanger": "Day 19/80. They asked Mama Grace (ep 38 vote: no votes yet, B 'Ask Mama Grace' chosen for the story): 'You chose to ask. Good. It was a taxi.' Clyde's text 'ur mom is sus fr' lands in the family chat on her phone (MOM'S CALM !0%). Cenzo's rule; button: Clyde 'Bet. Deleted it... for me.' Timecard THE PARTY...: a real black car pulls up; Mtoriro: 'Guys... that's not a taxi.' A/B/C vote (Hide the pages / Invite him in / Fake page again). Ep 40 (finale TWIST) follows the winner.",
+   "structure": "text-message gag (phone notification in the family chat) + timecard to the party; not a sentence loop",
+   "cliffhanger_type": "DECISION",
+   "secret": "SAME TAXI / EVERY YEAR / COMMENT 62",
+   "vote": [
+    "Hide the pages",
+    "Invite him in",
+    "Fake page again"
+   ],
+   "solo_score": "SOLO 7, US 6 (status chip only)",
+   "punchline_technique": "REVERSAL/RECEIPT ('Text like she's reading. She is.') + BUTTON ('deleted for me')",
+   "no_votes_note": "Ep 38 not yet published when ep 39 was made; story followed option B (ask Mama Grace). Made by a second run that overlapped the run which made ep 38.",
+   "trend": "family group chat relatable meme (#groupchat)",
+   "label": "THE CHAT (Mama Grace)",
+   "meter": "MOM'S CALM -> !0%",
+   "chapter_slot": "9 VOTE (A/B/C)",
+   "viewer_vote_episode": true,
+   "notes": "Not Sunday, so no CLYDE'S PLAN; one thread (the text in the family chat) with the party car as the vote cliffhanger; NEW VIEWER CLARITY strap and name tags from the renderer."
   }
  ],
  "masterplan": {
@@ -1047,6 +1072,10 @@
     {
      "ep": 36,
      "hint": "Secret frame 'THE PROF / NEVER MISSED': the second birthday cake ('FOR MY BROTHER') has been eaten every year because the Prof never missed one; foil note in the cake: 'See you at midnight. -P'."
+    },
+    {
+     "ep": 39,
+     "hint": "Secret frame 'SAME TAXI / EVERY YEAR': the same 'taxi' has collected the second cake every birthday; its driver is the Prof in his bucket hat (ch 4 twist, ep 40)."
     }
    ],
    "payoff_ep": 40,
@@ -1370,8 +1399,9 @@
     "size": "small",
     "opened": 36,
     "pays_off_by": "37-38",
-    "status": "open",
-    "note": "Ep 37: they waited up (A); Clyde fell asleep; at 11:59 the door handle turns. Ep 38 shows the visitor."
+    "status": "closed",
+    "note": "Ep 37: they waited up (A); Clyde fell asleep; at 11:59 the door handle turns. Ep 38 shows the visitor. Ep 39: the midnight car was a taxi Mama Grace sends to her brother every year (its driver is the ch 4 twist).",
+    "closed_ep": 39
    },
    {
     "id": "door_handle",
@@ -1379,6 +1409,26 @@
     "size": "small",
     "opened": 37,
     "pays_off_by": 38,
+    "status": "closed",
+    "closed_ep": 38,
+    "note": "Ep 38: they hid; Mama Grace carried the Prof's cake out to a black car."
+   },
+   {
+    "id": "mom_black_car",
+    "question": "Mama Grace put the cake (with the page) in a black car: is she with the Collector? (ep 38 vote Follow the car / Ask Mama Grace)",
+    "size": "small",
+    "opened": 38,
+    "pays_off_by": 39,
+    "status": "closed",
+    "closed_ep": 39,
+    "note": "Ep 39: they asked her (B); it was a taxi she sends to her brother every year. Reversed BETRAYAL."
+   },
+   {
+    "id": "collector_at_party",
+    "question": "A real black car (the Collector's) pulls up at Mama Grace's party: how do they handle him? (ep 39 A/B/C vote Hide the pages / Invite him in / Fake page again)",
+    "size": "small",
+    "opened": 39,
+    "pays_off_by": 40,
     "status": "open"
    }
   ]

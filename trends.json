@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-07",
  "note": "Use a trend's format and joke inside the story. Life-rule lessons only from Ep 16. Do not put copyrighted songs in the video file.",
  "sources": [
   "https://newengen.com/insights/tiktok-trends/",
@@ -106,8 +106,8 @@
   "H4UNT - baldgirl"
  ],
  "joke_bank": {
-  "checked": "2026-11-30",
-  "how": "Ready jokes for eps 33-40 (Victoria Falls, Mama Grace's party, chapter 4). Each line under 50 characters; rewrite freely.",
+  "checked": "2026-12-07",
+  "how": "Ready jokes for eps 38-45 (Mama Grace's party, ship to New York). Each line under 50 characters; rewrite freely.",
   "jokes": [
    {
     "trend": "Me correcting myself",
@@ -172,6 +172,42 @@
      "GRACE: HE TOOK THIS PHOTO HERE IN 1998.",
      "CLYDE: SAME SPOT. SAME BUCKET HAT?",
      "CENZO: ...WAIT."
+    ]
+   },
+   {
+    "trend": "Family group chat",
+    "rule": "Never type what you won't say",
+    "lines": [
+     "FAMILY CHAT: CLYDE: UR MOM IS SUS FR",
+     "CLYDE: DELETED IT... FOR ME."
+    ],
+    "used_ep": 39
+   },
+   {
+    "trend": "Brr basket",
+    "rule": "Pack for where you're going, not where you are",
+    "lines": [
+     "CLYDE: MY BRR BASKET: SLIDES, SHADES, MANGO.",
+     "CENZO: IT'S MINUS 3 IN NEW YORK.",
+     "CLYDE: ...TWO MANGOES."
+    ]
+   },
+   {
+    "trend": "Wait, let me wipe the lens",
+    "rule": "Look twice before you panic",
+    "lines": [
+     "(BLURRY: A MONSTER AT THE DOOR)",
+     "(CENZO WIPES THE LENS)",
+     "(IT'S GOGO WITH A BROOM)"
+    ]
+   },
+   {
+    "trend": "Lunch in my city",
+    "rule": "Ask the price before you eat",
+    "lines": [
+     "CLYDE: LUNCH IN NEW YORK. FIRST RESULT.",
+     "CLYDE: A HOT DOG. $9.",
+     "CLYDE: ...I'M MOVING BACK HOME."
     ]
    }
   ]
@@ -958,5 +994,50 @@
  },
  "notes": [
   "2026-12-06: December 2026 formats: 'Who's That?' soft-launch mystery reveal, winter 'brr basket' gifting, Elf on the Shelf / advent countdowns, 'lunch in [city]' reviews (sources: Virlo Dec 2026, SocialPilot Dec 1-10 2026). Map: Who's That? -> mystery visitor reveals; advent countdown -> DAYS LEFT chip; brr basket -> Clyde's cheap gift gag for the chapter 5 ship trip."
- ]
+ ],
+ "weekly_2026_12_07": {
+  "sources": [
+   "https://virlo.ai/trends/2026-12",
+   "https://www.que.es/2026/12/01/trends-tiktok-diciembre-2026/"
+  ],
+  "formats": [
+   {
+    "name": "Wait, let me wipe the lens",
+    "how": "Blurry opening shot, mimed lens wipe, sharp 'after' reveal",
+    "fit": "Hook gimmick: blurry frame of the party, Cenzo wipes the lens, the black car is sharp. Or Clyde's 'glow-up' before New York."
+   },
+   {
+    "name": "Wearing vs Styling",
+    "how": "Basic outfit labelled 'wearing', cut to the styled version",
+    "fit": "Clyde 'styling' a raincoat for the ship to New York; no audio (original sound)."
+   },
+   {
+    "name": "Brr basket (winter gift basket)",
+    "how": "Gift basket assembled item by item, then handed over",
+    "fit": "Summer in Zimbabwe: Clyde builds a 'brr basket' for the New York trip (socks, beanie, 4 sadza packs). Rule about planning for where you're going."
+   },
+   {
+    "name": "Lunch in my city / #MustEatInMyCity",
+    "how": "Search 'lunch in [city]', go to the first result, review it",
+    "fit": "New York arrival (ch 5): Clyde reviews the first street cart he finds; good stranger-friendly opener."
+   },
+   {
+    "name": "Shoulder carry mirror selfie",
+    "how": "Carry a friend over one shoulder for a mirror selfie",
+    "fit": "Cenzo carries sleepy Clyde onto the ship; silent gag, no audio."
+   },
+   {
+    "name": "Festive season / family group chat (evergreen)",
+    "how": "Texting about someone in a chat they're in",
+    "fit": "Used ep 39: Clyde's 'ur mom is sus' lands in the family chat."
+   }
+  ],
+  "skipped": [
+   "My Moon My Man (Feist song)",
+   "Jingle Bell Rock Brazil (song)",
+   "Housewife (Tate McRae song)",
+   "Can I Ride (song)",
+   "The Night We Met (song)"
+  ]
+ }
 }

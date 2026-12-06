@@ -1,0 +1,236 @@
+{
+ "ep": 39,
+ "chapter": "THE PROF'S TRAIL",
+ "title": "THE GROUP CHAT",
+ "lesson": "Never type about someone what you wouldn't say to their face",
+ "hook": "MOM SAW\nTHE TEXT",
+ "voted": "B: ASK MAMA GRACE",
+ "caption": "Ever texted about someone in a chat they're in? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 39 (Day 19/80): Mom's midnight car was a taxi. Then a real black car pulled up to her party: A) Hide the pages B) Invite him in C) Fake page again? Save this rule for later. #groupchat #family #stickman",
+ "secret": "SAME TAXI\nEVERY YEAR\nCOMMENT 62",
+ "status": [
+  "61 DAYS LEFT",
+  "SOLO 7-6 US"
+ ],
+ "vote": [
+  "Hide the pages",
+  "Invite him in",
+  "Fake page again"
+ ],
+ "shots": [
+  {
+   "set": "home",
+   "props": [
+    {
+     "kind": "cake",
+     "x": 860
+    }
+   ],
+   "cast": [
+    {
+     "who": "nia",
+     "x": 260,
+     "pose": "stand",
+     "face": "r",
+     "mood": "angry"
+    },
+    {
+     "who": "grace",
+     "x": 640,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk",
+     "act": "hips"
+    }
+   ],
+   "lines": [
+    [
+     "nia",
+     "MOM, YOU GAVE OUR CAKE TO A STRANGER'S CAR.",
+     {
+      "mood": "angry"
+     }
+    ],
+    [
+     "grace",
+     "YOU CHOSE TO ASK. GOOD. IT WAS A TAXI.",
+     {
+      "mood": "smirk",
+      "callout": "NOT GUILTY",
+      "good": true
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "prop": "phone",
+   "cast": [
+    {
+     "who": "grace",
+     "x": 360,
+     "pose": "stand",
+     "face": "r",
+     "mood": "sideeye",
+     "label": "THE CHAT"
+    },
+    {
+     "who": "clyde",
+     "x": 720,
+     "pose": "stand",
+     "face": "l",
+     "mood": "shock"
+    }
+   ],
+   "lines": [
+    [
+     "vo",
+     "Then Clyde's text arrived. On her phone.",
+     {
+      "on": "grace",
+      "mood": "sideeye",
+      "notif": {
+       "from": "FAMILY CHAT",
+       "text": "CLYDE: UR MOM IS SUS FR"
+      },
+      "status": [
+       "61 DAYS LEFT",
+       "!MOM'S CALM 0%"
+      ],
+      "react": "take"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "card": "NEVER TYPE\nWHAT YOU\nWON'T SAY",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "TEXT LIKE SHE'S READING. SHE IS.",
+     {
+      "mood": "smirk"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "home",
+   "prop": "phone",
+   "phone_text": "DELETED FOR ME",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "relief"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "BET. DELETED IT... FOR ME.",
+     {
+      "mood": "relief",
+      "gloss": "SUS = SUSPICIOUS",
+      "callout": "SHE SAW IT"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "timecard": "THE PARTY...",
+   "end": "WHAT DO WE DO?",
+   "crowd": 14,
+   "props": [
+    {
+     "kind": "balloon",
+     "x": 160,
+     "col": [
+      80,
+      80,
+      230
+     ]
+    },
+    {
+     "kind": "balloon",
+     "x": 260,
+     "col": [
+      230,
+      180,
+      60
+     ]
+    },
+    {
+     "kind": "car",
+     "x": 800,
+     "col": [
+      40,
+      38,
+      44
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "nia",
+     "x": 220,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "cenzo",
+     "x": 460,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    }
+   ],
+   "lines": [
+    [
+     "nia",
+     "GUYS... THAT'S NOT A TAXI.",
+     {
+      "mood": "shock",
+      "drop": true,
+      "status": [
+       "61 DAYS LEFT",
+       "!BLACK CAR"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "happy"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "CLYDE LEFT THE CHAT. MOM ADDED HIM BACK."
+    ]
+   ]
+  }
+ ]
+}
