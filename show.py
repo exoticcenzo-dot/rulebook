@@ -450,6 +450,7 @@ def station(city="HARARE"):
 
 BUILDERS.update(pariscafe=pariscafe, station=station, alley=alley, villa=villa, harare=harare, bulawayo=bulawayo, train=train, trainnight=trainnight, ship=ship, home=home)
 BUILDERS["bulawayo_station"] = lambda: station("BULAWAYO")
+BUILDERS["newyork"] = lambda: paris()  # 2026-12-07: New York is painted (assets/bg/newyork.jpg); code fallback only
 
 def auction():
     """Bulawayo auction house at midnight (Ep 30): wood panels, MIDNIGHT SALE banner, clock at 11:59,
@@ -809,7 +810,7 @@ def extras(img, sh, t, ep):
     """Everyday people who belong in this place; a different crowd each episode."""
     name = sh["set"]; shot_s = zlib.crc32(repr(("x", name, ep, sh.get("card", ""))).encode()) % 100000  # stable across runs (hash() is randomised per process)
     r = random.Random(ep * 97 + shot_s)
-    outdoors = name in ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station", "vicfalls", "falls")
+    outdoors = name in ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station", "vicfalls", "falls", "newyork")
     want = sh.get("crowd", 0)
     style = LOCAL_STYLE.get(name, CLOTH)
     pick = lambda: (r.choice(SKIN if name in ("harare", "bulawayo", "alley", "station", "bulawayo_station", "vicfalls") else SKIN + SKIN[3:]), r.choice(style), r.choice(CLOTH[5:8] + [(70, 60, 45)]))
@@ -877,7 +878,7 @@ class Cam2:
 CURRENT_EP = 1
 REACT = {}
 SIGNS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "signs.json")))
-OUTDOOR_SETS = ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station", "vicfalls", "falls")
+OUTDOOR_SETS = ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station", "vicfalls", "falls", "newyork", "ship")
 
 def pun_sign(img, name, ep):
     """Running background gag: a sign whose joke changes every episode (Bob's Burgers 'store next door' style)."""
@@ -1559,8 +1560,6 @@ class Show:
             img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, plate=(night_plate(back, sh) if sh.get("night") else back) if sh["set"] in PAINTED_BG else None, realset=sh["set"], close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
         else:
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
-        if getattr(s, "layer3d", None) is not None and not sh.get("promo"):  # 3D special (r3d/ep3d.py): painted plate + 3D cast
-            img = s.layer3d(t, sh)
         if getattr(s, "fx", False): img = X.grade(img, flat=LOOK == "flat")
         if STYLE != "illus": img = (img.astype(np.float32) * F.vignette()).astype(np.uint8)
         if STYLE == "anime": img = palette(img)
@@ -2040,16 +2039,8 @@ import voices as V
 import fx as X
 import cine as C
 
-def attach3d(s, ep, build=True, f0=None, f1=None):
-    """3D specials: a script with "render": "3d" gets its cast from Blender (r3d/ep3d.py) on the painted plates."""
-    if s.e.get("render") != "3d": return
-    sys.path.insert(0, os.path.join(HERE, "r3d")); import ep3d
-    od = f"{OUT}/3d/ep{ep:03d}"
-    if build: print("3d frames", ep3d.run(sys.modules[__name__], s, od, f0, f1), flush=True)
-    if os.path.exists(od + "/plan.json"): s.layer3d = ep3d.Layer(sys.modules[__name__], od)
-
 def render(ep):
-    s = Show(ep); b = f"{OUT}/ep{ep:03d}"; attach3d(s, ep)
+    s = Show(ep); b = f"{OUT}/ep{ep:03d}"
     v, a, tmp, fin = b + ".v.mp4", b + ".wav", b + ".tmp.mp4", b + ".mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21" if s.fx else "18", "-maxrate", "8M" if s.fx else "40M", "-bufsize", "16M" if s.fx else "80M", "-pix_fmt", "yuv420p", v], stdin=subprocess.PIPE)
     for f in range(int(s.D * FPS)):
@@ -2060,11 +2051,8 @@ def render(ep):
     os.replace(tmp, fin); os.remove(v); os.remove(a); print(fin, round(s.D, 1), "s", flush=True)
 
 if __name__ == "__main__":
-    if sys.argv[1] == "render3d":  # 3D frames only, optionally a frame range: render3d N [first last]
-        ep_ = int(sys.argv[2]); s = Show(ep_)
-        attach3d(s, ep_, True, int(sys.argv[3]) if len(sys.argv) > 3 else None, int(sys.argv[4]) if len(sys.argv) > 4 else None)
-    elif sys.argv[1] == "still":
-        s = Show(int(sys.argv[2])); attach3d(s, int(sys.argv[2]), build=False)
+    if sys.argv[1] == "still":
+        s = Show(int(sys.argv[2]))
         for ts in sys.argv[3:]:
             cv2.imwrite(f"{OUT}/v{sys.argv[2]}_{ts}.jpg", s.frame(float(ts)), [cv2.IMWRITE_JPEG_QUALITY, 90])
     elif sys.argv[1] == "duration":

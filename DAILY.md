@@ -117,7 +117,7 @@ So use moods deliberately: "shock", "angry", "happy" and "smug" show on the face
 Backgrounds use the builders' own flat shapes with thin clean ink edges (no painterly filter); no grain, no bloom, no vignette, only a whisper of depth blur in close-ups; parallax camera, ground shadows and the tilt stay. Group shots frame the cast to fill the screen. Voices are no longer pitch-shifted. Shot field "props": [{"kind": sign|car|cake|money|box|bag|trophy|balloon, "x": 540, "text": "NOT TO:\nREUNION", "col": [B,G,R]}]: use a sign for literal sign gags, money for money jokes (it rains), etc. Set "look": "painted" to go back.
 
 ## Painted backgrounds (2026-12-01)
-A location with an image at assets/bg/<set>.jpg (9:16, ground line at about 70% height, no people) uses that painted semi-realistic background instead of the code-drawn set, with real lens blur in close-ups. Painted so far: vicfalls, falls. Other sets still use the code-drawn version until a painting is added. The renderer keeps the camera inside the picture.
+A location with an image at assets/bg/<set>.jpg (9:16, ground line at about 70% height, no people) uses that painted semi-realistic background instead of the code-drawn set, with real lens blur in close-ups. Painted so far: vicfalls, falls, bulawayo, harare, home, train, trainnight, plane, pariscafe, auction, ship, newyork. Other sets still use the code-drawn version until a painting is added. The renderer keeps the camera inside the picture.
 - On painted locations the cast is relit from the painting (2026-12-01): key-light side and colour read from the painting, per-shape toon shadows on the far side of every inked shape, lit edges in the key colour, ambient colour and exposure matched, a soft light wrap, the painting's softness, and one shared film grain. Background people and pun signs are drawn inside the painting (smaller, softened, coloured by its light); indoor painted sets have no code-drawn crowd. Rendering takes about 1 s per frame (about 13 minutes per episode).
 
 ## Format toolkit (2026-12-02, from vidIQ outlier research; see the FORMAT TOOLKIT rule)
@@ -158,7 +158,15 @@ From breakdowns of 2D characters composited on photos (a gnome series at 98x its
 - Background people on painted sets: half the colour, the painting's light and softer edges, always solid (never see-through).
 - Shock take: 2-frame squash, a tall stretch held about 0.35 s while shaking, then a settle.
 
-## 3D specials (2026-12-07; Ep 40, the chapter 4 finale, is the first)
-- Top-level `"render": "3d"` renders the cast in Blender (r3d/ep3d.py): toon-shaded 3D characters built from each character's colours, hair and gear, ink outlines (Freestyle), lit by the painted background's own light, shadows cast onto the painting through a shadow catcher, close-ups on the speaker, reaction cutaways, the shock take, lip-sync, blinks and gestures. Everything else (voices, captions, watermark, hook, strap, name tags, rule card, end card, secret frame) is the normal renderer. Painted backgrounds are used as they are.
-- `python3 show.py render3d N [first last]` renders the 3D frames (10 fps, about 18 s per frame on 2 CPUs: about 1 hour for a 25 s episode; it resumes where it stopped), then `python3 show.py render N` makes the video. Only for specials; daily episodes stay 2D.
-- New character "prof" (THE PROF, Bucket Hat Guy: orange bucket hat, green shirt, glasses, grey beard), voice bm_fable, works in 2D and 3D.
+## The Prof (2026-12-07)
+- Character "prof" (THE PROF, Bucket Hat Guy: orange bucket hat, green shirt, glasses, grey beard), voice bm_fable, tag 'wrote the rule book'. Drawn in 2D like everyone else.
+
+## Painting a new location (automated; 2026-12-07)
+Do this in the daily run before a new main location is first used (one per run at most, about 22 vidIQ credits):
+1. vidiq_image_generate, aspectRatio 9:16, one image. Prompt pattern (keep the style words exactly so every location matches):
+   "Vertical 9:16 semi-realistic painted background plate for a 2D cartoon series, matching a warm cinematic painterly style: <the place, specific and recognisable>. <Foreground ground surface> in the foreground (ground line at about 70% of the image height), <3-5 local landmarks and props>, <light: time of day and the side it comes from>. Empty scene, no people, no text, no logos, no brand names. Rich detail, soft depth, lightly painted, like a high-quality animated film background."
+2. Poll vidiq_job_poll until it is completed. The image host refuses downloads from the shell (403), so open its imageUrl in the cloud browser (mcp__remote-browser__*): browser_resize 1203x992, browser_navigate to the URL, browser_click the image (zooms to 1152x2048), then press Home, take a screenshot, press PageDown, take a screenshot, press End, take a screenshot.
+3. python3 assets/bg/stitch.py assets/bg/<set>.jpg <top shot> <middle shot> <bottom shot> (file paths, or unique parts of the screenshot file names). It must print (2048, 1152, 3) and two match scores of 0.99 or more; otherwise re-take the screenshots.
+4. Look at the stitched image (no people, no text, ground at about 70%). Register the set in show.py if it is new: BUILDERS["<set>"] = a similar code-drawn fallback, and add it to OUTDOOR_SETS and to the outdoors tuple in extras() if it is outdoors. Add it to this file's painted list and to the PAINTED LOCATIONS rule in series.json.
+5. Render 2 stills on it (python3 show.py still N <t>) and check the cast stands on the ground, before rendering the episode.
+If generation or the browser fails, use the code-drawn set for that episode and say so in the summary; try again next run.
