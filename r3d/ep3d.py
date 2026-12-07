@@ -81,7 +81,7 @@ def cam_for(f):
         push = min(1.0, lt / 2.5) * .35  # slow push-in while they talk
         md = cast[f["focus"]].get("mood")
         if md in ("shock", "angry") and lt < .9: push += .6  # punch-in on the take
-        return (X + .7 * side, -5.9 + push, 2.5), (X, 0.0, 2.05), 40.0
+        return (X + .7 * side, -6.6 + push, 2.45), (X, 0.0, 1.95), 40.0
     cx = (min(xs) + max(xs)) / 2; span = max(xs) - min(xs)
     d = 10.5 + span * 1.1
     return (cx, -d, 2.0), (cx, 0.0, 1.5), 32.0
