@@ -1,0 +1,183 @@
+{
+ "ep": 41,
+ "chapter": "THE BIG APPLE",
+ "title": "FIRST IMPRESSION",
+ "lesson": "Be real first; a fake first impression always gets checked",
+ "hook": "HE TRIED TO\nLOOK FAMOUS",
+ "voted": "B: ASK FOR THE PAGE",
+ "caption": "Ever tried way too hard on a first impression? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 41 (Day 21/80). Chapter 5 starts here: the ship to New York, where Clyde introduced himself to his rival. Again. Then the phone died mid-clue. Find a charger or guess the clue: A or B? Comment CAST ME to join the story. #firstimpressions #relatable #stickman",
+ "secret": "ST- IS NOT\nA STATUE\nCOMMENT 41",
+ "status": [
+  "59 DAYS LEFT",
+  "SOLO 7-6 US"
+ ],
+ "vote": [
+  "Find a charger",
+  "Guess the clue"
+ ],
+ "shots": [
+  {
+   "set": "ship",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 320,
+     "pose": "stand",
+     "face": "r",
+     "mood": "neutral"
+    },
+    {
+     "who": "clyde",
+     "x": 660,
+     "pose": "stand",
+     "face": "l",
+     "mood": "happy"
+    }
+   ],
+   "lines": [
+    [
+     "vo",
+     "Previously: the bucket hat guy wrote the book.",
+     {
+      "on": "clyde",
+      "mood": "happy",
+      "notif": {
+       "from": "THE PROF",
+       "text": "NOBODY CHECKS A BUCKET HAT. NEXT PAGE: NEW YORK"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "ship",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 340,
+     "pose": "stand",
+     "face": "r",
+     "mood": "smug",
+     "label": "FAMOUS?"
+    },
+    {
+     "who": "zeke",
+     "x": 720,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk",
+     "act": "cross"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "YO. I'M CLYDE. LOWKEY FAMOUS IN ZIM.",
+     {
+      "mood": "smug",
+      "act": "flex",
+      "gloss": "LOWKEY = KINDA"
+     }
+    ],
+    [
+     "zeke",
+     "WE'VE MET, CLYDE. ELEVEN TIMES.",
+     {
+      "mood": "smirk",
+      "callout": "SOLO +1",
+      "status": [
+       "59 DAYS LEFT",
+       "SOLO 8-6 US"
+      ],
+      "cut": {
+       "who": "clyde",
+       "mood": "shock"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "ship",
+   "card": "BE REAL\nFIRST. FAKE\nGETS CHECKED",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk",
+     "act": "shrug"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "ANOTHER PAGE. ANOTHER RULE."
+    ],
+    [
+     "cenzo",
+     "BE REAL FIRST. HE'S MET YOU ELEVEN TIMES.",
+     {
+      "mood": "smirk"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "ship",
+   "prop": "phone",
+   "phone_text": "1%",
+   "end": "UNDER THE WHAT?",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 420,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    },
+    {
+     "who": "cenzo",
+     "x": 740,
+     "pose": "stand",
+     "face": "l",
+     "mood": "focus"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "HE SAYS THE PAGE IS UNDER THE ST-",
+     {
+      "mood": "shock",
+      "drop": true,
+      "status": [
+       "59 DAYS LEFT",
+       "!PHONE 0%"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "set": "ship",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "SIX DAYS AT SEA. ZERO CHARGERS."
+    ]
+   ]
+  }
+ ]
+}

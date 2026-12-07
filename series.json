@@ -857,6 +857,51 @@
    "chapter_slot": "9 VOTE (A/B/C)",
    "viewer_vote_episode": true,
    "notes": "Not Sunday, so no CLYDE'S PLAN; one thread (the text in the family chat) with the party car as the vote cliffhanger; NEW VIEWER CLARITY strap and name tags from the renderer."
+  },
+  {
+   "ep": 40,
+   "date": "2026-12-07",
+   "time": "20:00",
+   "set": "vicfalls (Mama Grace's party street)",
+   "rule": "Promise less, show up more (card: 'PROMISE LESS / SHOW UP / MORE'; punchline: 'Promises are free. Pages aren't.')",
+   "cliffhanger": "Day 20/80, chapter 4 finale. Plan C at the party (ep 39 vote: no votes yet, C 'Fake page again' chosen for the story): Clyde swears he won't mess it up, hands the black car a page, then finds the fake still in his pocket (PAGE: SAFE -> !PAGE: GONE). Cenzo: 'Another page. Another rule.' + rule; button: Clyde 'Bet. I promise to promise less.' Mystery shot: Bucket Hat Guy steps out of the crowd holding the real page; hush; Mtoriro: 'Uncle?! You're the bucket hat gu-' (cut). TWIST: the Prof was Bucket Hat Guy in every crowd and came to every birthday. Ep 41 opens on why (nobody checks a bucket hat) and the next page in New York.",
+   "structure": "MISSION (Clyde's plan on a literal sign, the mistake, rule, button, twist reveal with hush and forced cut to the Prof); sentence loop (outro 'HE SAW IT ALL. EVEN CLYDE SAYING...' -> 'I PROMISE. I WON'T MESS THIS UP.')",
+   "cliffhanger_type": "TWIST",
+   "secret": "HE NEVER / MISSED ONE / COMMENT HAT",
+   "vote": [
+    "Hug him",
+    "Ask for the page"
+   ],
+   "solo_score": "SOLO 7, US 6 (not shown; one thread)",
+   "punchline_technique": "RECEIPT ('Promises are free. Pages aren't.') + BUTTON (promising to promise less)",
+   "no_votes_note": "Ep 39 was published the same morning; 0 comments when ep 40 was made; story followed option C (fake page again).",
+   "trend": "none forced; Bucket Hat Guy payoff (rewind ep 31 in caption)",
+   "label": "PLAN C (Clyde)",
+   "meter": "PAGE: SAFE -> !PAGE: GONE -> PAGE: WITH HIM",
+   "chapter_slot": "10 FINALE (TWIST)",
+   "catchphrase": "ANOTHER PAGE. ANOTHER RULE."
+  },
+  {
+   "ep": 41,
+   "date": "2026-12-08",
+   "time": "20:00",
+   "set": "ship (ocean-liner deck, New York on the horizon)",
+   "rule": "Be real first; a fake first impression gets checked (card: 'BE REAL / FIRST. FAKE / GETS CHECKED'; punchline: 'Be real first. He's met you eleven times.')",
+   "cliffhanger": "Day 21/80, chapter 5 opener. 'Previously: the bucket hat guy wrote the book.' The Prof's text answers ep 40 (why the disguise): 'Nobody checks a bucket hat. Next page: New York' (ep 40 vote: no votes yet, B 'Ask for the page' chosen). On the ship Clyde does his big first impression on a cool stranger: 'Yo. I'm Clyde. Lowkey famous in Zim.' It's Solo: 'We've met, Clyde. Eleven times.' (SOLO 8-6 US). Cenzo: 'Another page. Another rule.' + rule. Clyde plays the Prof's voice note at 1%: 'He says the page is under the St-' (phone dies, cut). Ep 42 (MISTAKE) opens on Clyde's wrong guess of St-.",
+   "structure": "CONTEST-lite (Clyde's claim, the rival deflates it) + phone-battery countdown; not a sentence loop",
+   "cliffhanger_type": "COUNTDOWN",
+   "secret": "ST- IS NOT / A STATUE / COMMENT 41",
+   "vote": [
+    "Find a charger",
+    "Guess the clue"
+   ],
+   "solo_score": "SOLO 8, US 6",
+   "punchline_technique": "RECEIPT ('eleven times' callback)",
+   "trend": "'first impression vs reality' relatable format",
+   "label": "FAMOUS? (Clyde)",
+   "meter": "PHONE -> !PHONE 0%",
+   "chapter_slot": "1 OPENER",
+   "catchphrase": "ANOTHER PAGE. ANOTHER RULE."
   }
  ],
  "masterplan": {
@@ -1108,10 +1153,25 @@
     {
      "ep": 39,
      "hint": "Secret frame 'SAME TAXI / EVERY YEAR': the same 'taxi' has collected the second cake every birthday; its driver is the Prof in his bucket hat (ch 4 twist, ep 40)."
+    },
+    {
+     "ep": 40,
+     "hint": "Payoff: Bucket Hat Guy steps out of the crowd at the party holding the real page; Mtoriro: 'Uncle?!' The Prof kept every birthday promise in disguise."
     }
    ],
    "payoff_ep": 40,
-   "paid_off": false
+   "paid_off": true
+  },
+  {
+   "chapter": 5,
+   "expect": "Follow the Prof's clue 'under the St-' to a page in New York before the Collector's people.",
+   "twist": "Planned for ep 50 (can change): the clue is a hot dog STAND guarded by the Prof's old friend; the gold-ring owner is a decoy.",
+   "hints": [
+    {
+     "ep": 41,
+     "hint": "Secret frame 'ST- IS NOT / A STATUE': the page is under a STAND, not the Statue of Liberty."
+    }
+   ]
   }
  ],
  "illus_from": 15,
@@ -1214,16 +1274,26 @@
   "38": "BETRAYAL (reversed in 39): the midnight visitor seems to be someone they trust (Mama Grace or Solo) carrying the cake out to a black car; ep 39 reverses it.",
   "39": "DECISION. VIEWER VOTE EPISODE (A/B/C). Sunday: CLYDE'S PLAN at Mama Grace's birthday party (the Collector is invited by the bait post).",
   "40": "TWIST (chapter 4 finale, Day 20/80): the Prof has been at every birthday in disguise; he is Bucket Hat Guy. Closing card 'ANOTHER PAGE. ANOTHER RULE.'",
-  "41": "COUNTDOWN (chapter 5 opener: the ship to New York leaves in minutes; world-rule hook)",
-  "42": "MISTAKE",
-  "43": "ARRIVAL",
-  "44": "CONFESSION",
-  "45": "REVELATION (mid-chapter turn)",
-  "46": "DANGER",
-  "47": "ARRIVAL (the stranger, mystery mode)",
-  "48": "BETRAYAL (setback; reversed in 49)",
-  "49": "DECISION. VIEWER VOTE EPISODE (A/B/C)",
-  "50": "TWIST (chapter 5 finale, Day 30/80)"
+  "41": "COUNTDOWN (chapter 5 opener, on the ship): Clyde's phone dies mid voice note 'the page is under the St-'.",
+  "42": "MISTAKE: Clyde is sure St- means the Statue of Liberty and they go the wrong way (it is a hot dog STAND); cut as he loses the crew's only map/charger to a seagull or a taxi.",
+  "43": "ARRIVAL: in New York someone they know turns up (Jamal, the Tokyo creator, filming everything).",
+  "44": "CONFESSION: Solo starts to say why he is really in New York; cut before he says it.",
+  "45": "REVELATION (mid-chapter turn): the page is under a hot dog STAND, and the stand's owner wears a gold ring (the Collector's people got there first).",
+  "46": "DANGER (Sunday 13 Dec: CLYDE'S PLAN): Clyde's plan to get under the stand; funny-physical chase on the steam-vent street.",
+  "47": "ARRIVAL (the stranger, mystery mode ???): someone in the Collector's black coat knows Cenzo's name.",
+  "48": "BETRAYAL (setback, reversed in 49): Jamal seems to livestream the page's location to the Collector.",
+  "49": "DECISION. VIEWER VOTE EPISODE (A/B/C).",
+  "50": "TWIST (chapter 5 finale, Day 30/80). Closing card 'ANOTHER PAGE. ANOTHER RULE.'",
+  "51": "ARRIVAL (chapter 6 opener: back home in Zimbabwe, then the trip to Rio)",
+  "52": "MISTAKE",
+  "53": "CONFESSION",
+  "54": "DANGER",
+  "55": "REVELATION (mid-chapter turn)",
+  "56": "DECISION",
+  "57": "ARRIVAL (the stranger, mystery mode)",
+  "58": "BETRAYAL (setback; reversed in 59)",
+  "59": "COUNTDOWN. VIEWER VOTE EPISODE (A/B/C)",
+  "60": "TWIST (chapter 6 finale, Day 40/80)"
  },
  "open_loops": {
   "how": "See CONTINUITY LEDGER. Each loop: id, question, size (small/medium/long), opened (ep), pays_off_by (ep or range), status open/closed, closed_ep.",
@@ -1277,7 +1347,9 @@
     "size": "long",
     "opened": 15,
     "pays_off_by": "a later chapter (promote him like Chikn Nuggit's joke character Old Pea)",
-    "status": "open"
+    "status": "closed",
+    "closed_ep": 40,
+    "note": "Ep 40: Plan C (fake page) went wrong; Bucket Hat Guy, the Prof, stepped out of the crowd holding the real page. He came to every birthday in disguise."
    },
    {
     "id": "ten_minutes",
@@ -1385,7 +1457,9 @@
     "size": "medium",
     "opened": 31,
     "pays_off_by": "33-36",
-    "status": "open"
+    "status": "closed",
+    "closed_ep": 40,
+    "note": "Ep 40: Plan C (fake page) went wrong; Bucket Hat Guy, the Prof, stepped out of the crowd holding the real page. He came to every birthday in disguise."
    },
    {
     "id": "goldring80",
@@ -1413,7 +1487,9 @@
     "size": "medium",
     "opened": 34,
     "pays_off_by": "36-40 (feeds the chapter 4 TWIST)",
-    "status": "open"
+    "status": "closed",
+    "closed_ep": 40,
+    "note": "Ep 40: Plan C (fake page) went wrong; Bucket Hat Guy, the Prof, stepped out of the crowd holding the real page. He came to every birthday in disguise."
    },
    {
     "id": "clyde_slides",
@@ -1471,6 +1547,34 @@
     "size": "small",
     "opened": 39,
     "pays_off_by": 40,
+    "status": "closed",
+    "closed_ep": 40,
+    "note": "Ep 40: Plan C (fake page) went wrong; Bucket Hat Guy, the Prof, stepped out of the crowd holding the real page. He came to every birthday in disguise."
+   },
+   {
+    "id": "why_disguise",
+    "question": "Why did the Prof hide as Bucket Hat Guy in every crowd? (ep 40 vote Hug him / Ask for the page)",
+    "size": "small",
+    "opened": 40,
+    "pays_off_by": 41,
+    "status": "closed",
+    "closed_ep": 41,
+    "note": "Ep 41: 'Nobody checks a bucket hat. Next page: New York.'"
+   },
+   {
+    "id": "under_the_st",
+    "question": "The Prof's voice note: 'the page is under the St-' (phone died). Under the what? (ep 41 vote Find a charger / Guess the clue)",
+    "size": "medium",
+    "opened": 41,
+    "pays_off_by": "42-45 (a hot dog STAND, not the Statue)",
+    "status": "open"
+   },
+   {
+    "id": "solo_new_york",
+    "question": "Why is Solo on the same ship to New York?",
+    "size": "medium",
+    "opened": 41,
+    "pays_off_by": "44-47",
     "status": "open"
    }
   ]
@@ -1505,6 +1609,33 @@
    "twist_ep10": "ep 40: the Prof is Bucket Hat Guy and kept his promise every year",
    "next_hook": "The Prof hands over a page and says the next piece is across the ocean: New York by ship (chapter 5).",
    "note": "Written on the ep 36 run; eps 31-35 kept as made."
+  },
+  "5": {
+   "goal": "Find the Prof's New York page ('under the St-') before the Collector's people, by Day 30/80.",
+   "pressure": "The Collector's people already in New York; Solo on the same ship, racing them (SOLO 8-6 US); Clyde's fake first impressions.",
+   "endings": {
+    "41": "Phone dies mid-clue: 'the page is under the St-'",
+    "42": "Wrong guess (Statue); Clyde loses their map/charger",
+    "43": "Jamal arrives in New York, filming",
+    "44": "Solo almost confesses why he is in New York",
+    "45": "TURN: the page is under a hot dog STAND whose owner wears a gold ring",
+    "46": "Sunday CLYDE'S PLAN: chased down the steam-vent street (DANGER)",
+    "47": "A stranger in a black coat (???) knows Cenzo's name",
+    "48": "SETBACK: Jamal seems to stream the location to the Collector",
+    "49": "VOTE A/B/C on how to get the page",
+    "50": "TWIST that links the 3 hints"
+   },
+   "hints": [
+    "ep 41 secret: ST- IS NOT A STATUE (it is a STAND)",
+    "a hot dog cart is already painted in the newyork set from ep 42 (background, unremarked)",
+    "Solo has been to New York before (he knows the hot dog guy's name)"
+   ],
+   "turn_ep5": "ep 45: the page is under a hot dog stand run by the Collector's people",
+   "setback_ep8": "ep 48: the location seems leaked live",
+   "vote_ep9": "ep 49: how to get the page (A/B/C)",
+   "twist_ep10": "ep 50: suggested: the hot dog man is the Prof's old friend guarding the page, and the black coat is Solo's brother (decide by ep 47)",
+   "next_hook": "The next piece points back home, then Rio (chapter 6).",
+   "note": "Written on the ep 40-41 run (2026-12-07)."
   }
  },
  "look": "flat",

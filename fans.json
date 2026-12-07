@@ -10,7 +10,7 @@
  "cast": [],
  "ideas": [],
  "do_not_use": [],
- "last_read": "2026-12-07 00:10 CAT: Windsor returned 5 comments, 0 new since the 2026-12-06 23:50 read; no votes on ep 37",
+ "last_read": "2026-12-07 08:40 CAT: Windsor returned 5 comments, 0 new; no votes on ep 39 (published that morning)",
  "votes": {
   "19": {
    "options": [
@@ -173,6 +173,23 @@
    ],
    "tally": "no votes (ep 38 not yet published when ep 39 was made)",
    "used": "B (they asked Mama Grace), chosen as best for the story"
+  },
+  "39": {
+   "options": [
+    "Hide the pages",
+    "Invite him in",
+    "Fake page again"
+   ],
+   "tally": "no votes (0 comments on ep 39 when ep 40 was made)",
+   "used": "C (Clyde's fake page plan), chosen as best for the story"
+  },
+  "40": {
+   "options": [
+    "Hug him",
+    "Ask for the page"
+   ],
+   "tally": "no votes (ep 40 not yet published when ep 41 was made)",
+   "used": "B (the Prof's text gives the next page: New York), chosen as best for the story"
   }
  },
  "feedback": [

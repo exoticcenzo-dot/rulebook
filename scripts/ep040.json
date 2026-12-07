@@ -1,0 +1,204 @@
+{
+ "ep": 40,
+ "chapter": "THE PROF'S TRAIL",
+ "title": "THE BUCKET HAT",
+ "lesson": "Promise less, show up more",
+ "hook": "HE GAVE AWAY\nTHE REAL ONE",
+ "voted": "C: FAKE PAGE AGAIN",
+ "caption": "Ever promised you wouldn't mess up, then messed up instantly? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 40 (Day 20/80), chapter 4 finale: Clyde swore Plan C would work. Then the guy in the bucket hat stepped out of the crowd. Rewind ep 31: he was there too. Hug him or ask for the page: A or B? Send this to your Clyde. #promises #relatable #stickman",
+ "secret": "HE NEVER\nMISSED ONE\nCOMMENT HAT",
+ "status": [
+  "60 DAYS LEFT",
+  "PAGE: SAFE"
+ ],
+ "vote": [
+  "Hug him",
+  "Ask for the page"
+ ],
+ "shots": [
+  {
+   "set": "vicfalls",
+   "crowd": 12,
+   "props": [
+    {
+     "kind": "sign",
+     "x": 150,
+     "text": "PLAN C:\nFAKE PAGE"
+    },
+    {
+     "kind": "car",
+     "x": 830,
+     "col": [
+      40,
+      38,
+      44
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 440,
+     "pose": "stand",
+     "face": "r",
+     "mood": "smug",
+     "label": "PLAN C"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "I PROMISE. I WON'T MESS THIS UP.",
+     {
+      "mood": "smug",
+      "act": "flex"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "prop": "book",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 380,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "cenzo",
+     "x": 700,
+     "pose": "stand",
+     "face": "l",
+     "mood": "sideeye"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "WHY IS THE FAKE STILL IN MY POCKET?!",
+     {
+      "mood": "shock",
+      "react": "take",
+      "callout": "WRONG PAGE",
+      "status": [
+       "60 DAYS LEFT",
+       "!PAGE: GONE"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "card": "PROMISE LESS\nSHOW UP\nMORE",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk",
+     "act": "shrug"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "ANOTHER PAGE. ANOTHER RULE."
+    ],
+    [
+     "cenzo",
+     "PROMISES ARE FREE. PAGES AREN'T.",
+     {
+      "mood": "smirk"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "determined"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "BET. I PROMISE TO PROMISE LESS.",
+     {
+      "mood": "determined",
+      "callout": "DID IT AGAIN"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "mystery": true,
+   "end": "WHY THE DISGUISE?",
+   "cast": [
+    {
+     "who": "nia",
+     "x": 260,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "prof",
+     "x": 680,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk",
+     "label": "???"
+    }
+   ],
+   "lines": [
+    [
+     "nia",
+     "UNCLE?! YOU'RE THE BUCKET HAT GU-",
+     {
+      "mood": "shock",
+      "hush": true,
+      "drop": true,
+      "status": [
+       "60 DAYS LEFT",
+       "PAGE: WITH HIM"
+      ],
+      "cut": {
+       "who": "prof",
+       "mood": "smirk"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "vicfalls",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "HE SAW IT ALL. EVEN CLYDE SAYING..."
+    ]
+   ]
+  }
+ ]
+}
