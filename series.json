@@ -902,6 +902,51 @@
    "meter": "PHONE -> !PHONE 0%",
    "chapter_slot": "1 OPENER",
    "catchphrase": "ANOTHER PAGE. ANOTHER RULE."
+  },
+  {
+   "ep": 42,
+   "date": "2026-12-26",
+   "time": "20:00",
+   "set": "newyork (painted sidewalk, yellow taxi)",
+   "rule": "Sounding sure isn't the same as being right (card: 'SOUNDING / SURE ISN'T / BEING RIGHT'; punchline: 'Sounding sure cost us two ferry tickets.')",
+   "cliffhanger": "Day 22/80, chapter 5 slot 2 ESCALATE. Answers ep 41 (under the St-?; ep 41 vote: no votes, B 'Guess the clue' chosen) as new tension: Clyde vows 'I know exactly where the page is', is sure St- is the Statue and paid for the ferry. vo: 'Everyone here knows the way. Except him.' Cenzo: 'You've never even been here.' Hush, rule. Button: Clyde 'Bet. The map's in my bag. In that taxi.' (!MAP: GONE). Ep 43 opens on the chase.",
+   "structure": "CONTEST-lite turned MISTAKE: Clyde's confident claim, deadpan undercut, hush on the rule, button triggers the cliffhanger; sentence loop (outro 'AND HE'LL STILL TELL YOU...' -> 'I KNOW EXACTLY WHERE THE PAGE IS.')",
+   "cliffhanger_type": "MISTAKE",
+   "secret": "NOT THE / STATUE / COMMENT ST",
+   "vote": [
+    "Chase the taxi",
+    "Ask hot dog guy"
+   ],
+   "solo_score": "SOLO 8, US 6 (not shown)",
+   "punchline_technique": "RECEIPT ('two ferry tickets')",
+   "trend": "'In this town everybody..., except me' format (vo line 2)",
+   "label": "SO SURE (Clyde)",
+   "meter": "EGO 100% -> EGO 40%",
+   "chapter_slot": "2 ESCALATE",
+   "notes": "First episode after an 18-day gap (last post Ep 41 on 8 Dec). Not Sunday. New set newyork (frame change from the ship)."
+  },
+  {
+   "ep": 43,
+   "date": "2026-12-27",
+   "time": "20:00",
+   "set": "newyork (painted sidewalk; timecard 40 TAXIS LATER)",
+   "rule": "Sometimes waiting beats chasing (card: 'REST IS / A PLAN / TOO'; punchline: 'Rest is a plan too. Mine had mustard.')",
+   "cliffhanger": "Day 23/80, Sunday CLYDE'S PLAN, slot 3 SMALL WIN (map back). Answers ep 42 (the map in a taxi; ep 42 vote: no votes, A 'Chase the taxi' chosen): 'Trust me, I have a plan.' His plan: stop every yellow taxi. Timecard 40 TAXIS LATER: 'Forty taxis. Zero maps. I'm cooked.' Solo texts 'Saw you on taxi 23. Solo +1' (SOLO 9-6). Cenzo, eating a hot dog: 'I waited. The taxi came back around.' (MAP: BACK, SOLO 9-7). Hush, rule. The taxi door opens: Jamal, filming: 'Clyde?! You're trending in New Yo-' (cut). Ep 44 opens on why Jamal is here.",
+   "structure": "CLYDE'S PLAN (MISSION: plan on a sign, timecard aftermath, the calm one wins by waiting, hush rule, arrival); not a sentence loop",
+   "cliffhanger_type": "ARRIVAL",
+   "secret": "HE WAS ON / TAXI 23 / COMMENT 40",
+   "vote": [
+    "Dodge the camera",
+    "Go live with him"
+   ],
+   "solo_score": "SOLO 9, US 7",
+   "punchline_technique": "MISDIRECT ('Rest is a plan too. Mine had mustard.')",
+   "trend": "waiting vs chasing / hustle culture (#hustleculture)",
+   "label": "FILMING (Jamal)",
+   "meter": "SOLO 8-6 -> 9-6 -> 9-7",
+   "chapter_slot": "3 SMALL WIN",
+   "catchphrase": "TRUST ME, I HAVE A PLAN.",
+   "notes": "Jamal arrives one episode early vs the plan (43 = ARRIVAL as planned). Hot dog in Cenzo's hand = second planted STAND hint (unremarked)."
   }
  ],
  "masterplan": {
@@ -1170,6 +1215,14 @@
     {
      "ep": 41,
      "hint": "Secret frame 'ST- IS NOT / A STATUE': the page is under a STAND, not the Statue of Liberty."
+    },
+    {
+     "ep": 42,
+     "hint": "Secret frame 'NOT THE / STATUE / COMMENT ST'; the vote option 'Ask hot dog guy' (the right answer) loses to the chase."
+    },
+    {
+     "ep": 43,
+     "hint": "Cenzo waits with a hot dog from a New York stand (unremarked); Solo saw Clyde on taxi 23 (Solo knows the city)."
     }
    ]
   }
@@ -1277,13 +1330,13 @@
   "41": "COUNTDOWN (chapter 5 opener, on the ship): Clyde's phone dies mid voice note 'the page is under the St-'.",
   "42": "MISTAKE: Clyde is sure St- means the Statue of Liberty and they go the wrong way (it is a hot dog STAND); cut as he loses the crew's only map/charger to a seagull or a taxi.",
   "43": "ARRIVAL: in New York someone they know turns up (Jamal, the Tokyo creator, filming everything).",
-  "44": "CONFESSION: Solo starts to say why he is really in New York; cut before he says it.",
+  "44": "CONFESSION: Solo starts to say why he is really in New York; cut before he says it. Mon 28 Dec. Open on Jamal's answer (follow ep 43 vote).",
   "45": "REVELATION (mid-chapter turn): the page is under a hot dog STAND, and the stand's owner wears a gold ring (the Collector's people got there first).",
-  "46": "DANGER (Sunday 13 Dec: CLYDE'S PLAN): Clyde's plan to get under the stand; funny-physical chase on the steam-vent street.",
+  "46": "DANGER: Clyde's plan to get under the stand; funny-physical chase on the steam-vent street. (Dates shifted after the Dec gap: ep 46 is Wed 30 Dec, not Sunday.)",
   "47": "ARRIVAL (the stranger, mystery mode ???): someone in the Collector's black coat knows Cenzo's name.",
-  "48": "BETRAYAL (setback, reversed in 49): Jamal seems to livestream the page's location to the Collector.",
-  "49": "DECISION. VIEWER VOTE EPISODE (A/B/C).",
-  "50": "TWIST (chapter 5 finale, Day 30/80). Closing card 'ANOTHER PAGE. ANOTHER RULE.'",
+  "48": "BETRAYAL (setback, reversed in 49): Jamal seems to livestream the page's location to the Collector. Thu 31 Dec: New Year's Eve (resolutions vs rules, per SPECIALS).",
+  "49": "DECISION. VIEWER VOTE EPISODE (A/B/C). Fri 1 Jan: New Year's Day.",
+  "50": "TWIST (chapter 5 finale, Day 30/80). Closing card 'ANOTHER PAGE. ANOTHER RULE.' Sun 3 Jan: also the Sunday CLYDE'S PLAN.",
   "51": "ARRIVAL (chapter 6 opener: back home in Zimbabwe, then the trip to Rio)",
   "52": "MISTAKE",
   "53": "CONFESSION",
@@ -1567,7 +1620,8 @@
     "size": "medium",
     "opened": 41,
     "pays_off_by": "42-45 (a hot dog STAND, not the Statue)",
-    "status": "open"
+    "status": "open",
+    "note": "Ep 42: Clyde guessed the Statue (wrong; he paid for the ferry). Ep 43: Cenzo ate a hot dog from a stand (hint). Pays off ep 45: a hot dog STAND."
    },
    {
     "id": "solo_new_york",
@@ -1575,6 +1629,24 @@
     "size": "medium",
     "opened": 41,
     "pays_off_by": "44-47",
+    "status": "open"
+   },
+   {
+    "id": "map_in_taxi",
+    "question": "The crew's only map rode off in a taxi: catch it? (ep 42 vote Chase the taxi / Ask hot dog guy)",
+    "size": "small",
+    "opened": 42,
+    "pays_off_by": 43,
+    "status": "closed",
+    "closed_ep": 43,
+    "note": "Ep 43: Clyde chased 40 taxis; Cenzo waited and the taxi came back around."
+   },
+   {
+    "id": "jamal_new_york",
+    "question": "Why is Jamal (the Tokyo creator) in New York, and why is Clyde 'trending'? (ep 43 vote Dodge the camera / Go live with him)",
+    "size": "medium",
+    "opened": 43,
+    "pays_off_by": "44-49 (ep 48 setback: his stream seems to leak the location)",
     "status": "open"
    }
   ]

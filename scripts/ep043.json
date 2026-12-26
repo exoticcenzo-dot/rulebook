@@ -1,0 +1,91 @@
+{
+ "ep": 43,
+ "chapter": "THE BIG APPLE",
+ "title": "CLYDE'S PLAN: 40 TAXIS",
+ "lesson": "Sometimes waiting beats chasing; rest is a plan too",
+ "hook": "HE CHASED\n40 TAXIS",
+ "voted": "A: CHASE THE TAXI",
+ "caption": "Ever run yourself ragged chasing something that would've come back anyway? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 43 (Day 23/80): CLYDE'S PLAN. Our map left in a New York taxi, so Clyde tried to stop every yellow cab in the city. Cenzo bought a hot dog and waited. Score: SOLO 9, US 7. Then the taxi door opened. Dodge the camera or go live with him: A or B? Send this to your Clyde. #hustleculture #relatable #stickman",
+ "secret": "HE WAS ON\nTAXI 23\nCOMMENT 40",
+ "status": [
+  "57 DAYS LEFT",
+  "SOLO 8-6 US"
+ ],
+ "vote": [
+  "Dodge the camera",
+  "Go live with him"
+ ],
+ "shots": [
+  {
+   "set": "newyork",
+   "props": [
+    {"kind": "sign", "x": 170, "text": "PLAN:\nSTOP EVERY\nTAXI"},
+    {"kind": "car", "x": 860, "col": [30, 200, 240]}
+   ],
+   "cast": [
+    {"who": "clyde", "x": 520, "pose": "walk", "face": "r", "mood": "determined", "act": "flex"}
+   ],
+   "lines": [
+    ["clyde", "TRUST ME, I HAVE A PLAN.", {"mood": "determined", "act": "flex"}],
+    ["vo", "His plan: stop every yellow taxi.", {"on": "clyde", "mood": "determined"}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "timecard": "40 TAXIS LATER...",
+   "cast": [
+    {"who": "clyde", "x": 520, "pose": "stand", "face": "r", "mood": "sad"}
+   ],
+   "lines": [
+    ["clyde", "FORTY TAXIS. ZERO MAPS. I'M COOKED.", {"mood": "sad", "notif": {"from": "SOLO", "text": "SAW YOU ON TAXI 23. SOLO +1"}, "status": ["57 DAYS LEFT", "SOLO 9-6 US"]}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "props": [
+    {"kind": "car", "x": 860, "col": [30, 200, 240]}
+   ],
+   "cast": [
+    {"who": "cenzo", "x": 360, "pose": "eat", "face": "r", "mood": "relief"},
+    {"who": "clyde", "x": 660, "pose": "stand", "face": "l", "mood": "shock"}
+   ],
+   "lines": [
+    ["cenzo", "I WAITED. THE TAXI CAME BACK AROUND.", {"mood": "smirk", "callout": "MAP: BACK", "good": true, "status": ["57 DAYS LEFT", "SOLO 9-7 US"], "cut": {"who": "clyde", "mood": "shock"}}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "card": "REST IS\nA PLAN\nTOO",
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "eat", "face": "l", "mood": "smirk"}
+   ],
+   "lines": [
+    ["cenzo", "REST IS A PLAN TOO. MINE HAD MUSTARD.", {"mood": "smirk", "hush": true}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "end": "WHY IS JAMAL HERE?",
+   "props": [
+    {"kind": "car", "x": 860, "col": [30, 200, 240]}
+   ],
+   "cast": [
+    {"who": "clyde", "x": 300, "pose": "stand", "face": "r", "mood": "shock"},
+    {"who": "maya", "x": 680, "pose": "stand", "face": "l", "mood": "happy", "label": "FILMING"}
+   ],
+   "lines": [
+    ["maya", "CLYDE?! YOU'RE TRENDING IN NEW YO-", {"mood": "happy", "drop": true, "cut": {"who": "clyde", "mood": "shock"}}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "outro": true,
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "r", "mood": "focus"}
+   ],
+   "lines": [
+    ["cenzo", "HE FILMS. EVERYTHING."]
+   ]
+  }
+ ]
+}

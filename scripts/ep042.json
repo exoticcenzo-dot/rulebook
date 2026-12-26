@@ -1,0 +1,79 @@
+{
+ "ep": 42,
+ "chapter": "THE BIG APPLE",
+ "title": "THE WRONG ST-",
+ "lesson": "Sounding sure isn't the same as being right",
+ "hook": "HE HAS NO\nIDEA",
+ "voted": "B: GUESS THE CLUE",
+ "caption": "Ever acted sure of the way so you didn't look lost? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 42 (Day 22/80): in New York, the clue says the page is 'under the St-'. Clyde is SURE it means the Statue of Liberty. He already paid for the ferry. Then the map rode off in a taxi. Chase the taxi or ask the hot dog guy: A or B? Drop a rule the book should have. #lifelessons #relatable #stickman",
+ "secret": "NOT THE\nSTATUE\nCOMMENT ST",
+ "status": [
+  "58 DAYS LEFT",
+  "EGO 100%"
+ ],
+ "vote": [
+  "Chase the taxi",
+  "Ask hot dog guy"
+ ],
+ "shots": [
+  {
+   "set": "newyork",
+   "props": [
+    {"kind": "sign", "x": 820, "text": "STATUE OF\nLIBERTY ->"}
+   ],
+   "cast": [
+    {"who": "clyde", "x": 380, "pose": "walk", "face": "r", "mood": "smug", "act": "flex"},
+    {"who": "cenzo", "x": 620, "pose": "walk", "face": "r", "mood": "neutral"}
+   ],
+   "lines": [
+    ["clyde", "I KNOW EXACTLY WHERE THE PAGE IS.", {"mood": "smug", "act": "flex"}],
+    ["vo", "Everyone here knows the way. Except him.", {"on": "clyde", "mood": "happy"}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "cast": [
+    {"who": "clyde", "x": 360, "pose": "stand", "face": "r", "mood": "smug", "label": "SO SURE"},
+    {"who": "cenzo", "x": 720, "pose": "stand", "face": "l", "mood": "sideeye"}
+   ],
+   "lines": [
+    ["clyde", "ST- IS THE STATUE. I PAID THE FERRY.", {"mood": "smug", "act": "point", "callout": "STATUE?"}],
+    ["cenzo", "YOU'VE NEVER EVEN BEEN HERE.", {"mood": "sideeye", "cut": {"who": "clyde", "mood": "shock"}}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "card": "SOUNDING\nSURE ISN'T\nBEING RIGHT",
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "l", "mood": "smirk", "act": "shrug"}
+   ],
+   "lines": [
+    ["cenzo", "SOUNDING SURE COST US TWO FERRY TICKETS.", {"mood": "smirk", "hush": true, "status": ["58 DAYS LEFT", "EGO 40%"]}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "end": "CATCH THAT TAXI?",
+   "props": [
+    {"kind": "car", "x": 860, "col": [30, 200, 240]}
+   ],
+   "cast": [
+    {"who": "clyde", "x": 380, "pose": "stand", "face": "r", "mood": "shock"},
+    {"who": "cenzo", "x": 640, "pose": "stand", "face": "l", "mood": "shock"}
+   ],
+   "lines": [
+    ["clyde", "BET. THE MAP'S IN MY BAG. IN THAT TAXI.", {"mood": "shock", "react": "take", "drop": true, "status": ["58 DAYS LEFT", "!MAP: GONE"]}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "outro": true,
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "r", "mood": "smirk"}
+   ],
+   "lines": [
+    ["cenzo", "AND HE'LL STILL TELL YOU..."]
+   ]
+  }
+ ]
+}

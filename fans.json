@@ -10,7 +10,7 @@
  "cast": [],
  "ideas": [],
  "do_not_use": [],
- "last_read": "2026-12-07 08:40 CAT: Windsor returned 5 comments, 0 new; no votes on ep 39 (published that morning)",
+ "last_read": "2026-12-26 CAT: Windsor returned 4 comments (last 30 days), 0 new; no votes on ep 41 or ep 42",
  "votes": {
   "19": {
    "options": [
@@ -190,6 +190,22 @@
    ],
    "tally": "no votes (ep 40 not yet published when ep 41 was made)",
    "used": "B (the Prof's text gives the next page: New York), chosen as best for the story"
+  },
+  "41": {
+   "options": [
+    "Find a charger",
+    "Guess the clue"
+   ],
+   "tally": "no votes (0 comments on ep 41)",
+   "used": "B (Clyde guessed the clue: the Statue), chosen as best for the story"
+  },
+  "42": {
+   "options": [
+    "Chase the taxi",
+    "Ask hot dog guy"
+   ],
+   "tally": "no votes (ep 42 not yet published when ep 43 was made)",
+   "used": "A (Clyde's plan: chase every taxi), chosen as best for the story; hot dog guy kept for the ch 5 turn"
   }
  },
  "feedback": [

@@ -1,8 +1,10 @@
 {
-  "checked": "2026-11-16",
+  "checked": "2026-12-26",
   "how": "Dialogue is global English first. American Gen Z slang is the main spice; Zimbabwean words are a light local flavour. Every term must be clear from context or the picture.",
   "american_genz": {
     "sources": [
+      "https://www.weareteachers.com/teen-slang/",
+      "https://www.yahoo.com/news/articles/rizz-6-7-aura-twin-120808184.html",
       "https://wordy.info/blog/gen-z-slang-guide",
       "https://simplified.com/blog/ai-writing/gen-z-slang-words-and-how-to-use-them",
       "https://sumsumsum.com/list/gen-z-slang-2026"
@@ -35,7 +37,16 @@
       "era": "a phase",
       "FOMO": "fear of missing out",
       "hangry": "hungry and angry",
-      "IYKYK": "if you know you know"
+      "IYKYK": "if you know you know",
+      "let him cook": "let him keep going",
+      "stand on business": "do what you said",
+      "yapping": "talking too much about nothing",
+      "main character energy": "acting like the star",
+      "aura points": "coolness points won or lost",
+      "washed": "past your best",
+      "gagged": "left speechless",
+      "twin": "close friend",
+      "hits different": "feels special"
     }
   },
   "zimbabwe": {
@@ -78,5 +89,8 @@
     "voetsek",
     "dated slang: cheugy, gyat, bae, sassy, vibe check, simp, woke, ok boomer",
     "real comedians' catchphrases"
+  ],
+  "notes": [
+    "2026-12-26 refresh: added lock in, let him cook, stand on business, yapping, main character energy, aura points, washed, gagged, twin, hits different. Kept existing terms (none listed as dated by the sources). Skip 6-7 (from a song), skibidi/brainrot (kid slang, AI-slop connotation), chopped (insult), clanker."
   ]
 }

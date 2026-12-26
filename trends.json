@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-26",
  "note": "Use a trend's format and joke inside the story. Life-rule lessons only from Ep 16. Do not put copyrighted songs in the video file.",
  "sources": [
   "https://newengen.com/insights/tiktok-trends/",
@@ -106,7 +106,7 @@
   "H4UNT - baldgirl"
  ],
  "joke_bank": {
-  "checked": "2026-12-07",
+  "checked": "2026-12-26",
   "how": "Ready jokes for eps 38-45 (Mama Grace's party, ship to New York). Each line under 50 characters; rewrite freely.",
   "jokes": [
    {
@@ -209,6 +209,51 @@
      "CLYDE: A HOT DOG. $9.",
      "CLYDE: ...I'M MOVING BACK HOME."
     ]
+   },
+   {
+    "trend": "In this town everybody ___, except me",
+    "rule": "Sounding sure isn't being right",
+    "lines": [
+     "VO: EVERYONE HERE KNOWS THE WAY.",
+     "VO: EXCEPT HIM."
+    ],
+    "used_ep": 42
+   },
+   {
+    "trend": "Boss vs new guy",
+    "rule": "Listen first, then talk",
+    "lines": [
+     "BOSS: FIRST DAY. ANY QUESTIONS?",
+     "CLYDE: WHAT'S UNDER YOUR STAND?",
+     "CENZO: ...HE'S FIRED."
+    ]
+   },
+   {
+    "trend": "Lobster salad on someone else's bill",
+    "rule": "Other people's money still counts",
+    "lines": [
+     "CLYDE: JAMAL'S PAYING? ONE GOLD HOT DOG.",
+     "JAMAL: I SAID I'D FILM IT.",
+     "CENZO: CLYDE'S COOKED."
+    ]
+   },
+   {
+    "trend": "2026 wrapped / wish for 2027",
+    "rule": "Count what you finish, not what you start",
+    "lines": [
+     "CLYDE: MY 2026 WRAPPED: 312 PLANS.",
+     "CENZO: WORKED?",
+     "CLYDE: TOP GENRE: EXCUSES."
+    ]
+   },
+   {
+    "trend": "Waiting vs chasing",
+    "rule": "Rest is a plan too",
+    "lines": [
+     "CLYDE: FORTY TAXIS. ZERO MAPS.",
+     "CENZO: I WAITED. IT CAME BACK."
+    ],
+    "used_ep": 43
    }
   ]
  },
@@ -1038,6 +1083,53 @@
    "Housewife (Tate McRae song)",
    "Can I Ride (song)",
    "The Night We Met (song)"
+  ]
+ },
+ "weekly_2026_12_26": {
+  "sources": [
+   "https://virlo.ai/trends/2026-12",
+   "https://virlo.ai/trending-on-tiktok-this-week/2026-12-14",
+   "https://www.socialpilot.co/blog/tiktok-trends"
+  ],
+  "formats": [
+   {
+    "name": "In this town everybody ___, except me",
+    "how": "One-line setup ('In this town everybody...'), then the 'except me' punchline; often animated",
+    "fit": "vo narration gag in New York: 'Everyone here knows the way. Except him.' (used ep 42)"
+   },
+   {
+    "name": "Boss vs new guy skit",
+    "how": "Gruff boss tests a nervous new hire on day one",
+    "fit": "Clyde gets a day job at the hot dog stand (ch 5 turn) and the owner tests him"
+   },
+   {
+    "name": "Losing our baby faces together",
+    "how": "Fade from an old photo of two friends to a new one",
+    "fit": "Cenzo and Clyde childhood photo vs now (friendship/loyalty episode); 2D drawn, no template audio"
+   },
+   {
+    "name": "$54 lobster salad",
+    "how": "Parodies of ordering the most expensive thing on someone else's bill",
+    "fit": "Clyde orders the priciest hot dog on Jamal's tab: rule about other people's money"
+   },
+   {
+    "name": "What's your wish for 2027? / year-end wrapped",
+    "how": "Year-end wishes and 'wrapped' lists",
+    "fit": "New Year ep (31 Dec/1 Jan): Clyde's 2026 wrapped: 312 plans, 0 worked; resolutions vs rules"
+   },
+   {
+    "name": "Wearing vs styling",
+    "how": "Basic outfit labelled wearing, then the styled version",
+    "fit": "Clyde 'styling' a winter coat in New York"
+   }
+  ],
+  "skipped": [
+   "boom clap (song)",
+   "DOD (song)",
+   "VOGUE (song)",
+   "Music All Over Her Body (song)",
+   "The Night We Met (song)",
+   "Doomsday interview meme (real celebrity clip)"
   ]
  }
 }
