@@ -1,0 +1,80 @@
+{
+ "ep": 44,
+ "chapter": "THE BIG APPLE",
+ "title": "NOT HUNTING PAGES",
+ "lesson": "Say it once; the more you deny something, the more people believe it",
+ "hook": "SHY GUY\nGOES LIVE",
+ "voted": "B: GO LIVE WITH HIM",
+ "caption": "Ever said 'I'm fine' so many times that everyone knew you weren't? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 44 (Day 24/80): Clyde went live in New York and swore they are NOT hunting pages. Three times. His rival was watching. Score: SOLO 10, US 8. Then Solo started to explain why he is really here. Hear him out or walk away: A or B? Comment CAST ME to join the story. #lifelessons #relatable #stickman",
+ "secret": "SOLO'S NOT\nTHE ONLY\nSOLO",
+ "status": [
+  "56 DAYS LEFT",
+  "LIVE VIEWS: 3"
+ ],
+ "vote": [
+  "Hear him out",
+  "Walk away"
+ ],
+ "shots": [
+  {
+   "set": "newyork",
+   "night": true,
+   "props": [
+    {"kind": "car", "x": 880, "col": [30, 200, 240]}
+   ],
+   "cast": [
+    {"who": "clyde", "x": 330, "pose": "stand", "face": "r", "mood": "smug", "act": "flex"},
+    {"who": "maya", "x": 690, "pose": "stand", "face": "l", "mood": "happy", "label": "FILMING"}
+   ],
+   "lines": [
+    ["clyde", "I'M NOT FAMOUS. I'M LOWKEY SHY.", {"mood": "smug", "act": "flex"}],
+    ["maya", "TOO LATE. WE'RE LIVE, TAXI MAN.", {"mood": "happy", "cut": {"who": "clyde", "mood": "shock"}}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "cast": [
+    {"who": "clyde", "x": 520, "pose": "stand", "face": "r", "mood": "focus"}
+   ],
+   "lines": [
+    ["clyde", "NOT HUNTING PAGES. NO PAGES. WHAT PAGES?", {"mood": "focus", "act": "shrug", "notif": {"from": "LIVE CHAT", "text": "SOLO: HE SAID PAGES 3 TIMES"}, "status": ["56 DAYS LEFT", "SOLO 10-7 US"]}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "card": "SAY IT ONCE.\nTWICE IS\nSUS.",
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "r", "mood": "neutral", "act": "shrug"}
+   ],
+   "lines": [
+    ["cenzo", "SAY IT ONCE. THREE TIMES IS A CONFESSION.", {"mood": "neutral", "hush": true}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "end": "WHY IS SOLO HERE?",
+   "cast": [
+    {"who": "cenzo", "x": 300, "pose": "stand", "face": "r", "mood": "smirk"},
+    {"who": "zeke", "x": 700, "pose": "stand", "face": "l", "mood": "smug", "act": "cross"}
+   ],
+   "lines": [
+    ["zeke", "I'M NOT HERE FOR PAGES. NOT FOR PAGES.", {"mood": "smug", "act": "cross", "callout": "SAID IT TWICE", "good": true, "status": ["56 DAYS LEFT", "SOLO 10-8 US"], "cut": {"who": "cenzo", "mood": "smirk"}}],
+    ["zeke", "FINE. I CAME BECAUSE MY...", {"mood": "sad", "drop": true}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "outro": true,
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "r", "mood": "smirk"}
+   ],
+   "lines": [
+    ["cenzo", "FOUR VIEWERS. TWO WERE HIS MOM."]
+   ]
+  }
+ ]
+}

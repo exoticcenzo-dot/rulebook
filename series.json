@@ -947,6 +947,28 @@
    "chapter_slot": "3 SMALL WIN",
    "catchphrase": "TRUST ME, I HAVE A PLAN.",
    "notes": "Jamal arrives one episode early vs the plan (43 = ARRIVAL as planned). Hot dog in Cenzo's hand = second planted STAND hint (unremarked)."
+  },
+  {
+   "ep": 44,
+   "date": "2026-12-28",
+   "time": "20:00",
+   "set": "newyork (painted sidewalk, night frame)",
+   "rule": "Say it once; three denials are a confession (card: 'SAY IT ONCE. / TWICE IS / SUS.'; punchline: 'Say it once. Three times is a confession.')",
+   "cliffhanger": "Day 24/80, slot 4 BUT WAIT. Answers ep 43 (why is Jamal here / Clyde trending; ep 43 vote: no votes, B 'Go live with him' chosen): Clyde vows 'I'm not famous. I'm lowkey shy.' Jamal: 'Too late. We're live, Taxi Man.' On the live Clyde denies hunting pages three times; Solo in the live chat: 'He said pages 3 times' (SOLO 10-7). Hush, Cenzo's rule. Button: Solo appears, 'I'm not here for pages. Not for pages.' (said it twice, SOLO 10-8). Solo: 'Fine. I came because my...' (cut). Ep 45 opens on Solo's reason (his brother, kept vague) and turns to the hot dog STAND.",
+   "structure": "denial spiral on a livestream (live-chat notification gag, rule of three denials, the rival breaks the rule as the button); night frame change; not a sentence loop",
+   "cliffhanger_type": "CONFESSION",
+   "secret": "SOLO'S NOT / THE ONLY / SOLO",
+   "vote": [
+    "Hear him out",
+    "Walk away"
+   ],
+   "solo_score": "SOLO 10, US 8",
+   "punchline_technique": "RECEIPT (three denials on the live) + BUTTON (Solo denies twice)",
+   "trend": "'I'm fine' overexplaining / denial spiral relatable format; livestream chat",
+   "label": "FILMING (Jamal)",
+   "meter": "LIVE: 3 VIEWERS -> SOLO 10-7 -> SOLO 10-8",
+   "chapter_slot": "4 BUT WAIT",
+   "notes": "Mon 28 Dec. Night frame on newyork (same set as ep 43). Outro: 'Four viewers. Two were his mom.' CAST ME invite in caption."
   }
  ],
  "masterplan": {
@@ -1223,6 +1245,10 @@
     {
      "ep": 43,
      "hint": "Cenzo waits with a hot dog from a New York stand (unremarked); Solo saw Clyde on taxi 23 (Solo knows the city)."
+    },
+    {
+     "ep": 44,
+     "hint": "Secret frame 'SOLO'S NOT / THE ONLY / SOLO' and Solo's cut confession 'I came because my...': Solo has a brother in New York (candidate: the black coat stranger of ep 47)."
     }
    ]
   }
@@ -1629,7 +1655,8 @@
     "size": "medium",
     "opened": 41,
     "pays_off_by": "44-47",
-    "status": "open"
+    "status": "open",
+    "note": "Ep 44: Solo denied it twice on Jamal's live, then started 'I came because my...' (cut). Planned answer in ep 45: his brother (the black coat, ep 47/50), kept vague."
    },
    {
     "id": "map_in_taxi",
@@ -1647,7 +1674,8 @@
     "size": "medium",
     "opened": 43,
     "pays_off_by": "44-49 (ep 48 setback: his stream seems to leak the location)",
-    "status": "open"
+    "status": "open",
+    "note": "Ep 44: Jamal is streaming Clyde as 'Taxi Man' (trending after the 40 taxis). Why he is in New York stays open; ep 48 stream leak."
    }
   ]
  },

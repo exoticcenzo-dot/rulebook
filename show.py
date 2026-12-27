@@ -1260,7 +1260,7 @@ class Show:
                     off_ = 0.0 if o_["blackout"] is True else float(o_["blackout"]); s.blackouts.append((t + off_, t + off_ + .45))
                 if ln[0] != "vo" and ln[0] not in s._tagged:  # 2026-12-06: who's who for new viewers (first line per character)
                     s._tagged.add(ln[0])
-                    if not any(c_.get("intro") for c_ in sh.get("cast", []) if c_["who"] == ln[0]): s.nametags.append((t, ln[0]))
+                    if not any(c_.get("intro") for c_ in sh.get("cast", []) if c_["who"] == ln[0]): s.nametags.append((t, ln[0], t + d))
                 for c_ in sh.get("cast", []):  # NEW CHARACTER intro on their first line of the episode
                     if c_.get("intro") and c_["who"] == ln[0] and c_["who"] not in {w_ for _, w_, _ in s.intros}:
                         s.intros.append((t, c_["who"], str(c_["intro"])))
@@ -1699,8 +1699,10 @@ class Show:
                 text(img, nm_, 540 + xo_, 480, 60, col=(20, 20, 24), alpha=ki_, track=3, glow=0)
                 text(img, sub_.lower()[:40], 540 + xo_, 562, 32, alpha=ki_, track=1, glow=0)
         q_end_ = -9.0
-        for tn_, who_ in s.nametags:  # name + role tag on a character's first line: "CLYDE · HIS BEST FRIEND"
-            t0_ = max(tn_, 2.25 if s.e.get("hook") else 0, q_end_); q_end_ = t0_ + 1.5  # queued, never two at once
+        for tn_, who_, te_ in s.nametags:  # name + role tag on a character's first line: "CLYDE · HIS BEST FRIEND"
+            t0_ = max(tn_, 2.25 if s.e.get("hook") else 0, q_end_)
+            if t0_ > te_ - .3: continue  # 2026-12-27: a tag pushed past its speaker's line (by the hook) would label the next speaker; skip it
+            q_end_ = t0_ + 1.5  # queued, never two at once
             if t0_ <= t < t0_ + 1.5 and who_ in cast and not busy_:
                 kt_ = ease((t - t0_) / .15) * (1 - ease((t - t0_ - 1.3) / .2))
                 nm_ = str(CAST.get(who_, {}).get("name", who_)).upper(); rl_ = str(CAST.get(who_, {}).get("tag", "")).upper()
