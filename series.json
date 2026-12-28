@@ -292,6 +292,34 @@
    "hair": "bucket",
    "bio": "The old man who wrote the Rule Book (Mtoriro's uncle, Mama Grace's little brother). Hid in plain sight as Bucket Hat Guy (orange bucket hat, green shirt) in every crowd. Calm, kind, speaks in riddles, never misses his sister's birthday.",
    "tag": "wrote the rule book"
+  },
+  "sal": {
+   "name": "SAL",
+   "bio": "New York hot dog man. Has run the same stand on the steam-vent street since 1998. Never smiles, remembers everyone who says please. Wears a gold ring. Solo knows him by name.",
+   "suit": [
+    245,
+    245,
+    245
+   ],
+   "top": [
+    50,
+    50,
+    200
+   ],
+   "pants": [
+    60,
+    55,
+    50
+   ],
+   "accent": [
+    40,
+    200,
+    240
+   ],
+   "gear": [],
+   "hair": "cap",
+   "voice": 120,
+   "tag": "new york hot dog man"
   }
  },
  "episodes_log": [
@@ -969,6 +997,28 @@
    "meter": "LIVE: 3 VIEWERS -> SOLO 10-7 -> SOLO 10-8",
    "chapter_slot": "4 BUT WAIT",
    "notes": "Mon 28 Dec. Night frame on newyork (same set as ep 43). Outro: 'Four viewers. Two were his mom.' CAST ME invite in caption."
+  },
+  {
+   "ep": 45,
+   "date": "2026-12-29",
+   "time": "20:00",
+   "set": "newyork (painted sidewalk, daytime frame at the hot dog stand)",
+   "rule": "Learn the name of the person serving you (card: 'LEARN THE / HOT DOG / GUY'S NAME'; punchline: 'Learn his name. He's on our page.')",
+   "cliffhanger": "Day 25/80, slot 5 MID-CHAPTER TURN. Answers ep 44 (why is Solo here; ep 44 vote: no votes yet, A 'Hear him out' chosen) as new tension: Solo confesses 'I came to find my brother. That's all.' Clyde, rude, orders six hot dogs from the 'hot dog guy' on Solo's tab. Solo knows the vendor's name: 'Sal, this is Clyde. He's the rude one.' (SOLO 11-8). Cenzo reads the stand's sign: 'Under the St-... Stand. Sal's stand.' (ST- = STAND, SOLO 11-9). Hush, rule. Button: Clyde sucks up 'Sal, my guy!' then sees Sal's gold ring, 'the book thief's ri-' (cut). Ep 46 opens on the ring and Clyde's plan to get under the stand (follow the ep 45 vote).",
+   "structure": "MYSTERY-lite (confession, rude order, the rival knows the stranger's name, clue solved from a sign, hush rule, reveal cut mid-word); sentence loop (outro 'AND SOLO STILL SWEARS...' -> 'I CAME TO FIND MY BROTHER. THAT'S ALL.')",
+   "cliffhanger_type": "REVELATION",
+   "secret": "THE RING / IS NOT HIS / COMMENT SAL",
+   "vote": [
+    "Ask Sal nicely",
+    "Sneak under it"
+   ],
+   "solo_score": "SOLO 11, US 9",
+   "punchline_technique": "CALLBACK ('hot dog guy') + MISDIRECT ('he's on our page')",
+   "trend": "'$54 lobster salad' / ordering on someone else's tab (six hot dogs on Solo's tab)",
+   "label": "RUDE (Clyde)",
+   "meter": "SOLO 10-8 -> 11-8 -> 11-9",
+   "chapter_slot": "5 MID-CHAPTER TURN",
+   "notes": "Tue 29 Dec. New character SAL (hot dog man, gold ring, silent this ep). Callback to ep 43 (Cenzo's hot dog from this stand) in the caption: 'Rewind ep 43', plus 'Pause at 0:05' (weekly hint). Same newyork set as eps 42-44, reframed in daytime at the stand with a new character."
   }
  ],
  "masterplan": {
@@ -1249,6 +1299,10 @@
     {
      "ep": 44,
      "hint": "Secret frame 'SOLO'S NOT / THE ONLY / SOLO' and Solo's cut confession 'I came because my...': Solo has a brother in New York (candidate: the black coat stranger of ep 47)."
+    },
+    {
+     "ep": 45,
+     "hint": "Secret frame 'THE RING / IS NOT HIS': Sal's gold ring is not his own (decoy, or given to him); Solo knows Sal by name (Solo has been to New York before). The stand sign reads SINCE 1998 (Sal has guarded the spot a long time)."
     }
    ]
   }
@@ -1656,8 +1710,9 @@
     "size": "medium",
     "opened": 41,
     "pays_off_by": "42-45 (a hot dog STAND, not the Statue)",
-    "status": "open",
-    "note": "Ep 42: Clyde guessed the Statue (wrong; he paid for the ferry). Ep 43: Cenzo ate a hot dog from a stand (hint). Pays off ep 45: a hot dog STAND."
+    "status": "closed",
+    "note": "Ep 42: Clyde guessed the Statue (wrong; he paid for the ferry). Ep 43: Cenzo ate a hot dog from a stand (hint). Pays off ep 45: a hot dog STAND. Ep 45: ST- = STAND, Sal's hot dog stand.",
+    "closed_ep": 45
    },
    {
     "id": "solo_new_york",
@@ -1666,7 +1721,7 @@
     "opened": 41,
     "pays_off_by": "44-47",
     "status": "open",
-    "note": "Ep 44: Solo denied it twice on Jamal's live, then started 'I came because my...' (cut). Planned answer in ep 45: his brother (the black coat, ep 47/50), kept vague."
+    "note": "Ep 44: Solo denied it twice on Jamal's live, then started 'I came because my...' (cut). Planned answer in ep 45: his brother (the black coat, ep 47/50), kept vague. Ep 45: 'I came to find my brother. That's all.' Who the brother is stays open (black coat, ep 47/50)."
    },
    {
     "id": "map_in_taxi",
@@ -1686,6 +1741,14 @@
     "pays_off_by": "44-49 (ep 48 setback: his stream seems to leak the location)",
     "status": "open",
     "note": "Ep 44: Jamal is streaming Clyde as 'Taxi Man' (trending after the 40 taxis). Why he is in New York stays open; ep 48 stream leak."
+   },
+   {
+    "id": "gold_ring",
+    "question": "Sal, the hot dog man whose stand hides the page, wears a gold ring like the book thief's. Is he with the Collector? (ep 45 vote Ask Sal nicely / Sneak under it)",
+    "size": "medium",
+    "opened": 45,
+    "pays_off_by": "46-50 (planned: the ring is a decoy; Sal is the Prof's old friend guarding the page)",
+    "status": "open"
    }
   ]
  },

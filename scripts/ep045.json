@@ -1,0 +1,226 @@
+{
+ "ep": 45,
+ "chapter": "THE BIG APPLE",
+ "title": "THE HOT DOG GUY",
+ "lesson": "Learn the name of the person serving you; nobody is 'just the hot dog guy'",
+ "hook": "IT WAS UNDER\nHIS HOT DOGS",
+ "voted": "A: HEAR HIM OUT",
+ "caption": "Ever been rude to a waiter, then needed a favor from him? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 45 (Day 25/80): Clyde called the New York hot dog man 'hot dog guy' and put six on his rival's tab. Then we worked out the page is under that man's stand. Score: SOLO 11, US 9. Rewind ep 43: Cenzo was already eating there. Pause at 0:05. Ask Sal nicely or sneak under the stand: A or B? #customerservice #lifelessons #stickman",
+ "secret": "THE RING\nIS NOT HIS\nCOMMENT SAL",
+ "status": [
+  "55 DAYS LEFT",
+  "SOLO 10-8 US"
+ ],
+ "vote": [
+  "Ask Sal nicely",
+  "Sneak under it"
+ ],
+ "shots": [
+  {
+   "set": "newyork",
+   "cast": [
+    {
+     "who": "zeke",
+     "x": 330,
+     "pose": "stand",
+     "face": "r",
+     "mood": "sad",
+     "act": "cross"
+    },
+    {
+     "who": "clyde",
+     "x": 690,
+     "pose": "eat",
+     "face": "l",
+     "mood": "smug",
+     "label": "RUDE"
+    }
+   ],
+   "lines": [
+    [
+     "zeke",
+     "I CAME TO FIND MY BROTHER. THAT'S ALL.",
+     {
+      "mood": "sad",
+      "act": "cross"
+     }
+    ],
+    [
+     "clyde",
+     "YO, HOT DOG GUY! SIX MORE. HIS TAB.",
+     {
+      "mood": "smug",
+      "act": "point",
+      "cut": {
+       "who": "zeke",
+       "mood": "angry"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "cast": [
+    {
+     "who": "zeke",
+     "x": 330,
+     "pose": "stand",
+     "face": "r",
+     "mood": "smirk",
+     "act": "cross"
+    },
+    {
+     "who": "sal",
+     "x": 760,
+     "pose": "stand",
+     "face": "l",
+     "mood": "neutral"
+    }
+   ],
+   "lines": [
+    [
+     "zeke",
+     "SAL, THIS IS CLYDE. HE'S THE RUDE ONE.",
+     {
+      "mood": "smirk",
+      "callout": "SOLO +1",
+      "status": [
+       "55 DAYS LEFT",
+       "SOLO 11-8 US"
+      ],
+      "cut": {
+       "who": "sal",
+       "mood": "sideeye"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 760,
+     "text": "HOT DOG\nSTAND\nSINCE 1998"
+    }
+   ],
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 180,
+     "pose": "eat",
+     "face": "r",
+     "mood": "shock",
+     "label": "RUDE"
+    },
+    {
+     "who": "cenzo",
+     "x": 440,
+     "pose": "stand",
+     "face": "r",
+     "mood": "focus",
+     "act": "point"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "UNDER THE ST-... STAND. SAL'S STAND.",
+     {
+      "mood": "focus",
+      "act": "point",
+      "gloss": "CLUE: UNDER THE ST-",
+      "callout": "ST- = STAND",
+      "good": true,
+      "status": [
+       "55 DAYS LEFT",
+       "SOLO 11-9 US"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "card": "LEARN THE\nHOT DOG\nGUY'S NAME",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "neutral",
+     "act": "shrug"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "LEARN HIS NAME. HE'S ON OUR PAGE.",
+     {
+      "mood": "neutral",
+      "hush": true
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "end": "WHY THE GOLD RING?",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "happy",
+     "label": "RUDE"
+    },
+    {
+     "who": "sal",
+     "x": 720,
+     "pose": "stand",
+     "face": "l",
+     "mood": "neutral"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "SAL, MY GUY! WAIT. THE BOOK THIEF'S RI-",
+     {
+      "mood": "shock",
+      "react": "take",
+      "callout": "GOLD RING",
+      "drop": true,
+      "cut": {
+       "who": "sal",
+       "mood": "smirk"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "sideeye"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "AND SOLO STILL SWEARS..."
+    ]
+   ]
+  }
+ ]
+}
