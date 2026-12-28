@@ -267,46 +267,61 @@
   ]
  },
  "creative_center": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-28",
   "region": "MIX: World, Africa, US, last 7 days (South Africa is the proxy for Zimbabwe, which Creative Center does not offer; Nigeria is the Africa proxy on Tokchart)",
   "source": "TikTok Creative Center (hashtags; logged out, top 3 per region only; read by the PC task) + tokchart.com free charts (songs)",
   "hashtags": [
    {
     "rank": 1,
-    "tag": "#mylivejourney / #livecanbeeasy",
+    "tag": "#christmaseve",
+    "markets": {
+     "US": 1,
+     "GB": 1
+    }
+   },
+   {
+    "rank": 2,
+    "tag": "#christmashaul",
     "markets": {
      "US": 2,
-     "BR": "1 and 3"
-    },
-    "status": "TikTok LIVE campaign tags; the only cross-market tags this week. Use only for an episode about going LIVE."
+     "GB": 3
+    }
+   },
+   {
+    "rank": 3,
+    "tag": "Christmas greetings group: #merrychristmas / #merrychristmas🎄 / #christmas / #feliznatal (Portuguese: merry Christmas) / #christmaseve",
+    "markets": {
+     "US": "#christmaseve 1",
+     "GB": "#christmaseve 1",
+     "ZA": "#merrychristmas 1, #merrychristmas🎄 2, #christmas 3",
+     "BR": "#feliznatal 1"
+    }
    }
   ],
   "hashtags_by_region": {
    "US_top20": [
     {
      "rank": 1,
-     "tag": "#happythanksgiving",
-     "industry": [
-      "Food & Beverage"
-     ],
-     "posts": "260.3K",
-     "views": "348.9M"
-    },
-    {
-     "rank": 2,
-     "tag": "#mylivejourney",
+     "tag": "#christmaseve",
      "industry": [
       "News & Entertainment"
      ],
-     "posts": "19.3K",
-     "views": "34.2M"
+     "posts": "230.6K",
+     "views": "499.8M"
+    },
+    {
+     "rank": 2,
+     "tag": "#christmashaul",
+     "industry": [],
+     "posts": "149K",
+     "views": "511.7M"
     },
     {
      "rank": 3,
-     "tag": "#theyearinentertainment",
+     "tag": "#germanflow",
      "industry": [],
-     "posts": "14.8K",
-     "views": "94.9M"
+     "posts": "18.3K",
+     "views": "47.8M"
     }
    ],
    "US_education_top10": [
@@ -317,148 +332,143 @@
       "Education",
       "News & Entertainment"
      ],
-     "posts": "2K",
-     "views": "8.1M"
+     "posts": "3K",
+     "views": "8.5M"
     },
     {
      "rank": 2,
-     "tag": "#triviagame",
+     "tag": "#оценки",
      "industry": [
-      "Games",
       "Education"
      ],
-     "posts": "3.7K",
-     "views": "31.1M"
+     "posts": "505",
+     "views": "7.7M",
+     "gloss": "Russian: grades/marks"
     },
     {
      "rank": 3,
-     "tag": "#triviachallenge",
+     "tag": "#foe",
      "industry": [
-      "Games",
+      "News & Entertainment",
       "Education"
      ],
-     "posts": "4.5K",
-     "views": "34.3M"
+     "posts": "618",
+     "views": "776K"
     }
    ],
    "GB_top10": [
     {
      "rank": 1,
-     "tag": "#marvelrivals",
+     "tag": "#christmaseve",
      "industry": [
-      "Games"
+      "News & Entertainment"
      ],
-     "posts": "122.2K",
-     "views": "26.7M"
+     "posts": "55.8K",
+     "views": "166.9M"
     },
     {
      "rank": 2,
-     "tag": "#wildrift",
+     "tag": "#boxingday",
      "industry": [
-      "Games"
+      "Sports & Outdoor"
      ],
-     "posts": "34.2K",
-     "views": "9M"
+     "posts": "32.4K",
+     "views": "71.3M"
     },
     {
      "rank": 3,
-     "tag": "#hok",
-     "industry": [
-      "Games"
-     ],
-     "posts": "35K",
-     "views": "22.6M",
-     "gloss": "Honor of Kings (game)"
+     "tag": "#christmashaul",
+     "industry": [],
+     "posts": "24.1K",
+     "views": "117.7M"
     }
    ],
    "ZA_zimbabwe_proxy_top20": [
     {
      "rank": 1,
-     "tag": "#1millionstories",
+     "tag": "#merrychristmas",
      "industry": [
       "News & Entertainment"
      ],
-     "posts": "14.1K",
-     "views": "32.8M"
+     "posts": "45.2K",
+     "views": "109.4M"
     },
     {
      "rank": 2,
-     "tag": "#md",
-     "industry": [
-      "News & Entertainment"
-     ],
-     "posts": "2.5K",
-     "views": "7.8M"
+     "tag": "#merrychristmas🎄",
+     "industry": [],
+     "posts": "7.1K",
+     "views": "9.9M"
     },
     {
      "rank": 3,
-     "tag": "#blackfriday",
+     "tag": "#christmas",
      "industry": [],
-     "posts": "18.4K",
-     "views": "328.5M"
+     "posts": "89.1K",
+     "views": "457M"
     }
    ],
    "EG_top10": [
     {
      "rank": 1,
-     "tag": "#حادث_الدائري",
+     "tag": "#محمد_منير",
      "industry": [
       "News & Entertainment"
      ],
-     "posts": "28.8K",
-     "views": "170.7M",
-     "gloss": "Ring Road accident (Cairo)"
+     "posts": "30.9K",
+     "views": "428.3M",
+     "gloss": "Mohamed Mounir (Egyptian singer)"
     },
     {
      "rank": 2,
-     "tag": "#الوراق",
+     "tag": "#محمدمنير",
      "industry": [
       "News & Entertainment"
      ],
-     "posts": "23.5K",
-     "views": "231.2M",
-     "gloss": "Al-Warraq (Giza district)"
+     "posts": "8K",
+     "views": "40.1M",
+     "gloss": "Mohamed Mounir (variant)"
     },
     {
      "rank": 3,
-     "tag": "#حريق",
+     "tag": "#tiktokegypt",
      "industry": [
       "News & Entertainment"
      ],
-     "posts": "16.1K",
-     "views": "153.7M",
-     "gloss": "fire"
+     "posts": "21.3K",
+     "views": "408.3M"
     }
    ],
    "BR_top10": [
     {
      "rank": 1,
-     "tag": "#mylivejourney",
+     "tag": "#feliznatal",
      "industry": [
       "News & Entertainment"
      ],
-     "posts": "20.1K",
-     "views": "59.7M"
+     "posts": "147.9K",
+     "views": "238.5M",
+     "gloss": "merry Christmas"
     },
     {
      "rank": 2,
-     "tag": "#libertadores",
+     "tag": "#wutheringwaves",
      "industry": [
-      "Sports & Outdoor"
+      "Games",
+      "News & Entertainment"
      ],
-     "posts": "35.3K",
-     "views": "293.5M",
-     "gloss": "Copa Libertadores football"
+     "posts": "38.3K",
+     "views": "15.7M"
     },
     {
      "rank": 3,
-     "tag": "#livecanbeeasy",
+     "tag": "#wuwacreator",
      "industry": [
+      "Games",
       "News & Entertainment"
      ],
-     "posts": "9.7K",
-     "views": "21.4M",
-     "gloss": "LIVE can be easy"
+     "posts": "37.6K",
+     "views": "10.7M"
     }
    ]
   },
@@ -468,103 +478,83 @@
     "items": [
      {
       "rank": 1,
-      "title": "All I Want for Christmas Is You",
-      "artist": "Mariah Carey",
-      "genre": "Christmas: Pop",
-      "videos_day": "+28,698",
-      "growth_7d": "+9.0%",
-      "status": "New",
-      "chart_move": "–"
+      "title": "Sayangku, Cintaku, Manisku",
+      "artist": "DJ fidel",
+      "videos_day": "+13,387",
+      "growth_7d": "+33.6%",
+      "status": "New"
      },
      {
       "rank": 2,
-      "title": "Bonito, Bonito",
-      "artist": "Thiago Navarro Music",
-      "genre": "Pop in Spanish",
-      "videos_day": "+33,631",
-      "growth_7d": "+83.7%",
-      "status": "New",
-      "chart_move": "3"
+      "title": "ULTI AGAD",
+      "artist": "Grizzy Bub",
+      "videos_day": "+30,606",
+      "growth_7d": "+35.5%",
+      "status": "↑25"
      },
      {
       "rank": 3,
       "title": "Last Christmas",
       "artist": "Wham!",
-      "genre": "Christmas",
-      "videos_day": "+7,452",
-      "growth_7d": "+57.1%",
-      "status": "↑10",
-      "chart_move": "–"
+      "videos_day": "+41,165",
+      "growth_7d": "+88.9%",
+      "status": "↓15"
      },
      {
       "rank": 4,
-      "title": "Rechazame",
-      "artist": "Prince Royce",
-      "genre": "Salsa and Tropical",
-      "videos_day": "+36,437",
-      "growth_7d": "+0.2%",
-      "status": "↑19",
-      "chart_move": "–"
+      "title": "Me Gan Gan",
+      "artist": "EF Moon",
+      "videos_day": "+3,076",
+      "growth_7d": "+85.6%",
+      "status": "↓6"
      },
      {
       "rank": 5,
-      "title": "Dilruba Dilnasheen",
-      "artist": "Siddhant Kaushal, Rito Riba",
-      "genre": "World",
-      "videos_day": "+6,678",
-      "growth_7d": "+25.6%",
-      "status": "↓23",
-      "chart_move": "3"
+      "title": "Jelita (feat. Brayo OG & YauwMepha)",
+      "artist": "YaleeeRoel",
+      "videos_day": "+38,727",
+      "growth_7d": "+33.4%",
+      "status": "↓16"
      },
      {
       "rank": 6,
-      "title": "Mooo!",
-      "artist": "Doja Cat",
-      "genre": "R&B/Soul",
-      "videos_day": "+6,355",
-      "growth_7d": "+57.5%",
-      "status": "↓20",
-      "chart_move": "–"
+      "title": "Demasiado Fanfarrón",
+      "artist": "El Prieto",
+      "videos_day": "+9,218",
+      "growth_7d": "+22.9%",
+      "status": "↓7"
      },
      {
       "rank": 7,
-      "title": "Resenha dos Amigos 2.0",
-      "artist": "Arapuca Hits",
-      "genre": "Forró",
-      "videos_day": "+37,648",
-      "growth_7d": "+15.7%",
-      "status": "↑2",
-      "chart_move": "8"
+      "title": "1 Atau 2",
+      "artist": "Laila Ayu",
+      "videos_day": "+25,665",
+      "growth_7d": "+7.1%",
+      "status": "New"
      },
      {
       "rank": 8,
-      "title": "BbY WOW",
-      "artist": "Rusowsky, KAROL G, Judeline",
-      "genre": "Latin Urban",
-      "videos_day": "+48,353",
-      "growth_7d": "+36.9%",
-      "status": "↓14",
-      "chart_move": "1"
+      "title": "Cochita Consentida",
+      "artist": "Nico Salas",
+      "videos_day": "+30,704",
+      "growth_7d": "+14.7%",
+      "status": "↑1"
      },
      {
       "rank": 9,
-      "title": "Olimpo",
-      "artist": "Neton Vega, Fuerza Regida",
-      "genre": "Latino",
-      "videos_day": "+8,994",
-      "growth_7d": "+16.3%",
-      "status": "New",
-      "chart_move": "2"
+      "title": "Alice",
+      "artist": "Gdee",
+      "videos_day": "+28,211",
+      "growth_7d": "+82.9%",
+      "status": "↑7"
      },
      {
       "rank": 10,
-      "title": "Dame Hombro",
-      "artist": "Kevin Wai, Bulin 47, Breyco En Producidera",
-      "genre": "Latino",
-      "videos_day": "+19,071",
-      "growth_7d": "+48.1%",
-      "status": "↓25",
-      "chart_move": "2"
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "videos_day": "+20,733",
+      "growth_7d": "+65.6%",
+      "status": "↑5"
      }
     ]
    },
@@ -573,103 +563,83 @@
     "items": [
      {
       "rank": 1,
-      "title": "A Charlie Brown Thanksgiving",
-      "artist": "Holiday Music & Sounds",
-      "genre": "Christmas",
-      "videos_day": "+43,693",
-      "growth_7d": "+18.1%",
-      "status": "↓27",
-      "chart_move": "–"
+      "title": "Last Christmas",
+      "artist": "Wham!",
+      "videos_day": "+2,007",
+      "growth_7d": "+6.8%",
+      "status": "↓26"
      },
      {
       "rank": 2,
-      "title": "Bound 2",
-      "artist": "Kanye West",
-      "genre": "Hip-Hop/Rap",
-      "videos_day": "+36,200",
-      "growth_7d": "+40.2%",
-      "status": "↑22",
-      "chart_move": "–"
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "videos_day": "+39,186",
+      "growth_7d": "+61.5%",
+      "status": "↑15"
      },
      {
       "rank": 3,
-      "title": "Whatcha Say",
-      "artist": "",
-      "genre": "Pop",
-      "videos_day": "+37,803",
-      "growth_7d": "+56.4%",
-      "status": "New",
-      "chart_move": "3"
+      "title": "Twin Nem (feat. Lil Durk)",
+      "artist": "King Von",
+      "videos_day": "+44,625",
+      "growth_7d": "+14.9%",
+      "status": "↑15"
      },
      {
       "rank": 4,
-      "title": "Last Christmas",
-      "artist": "Wham!",
-      "genre": "Christmas",
-      "videos_day": "+6,242",
-      "growth_7d": "+34.1%",
-      "status": "↓5",
-      "chart_move": "1"
+      "title": "Jingle Bell Rock",
+      "artist": "Bobby Helms",
+      "videos_day": "+12,696",
+      "growth_7d": "+62.4%",
+      "status": "↓4"
      },
      {
       "rank": 5,
-      "title": "forget everything",
-      "artist": "PROTZ MARC KEANU",
-      "genre": "",
-      "videos_day": "+22,561",
-      "growth_7d": "+19.1%",
-      "status": "↓11",
-      "chart_move": "3"
+      "title": "Happy Xmas (War Is Over) [Remastered]",
+      "artist": "John Lennon, Yoko Ono, The Harlem Community Choir +1",
+      "videos_day": "+9,435",
+      "growth_7d": "+11.4%",
+      "status": "↓20"
      },
      {
       "rank": 6,
-      "title": "Normal Girl",
-      "artist": "SZA",
-      "genre": "R&B/Soul",
-      "videos_day": "+32,740",
-      "growth_7d": "+17.2%",
-      "status": "New",
-      "chart_move": "2"
+      "title": "Christmas cheer (this song is ass)",
+      "artist": "thenormal.man",
+      "videos_day": "+19,102",
+      "growth_7d": "+63.3%",
+      "status": "↓25"
      },
      {
       "rank": 7,
-      "title": "03' Bonnie & Clyde",
-      "artist": "Jay-Z",
-      "genre": "Hip-Hop/Rap",
-      "videos_day": "+4,391",
-      "growth_7d": "+40.2%",
-      "status": "↓14",
-      "chart_move": "–"
+      "title": "Rockin' Around The Christmas Tree",
+      "artist": "Pancake Boy Productions, Brenda Lee",
+      "videos_day": "+12,253",
+      "growth_7d": "+43.1%",
+      "status": "New"
      },
      {
       "rank": 8,
-      "title": "I'm with You",
-      "artist": "Avril Lavigne",
-      "genre": "Pop",
-      "videos_day": "+5,334",
-      "growth_7d": "+87.8%",
-      "status": "↑20",
-      "chart_move": "3"
+      "title": "Be My Lover",
+      "artist": "La Bouche",
+      "videos_day": "+5,676",
+      "growth_7d": "+21.5%",
+      "status": "↑25"
      },
      {
       "rank": 9,
-      "title": "Rechazame",
-      "artist": "Prince Royce",
-      "genre": "Salsa and Tropical",
-      "videos_day": "+18,709",
-      "growth_7d": "+8.0%",
-      "status": "New",
-      "chart_move": "2"
+      "title": "Deck The Hall - Remastered 1999",
+      "artist": "Nat King Cole",
+      "videos_day": "+24,175",
+      "growth_7d": "+70.9%",
+      "status": "↑23"
      },
      {
       "rank": 10,
-      "title": "Ye Jindagi",
-      "artist": "Shanti Shree Pariyar, Madan Pariyar",
-      "genre": "",
-      "videos_day": "+32,194",
-      "growth_7d": "+26.6%",
-      "status": "↑29",
-      "chart_move": "1"
+      "title": "Elf - Main Theme",
+      "artist": "Geek Music",
+      "videos_day": "+24,470",
+      "growth_7d": "+70.4%",
+      "status": "↑2"
      }
     ]
    },
@@ -678,237 +648,229 @@
     "items": [
      {
       "rank": 1,
-      "title": "Jaiye (feat. FOLA)",
-      "artist": "Olamide",
-      "genre": "",
-      "videos_day": "+43,894",
-      "growth_7d": "+27.2%",
-      "status": "↓30",
-      "chart_move": "–"
+      "title": "Me Gan Gan",
+      "artist": "EF Moon",
+      "videos_day": "+11,340",
+      "growth_7d": "+84.5%",
+      "status": "↑19"
      },
      {
       "rank": 2,
-      "title": "I'm In Love - Live",
-      "artist": "Patoranking",
-      "genre": "",
-      "videos_day": "+15,283",
-      "growth_7d": "+11.5%",
-      "status": "New",
-      "chart_move": "–"
+      "title": "Glass in the Air",
+      "artist": "Young Jonn",
+      "videos_day": "+10,249",
+      "growth_7d": "+45.8%",
+      "status": "↓10"
      },
      {
       "rank": 3,
-      "title": "INFERNO",
-      "artist": "Zlatan, Shoday, Peruzzi",
-      "genre": "",
-      "videos_day": "+14,448",
-      "growth_7d": "+25.3%",
-      "status": "↑13",
-      "chart_move": "1"
+      "title": "Mistletoe",
+      "artist": "Justin Bieber",
+      "videos_day": "+1,994",
+      "growth_7d": "+47.6%",
+      "status": "↑12"
      },
      {
       "rank": 4,
-      "title": "Come gods of our land",
-      "artist": "Ramzzy Peti",
-      "genre": "",
-      "videos_day": "+24,249",
-      "growth_7d": "+23.2%",
-      "status": "New",
-      "chart_move": "1"
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "videos_day": "+12,419",
+      "growth_7d": "+68.5%",
+      "status": "New"
      },
      {
       "rank": 5,
-      "title": "Dare Daya",
-      "artist": "Naziru Sarkin Waka",
-      "genre": "Afro-Beat",
-      "videos_day": "+1,658",
-      "growth_7d": "+77.0%",
-      "status": "↓20",
-      "chart_move": "1"
+      "title": "Korin (feat. Burna Boy)",
+      "artist": "Seyi Vibez",
+      "videos_day": "+12,480",
+      "growth_7d": "+5.5%",
+      "status": "↓15"
      },
      {
       "rank": 6,
-      "title": "Lost",
-      "artist": "Fernanda Luisa Madrid Perez",
-      "genre": "",
-      "videos_day": "+27,327",
-      "growth_7d": "+32.9%",
-      "status": "New",
-      "chart_move": "3"
+      "title": "Jingle Bells",
+      "artist": "Teni",
+      "videos_day": "+14,981",
+      "growth_7d": "+50.8%",
+      "status": "↓24"
      },
      {
       "rank": 7,
-      "title": "Ikon Jallah",
-      "artist": "Arab Maiduguri",
-      "genre": "",
-      "videos_day": "+29,180",
-      "growth_7d": "+29.9%",
-      "status": "↑23",
-      "chart_move": "4"
+      "title": "Emotional Overload (Shed a Tear Mix)",
+      "artist": "BCD Studio, The Highlander",
+      "videos_day": "+9,798",
+      "growth_7d": "+7.4%",
+      "status": "↑8"
      },
      {
       "rank": 8,
-      "title": "Kauran Gwandu 2027",
-      "artist": "Prince Mk Baagi",
-      "genre": "",
-      "videos_day": "+26,957",
-      "growth_7d": "+51.9%",
-      "status": "↑11",
-      "chart_move": "3"
+      "title": "Christmaspiano",
+      "artist": "Chris effect",
+      "videos_day": "+38,135",
+      "growth_7d": "+49.4%",
+      "status": "New"
      },
      {
       "rank": 9,
-      "title": "Pretty Girls",
-      "artist": "Joeboy",
-      "genre": "",
-      "videos_day": "+6,158",
-      "growth_7d": "+20.5%",
-      "status": "↑7",
-      "chart_move": "1"
+      "title": "Feliz Navidad - Radio Version",
+      "artist": "Boney M.",
+      "videos_day": "+26,676",
+      "growth_7d": "+6.4%",
+      "status": "↓30"
      },
      {
       "rank": 10,
-      "title": "Kpan Kpan",
-      "artist": "Spyro",
-      "genre": "",
-      "videos_day": "+42,008",
-      "growth_7d": "+38.9%",
-      "status": "↑1",
-      "chart_move": "NEW"
+      "title": "Jaiye (feat. FOLA)",
+      "artist": "Olamide",
+      "videos_day": "+34,508",
+      "growth_7d": "+40.7%",
+      "status": "↓6"
      }
     ]
    }
   ],
-  "songs_note": "For manual posting only; never put songs in the rendered video. Christmas songs (Mariah Carey, Wham!) still climbing worldwide and US; Olamide 'Jaiye' leads Nigeria.",
+  "songs_note": "for manual posting only; never put songs in the rendered video",
   "creators": [
    {
-    "name": "sebin🌟",
-    "followers": "118.7K",
-    "top_video_views": "38.1M",
-    "flag": null
+    "name": "djkhaled",
+    "followers": "7.3M",
+    "top_video_views": "29M",
+    "animation_or_storytelling": false,
+    "source": "US trend videos, last 7 days"
    },
    {
-    "name": "Meg Ann Co.",
-    "followers": "273.2K",
-    "top_video_views": "30.5M",
-    "flag": "storytelling"
+    "name": "Phil Cohen",
+    "followers": "413.6K",
+    "top_video_views": "28.2M",
+    "animation_or_storytelling": false,
+    "source": "US trend videos, last 7 days"
    },
    {
-    "name": "Matt Hyams",
-    "followers": "100.2K",
-    "top_video_views": "26.4M",
-    "flag": "comedic storytelling"
+    "name": "★XimenitaYeeYee★",
+    "followers": "147K",
+    "top_video_views": "26.7M",
+    "animation_or_storytelling": false,
+    "source": "US trend videos, last 7 days"
    },
    {
-    "name": "MiniSuperHeroesToday",
-    "followers": "355.6K",
-    "top_video_views": "23.9M",
-    "flag": null
+    "name": "Kallaway",
+    "followers": "460.3K",
+    "top_video_views": "25.3M",
+    "animation_or_storytelling": false,
+    "source": "US trend videos, last 7 days"
    }
   ],
   "trend_videos": [
    {
     "rank": 1,
-    "creator": "sebin🌟",
-    "followers": "118.7K",
-    "views": "38.1M",
-    "format": "Sponsored lifestyle/jewelry clip (#thediamondcollective ad)",
-    "animation_or_story": false
+    "creator": "djkhaled",
+    "followers": "7.3M",
+    "video_views": "29M",
+    "format": "unclear",
+    "animation_or_storytelling": false
    },
    {
     "rank": 2,
-    "creator": "Meg Ann Co.",
-    "followers": "273.2K",
-    "views": "30.5M",
-    "format": "Small-business founder story (5-year growth journey)",
-    "animation_or_story": true,
-    "flag": "storytelling"
+    "creator": "Phil Cohen",
+    "followers": "413.6K",
+    "video_views": "28.2M",
+    "format": "unclear",
+    "animation_or_storytelling": false
    },
    {
     "rank": 3,
-    "creator": "Matt Hyams",
-    "followers": "100.2K",
-    "views": "26.4M",
-    "format": "Comedy skit about supporting wife's business (deadpan humor)",
-    "animation_or_story": true,
-    "flag": "comedic storytelling"
+    "creator": "★XimenitaYeeYee★",
+    "followers": "147K",
+    "video_views": "26.7M",
+    "format": "unclear",
+    "animation_or_storytelling": false,
+    "industry": "Fashion"
    },
    {
     "rank": 4,
-    "creator": "MiniSuperHeroesToday",
-    "followers": "355.6K",
-    "views": "23.9M",
-    "format": "TV commentary on #ThePaper Season 2 finale",
-    "animation_or_story": false
+    "creator": "Kallaway",
+    "followers": "460.3K",
+    "video_views": "25.3M",
+    "format": "unclear",
+    "animation_or_storytelling": false
    }
   ],
   "blocked": [
-   "Creative Center logged out: hashtag and video pages show only top 3 hashtags / top 4 videos per view ('View more' requires login); not signed in",
-   "Creative Center Creator tab: Coming soon",
-   "Tokchart South Africa and Zimbabwe charts are paid-only",
-   "Tokchart columns: 'chart_move' is the unlabeled number beside rank, 'spotify_status' is the Spotify chart move column"
+   "Creative Center logged out in the built-in browser: 'View more' opens a login popup; only the top 3 hashtags per region/filter and top 4 trend videos are visible. Not signed in (task forbids it).",
+   "Trend video captions/format not visible while logged out; formats marked unclear.",
+   "Creator tab: Coming soon.",
+   "Tokchart South Africa and Zimbabwe charts: paid-only.",
+   "Tokchart status column (arrows/New) sits under the 'Spotify' header; it may reflect Spotify chart moves rather than TikTok rank change."
   ],
-  "skipped": "Egypt tags (accident, fire: tragedy), GB game tags and #theyearinentertainment (copyrighted games, real celebrities), #md (meaning unclear), #libertadores (football, little story fit).",
+  "skipped": [
+   "#محمد_منير / #محمدمنير (real celebrity)",
+   "#wutheringwaves / #wuwacreator (game IP)",
+   "#germanflow, #оценки, #foe (unclear meaning, single market)",
+   "#tiktokegypt (platform tag)",
+   "Christmas songs (season over; copyrighted)",
+   "Christmas cheer (this song is ass) (crude title)",
+   "Twin Nem, Demasiado Fanfarrón (gangsta rap themes)",
+   "Mistletoe, Korin, Happy Xmas (real celebrity artists, skip as story material)",
+   "trend videos and creators: formats unclear while logged out; none are animation or storytelling"
+  ],
   "story_fits": [
    {
-    "trend": "#mylivejourney / #livecanbeeasy (US #2, BR #1 and #3: the only cross-market tags)",
-    "chapter": "4, ep 36 DECISION (Mom's party; moms_party and collector_lured loops)",
-    "scene": "At Mom's birthday party Clyde goes LIVE 'to help find the Prof'. Aunties dodge the camera, Gogo hides her face behind a plate, 400 viewers watch Mom cut the cake. One viewer comments: 'NICE GATE. WHAT'S THE ADDRESS?' with a gold-ring avatar. Cut on Cenzo deciding: end the live or use it as bait.",
-    "lesson": "Ask before you film people; not every moment is content.",
-    "rule_line": "ASK BEFORE YOU FILM. GOGO HAS A SLIPPER.",
-    "card": "ASK FIRST\nTHEN\nFILM",
-    "technique": "MISDIRECT (starts like a privacy talk, ends with Gogo's slipper)",
-    "button": "Clyde: 'BET. GOING LIVE TO ASK.' Gogo's slipper flies into frame."
+    "trend": "#christmashaul (US 2, GB 3; ~630M views across 2 markets)",
+    "episode": "46 (Wed 30 Dec, DANGER)",
+    "scene": "Clyde shows Jamal's live his 'New York Christmas haul' of gear for sneaking under Sal's stand: night-vision goggles, a grabber claw, a fake moustache, all on Solo's tab. Halfway through the haul the chase starts and none of it works.",
+    "lesson": "Buying the gear is not the same as doing the job (hustle vs rest; chapter 5)",
+    "technique": "RECEIPT",
+    "rule_line": "A HAUL IS JUST A RECEIPT WITH GOOD LIGHTING.",
+    "card": "SHOW THE\nWORK, NOT\nTHE HAUL",
+    "button": "Clyde: 'BET. PART TWO OF THE HAUL DROPS TONIGHT.'"
    },
    {
-    "trend": "#allnighter (US Education #1)",
-    "chapter": "4, ep 37 COUNTDOWN (routines, discipline)",
-    "scene": "Clyde swears he'll stay up all night guarding the pages before the Collector arrives at the party. Energy drinks, push-ups, a 3am pep talk to himself. At 5:59 he nods off; at 6:00 the gate creaks. Countdown on screen to the Collector's car.",
-    "lesson": "Rest is part of the plan; a tired guard is no guard.",
-    "rule_line": "7 HOURS AWAKE. ASLEEP FOR THE 1 MINUTE THAT COUNTED.",
+    "trend": "#allnighter (US Education #1, two checks in a row)",
+    "episode": "48 (Thu 31 Dec, New Year's Eve, BETRAYAL reversed in 49)",
+    "scene": "The crew pulls an all-nighter staking out Sal's stand until the ball drops. Clyde 'locks in' with three coffees, then falls asleep at 11:58 and wakes to Jamal seeming to livestream the page's spot. Fits the SPECIALS resolutions-vs-rules NYE plan.",
+    "lesson": "Rest is part of the plan; a tired lookout is no lookout (hustle vs rest)",
+    "technique": "CALLBACK",
+    "rule_line": "PULL AN ALL-NIGHTER. MISS THE ONE MINUTE THAT MATTERED.",
     "card": "SLEEP IS\nPART OF\nTHE PLAN",
-    "technique": "RECEIPT (7 hours vs 1 minute)",
-    "button": "Clyde, waking: 'I WAS RESTING MY EYES. LOUDLY.'"
+    "button": "Clyde, yawning: 'NEW YEAR'S RESOLUTION: NEXT YEAR I STAY UP LONGER.'"
    },
    {
-    "trend": "#1millionstories (ZA #1, Zimbabwe proxy)",
-    "chapter": "4, ep 35 REVELATION (the Prof's trail heats up)",
-    "scene": "After the Falls rescue, Gogo dries everyone off and tells the same old story about the Prof as a boy she has told 'a million times'. Everyone groans and scrolls. Only Mtoriro listens and notices she names a place she never mentioned before: the Prof's hiding spot.",
-    "lesson": "Listen to the elders' stories; the boring part has the gold.",
-    "rule_line": "GOGO'S STORY. HEARD IT 1,000,000 TIMES. MISSED THE MAP EVERY TIME.",
-    "card": "LISTEN\nTO THE\nOLD STORY",
-    "technique": "ESCALATION (heard it once, twice, a million times)",
-    "button": "Clyde: 'CAN YOU TELL IT AGAIN? I WAS ON MY PHONE.'"
+    "trend": "Christmas greetings group (#merrychristmas ZA 1, #feliznatal BR 1, #christmaseve US/GB 1; the only tag group in 4 markets incl. the Zimbabwe proxy)",
+    "episode": "47 or 49 (late holiday call)",
+    "scene": "Mama Grace video-calls from Harare, still in her Christmas hat, with the whole family shouting MERRY CHRISTMAS days late. She asks when they are coming home; Clyde says 'soon' four times. Sets up the ch 6 opener back home in Zimbabwe.",
+    "lesson": "Say what you mean; a vague promise to family is still a promise (saying what you mean, chapter 5)",
+    "technique": "MISDIRECT",
+    "rule_line": "TELL YOUR MOM WHEN YOU'RE COMING HOME. 'SOON' IS NOT A DATE, IT'S A HOSTAGE SITUATION.",
+    "card": "'SOON'\nIS NOT\nA DATE",
+    "button": "Clyde: 'WE'LL BE HOME SOON, MAMA. LIKE, SOON SOON.'"
    },
    {
-    "trend": "#blackfriday (ZA #3, 328.5M views; post-sale regret week)",
-    "chapter": "4, ep 36-37 (Mom's party prep; money habits, keeping promises)",
-    "scene": "Clyde arrives at Mom's party with Black Friday 'deals': a fog machine, 12 phone cases, a karaoke mic. He promised to bring the food. He spent the food money on the deals. Mom opens the fog machine; the whole party disappears into fog, which (luckily) hides the pages when the gate opens.",
-    "lesson": "A deal on something you don't need is still spending.",
-    "rule_line": "SAVED 70%. ON A FOG MACHINE. NOBODY CAN EAT FOG.",
-    "card": "A DEAL\nISN'T\nA NEED",
-    "technique": "RECEIPT (70% off a fog machine)",
-    "button": "Clyde: 'GOOD NEWS. IT CAME WITH A FREE SECOND ONE.'"
+    "trend": "Me Gan Gan by EF Moon (Tokchart Worldwide 4 and Nigeria 1) + Christmaspiano (amapiano, Nigeria New) dance mood",
+    "episode": "49 (Fri 1 Jan, New Year's Day, VIEWER VOTE)",
+    "scene": "Clyde starts a New Year victory dance in Times Square because they 'basically have the page', while it is still stuck under Sal's stand and the black coat is watching. Post with the song manually; the rendered video stays silent of it.",
+    "lesson": "Celebrate the win once it is real, not when it is only in your head",
+    "technique": "REVERSAL (Cenzo also starts dancing, then catches himself)",
+    "rule_line": "DANCE WHEN IT'S IN YOUR HAND. NOT WHEN IT'S IN YOUR HEAD.",
+    "card": "DANCE\nAFTER THE\nWIN",
+    "button": "Clyde keeps dancing: 'I'M MANIFESTING IT.'"
    },
    {
-    "trend": "Party song moods: Olamide 'Jaiye' (Nigeria #1, celebration) and Christmas songs worldwide/US (manual posting only)",
-    "chapter": "4, ep 36 (Mom's party; family pressure)",
-    "scene": "Silent dance-off at Mom's party: aunties versus the crew. Cenzo refuses to dance until Mom pulls him in; he is terrible and the whole family loves him more for it. Use the song only when Vincenzo posts manually.",
-    "lesson": "Show up for family even when you're bad at it.",
-    "rule_line": "DANCE BADLY. FAMILY RATES EFFORT, NOT FOOTWORK.",
-    "card": "SHOW UP\nEVEN\nBADLY",
-    "technique": "REVERSAL (the rule lands on Cenzo himself)",
-    "button": "Clyde: 'RATE MY FOOTWORK.' Gogo: 'ZERO. DANCE AGAIN.'",
-    "safety": "No song in the rendered video."
+    "trend": "#boxingday (GB 2) post-Christmas sales",
+    "episode": "50 or the ch 6 opener (Rio prep)",
+    "scene": "Clyde buys a 70%-off winter coat for Rio, where it is summer. He calls it 'saving money'.",
+    "lesson": "A discount on something you do not need is still spending",
+    "technique": "RECEIPT",
+    "rule_line": "70% OFF. I STILL PAID 30% FOR A MISTAKE.",
+    "card": "CHEAP IS\nNOT THE\nSAME AS FREE",
+    "button": "Clyde, sweating in Rio: 'IT WAS A STEAL, THOUGH.'"
    }
   ],
   "caption_hashtags": [
    "#allnighter",
-   "#1millionstories",
-   "#triviachallenge",
-   "#mylivejourney"
+   "#christmashaul",
+   "#merrychristmas"
   ],
-  "caption_hashtags_note": "Use only when the episode matches: #allnighter for the guard episode, #1millionstories for Gogo's story, #triviachallenge for a quiz scene, #mylivejourney only for the going-LIVE episode. Never #fyp, #viral, trading or betting tags."
+  "caption_hashtags_note": "Use only on the episode that uses that trend: #allnighter on ep 48 (NYE stakeout), #christmashaul on ep 46 (haul scene), #merrychristmas on the Mama Grace call episode. Always alongside the series tags (#lifelessons #stickman). Never #fyp, #viral, or trading/betting tags."
  },
  "weekly_2026_11_21": {
   "sources": [
