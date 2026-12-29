@@ -1741,6 +1741,13 @@ class Show:
             # 2026-11-30: DAY N/80 badge and handle removed from the end card (the status bar carries the countdown)
             ef_ = 96 if len(sh["end"]) <= 13 else max(58, int(96 * 13 / len(sh["end"])))  # long questions shrink to fit the width
             text(img, sh["end"], 505, 540 + (96 - ef_) // 2, ef_, alpha=k, n=typed(sh["end"], t, x["end"][0] + .05, 30))
+            tf_ = s.e.get("tagfriend")  # 2026-12-29: tag-a-friend line above the end question (@mimovisuals' 22M-view 'tag your bro' pattern)
+            if tf_ and t > x["end"][0] + .6:
+                kt_ = ease((t - x["end"][0] - .6) / .25)
+                tf_ = str(tf_).upper()[:30]; fs_ = 52 if len(tf_) <= 22 else 42
+                ov_ = img.copy(); cv2.rectangle(ov_, (100, 362), (980, 462), (248, 246, 244), -1)
+                img = cv2.addWeighted(ov_, .95 * kt_, img, 1 - .95 * kt_, 0)
+                text(img, tf_, 535, 398 - fs_ // 2, fs_, col=(30, 28, 36), alpha=kt_, track=2, glow=0)
             vote = s.e.get("vote")
             if vote and t > x["end"][0] + 1.0:  # viewer vote shown on screen (TikTok polls can't be made via API)
                 kv = ease((t - x["end"][0] - 1.0) / .2); nv = len(vote[:3])

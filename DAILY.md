@@ -170,3 +170,7 @@ Do this in the daily run before a new main location is first used (one per run a
 4. Look at the stitched image (no people, no text, ground at about 70%). Register the set in show.py if it is new: BUILDERS["<set>"] = a similar code-drawn fallback, and add it to OUTDOOR_SETS and to the outdoors tuple in extras() if it is outdoors. Add it to this file's painted list and to the PAINTED LOCATIONS rule in series.json.
 5. Render 2 stills on it (python3 show.py still N <t>) and check the cast stands on the ground, before rendering the episode.
 If generation or the browser fails, use the code-drawn set for that episode and say so in the summary; try again next run.
+
+## Bro-tag craft (2026-12-29; see the BRO-TAG CRAFT rule)
+- Top-level script field `tagfriend` (30 characters max, e.g. `"tagfriend": "TAG YOUR CLYDE"`): a white pill above the end question, 0.6 s into the end card. Use it every episode, naming the kind of friend from tonight's story; the caption ends with the same tag line before the hashtags.
+- The last spoken line echoes the first line with a twist (callback), so the ending lands and invites a rewatch.
