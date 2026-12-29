@@ -1019,6 +1019,29 @@
    "meter": "SOLO 10-8 -> 11-8 -> 11-9",
    "chapter_slot": "5 MID-CHAPTER TURN",
    "notes": "Tue 29 Dec. New character SAL (hot dog man, gold ring, silent this ep). Callback to ep 43 (Cenzo's hot dog from this stand) in the caption: 'Rewind ep 43', plus 'Pause at 0:05' (weekly hint). Same newyork set as eps 42-44, reframed in daytime at the stand with a new character."
+  },
+  {
+   "ep": 46,
+   "date": "2026-12-30",
+   "time": "20:00",
+   "set": "newyork (painted sidewalk at Sal's hot dog stand, steam vents; new NOT CLYDE sign prop)",
+   "rule": "If you have to sneak, you already know the answer is no (card: 'IF YOU HAVE / TO SNEAK, / IT'S A NO.')",
+   "cliffhanger": "Day 26/80, chapter 5 slot 6 FALLOUT, SILENT EPISODE (chapter 5). Answers ep 45 (why the gold ring?; ep 45 vote: no votes, B 'Sneak under it' chosen) as new tension: Clyde's only spoken line 'I'm getting under that hot dog stand.' Sal twists his gold ring; Mtoriro texts 'THAT RING = THE BOOK THIEF'S GANG'. Clyde tiptoes in disguised behind a sign reading NOT CLYDE; Cenzo stops chewing. Hush: Sal reads the sign, looks at Clyde, reads it again (BUSTED, STEALTH 100% -> !0%). Rule card. Sal whistles; someone in a black coat steps out of the steam; Clyde runs, still holding the sign (cut). Outro: Cenzo drops his hot dog and runs. Ep 47 (ARRIVAL, the stranger ???) opens on the black coat catching up and knowing Cenzo's name.",
+   "structure": "SILENT gag (MISSION-lite): one spoken vow in line 1 + notification answer in line 2, literal sign gag (NOT CLYDE), hush on the reveal, rule card only, chase cut; not a sentence loop (outro 'drops his hot dog, runs' loops visually into the hook 'HIS DISGUISE: A SIGN')",
+   "cliffhanger_type": "DANGER",
+   "secret": "HE KNOWS / CENZO'S NAME / COMMENT BOX",
+   "vote": [
+    "Run for subway",
+    "Hide in steam"
+   ],
+   "solo_score": "SOLO 11, US 9 (Solo not in this ep; due in ep 47)",
+   "punchline_technique": "MISDIRECT on the card (the sneaky plan proves the answer was no)",
+   "no_votes_note": "Ep 45 airs tonight (29 Dec); Windsor shows 0 new comments when ep 46 was made; story followed option B (sneak under it).",
+   "trend": "none forced; literal sign gag (#meme-style screenshot frame)",
+   "label": "SNEAKY (Clyde)",
+   "meter": "STEALTH 100% -> !STEALTH 0% -> !RUN",
+   "chapter_slot": "6 FALLOUT",
+   "silent": true
   }
  ],
  "masterplan": {
@@ -1303,6 +1326,17 @@
     {
      "ep": 45,
      "hint": "Secret frame 'THE RING / IS NOT HIS': Sal's gold ring is not his own (decoy, or given to him); Solo knows Sal by name (Solo has been to New York before). The stand sign reads SINCE 1998 (Sal has guarded the spot a long time)."
+    }
+   ]
+  },
+  {
+   "thread": "black_coat",
+   "start_ep": 46,
+   "setup": "Ep 46: Sal whistles and a man in a black coat steps out of the steam-vent street and chases the crew. Ep 47 he knows Cenzo's name (stranger, mystery mode). Chapter plan suggestion for ep 50: he is Solo's brother.",
+   "hints": [
+    {
+     "ep": 46,
+     "hint": "Secret frame at 5.0 s: 'HE KNOWS / CENZO'S NAME / COMMENT BOX'."
     }
    ]
   }
@@ -1748,6 +1782,15 @@
     "size": "medium",
     "opened": 45,
     "pays_off_by": "46-50 (planned: the ring is a decoy; Sal is the Prof's old friend guarding the page)",
+    "status": "open",
+    "note": "Ep 46: Mtoriro texts the ring = the book thief's gang; Sal caught Clyde sneaking and whistled up a man in a black coat (chase). Still planned: the ring is a decoy (ep 45 secret 'THE RING IS NOT HIS'), paid off by ep 50."
+   },
+   {
+    "id": "black_coat_chase",
+    "question": "Who is the man in the black coat Sal whistled out of the steam, and can the crew outrun him? (ep 46 vote Run for subway / Hide in steam)",
+    "size": "small",
+    "opened": 46,
+    "pays_off_by": "47 (ARRIVAL: he catches up and knows Cenzo's name; who he is runs to ep 50)",
     "status": "open"
    }
   ]

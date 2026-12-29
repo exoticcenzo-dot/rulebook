@@ -1,0 +1,252 @@
+{
+ "ep": 46,
+ "chapter": "THE BIG APPLE",
+ "title": "NOT CLYDE",
+ "lesson": "If you have to sneak around to do it, you already know the answer is no",
+ "hook": "HIS DISGUISE:\nA SIGN",
+ "voted": "B: SNEAK UNDER IT",
+ "caption": "Ever snuck around because you already knew the answer was no? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 46 (Day 26/80), the silent episode: the page is under a New York hot dog stand, and the man running it wears the book thief's gold ring. So Clyde went undercover. His disguise was a sign that says NOT CLYDE. Run for the subway or hide in the steam: A or B? Send this to your Clyde. #honesty #lifelessons #nyc #stickman",
+ "secret": "HE KNOWS\nCENZO'S NAME\nCOMMENT BOX",
+ "status": [
+  "54 DAYS LEFT",
+  "STEALTH 100%"
+ ],
+ "vote": [
+  "Run for subway",
+  "Hide in steam"
+ ],
+ "shots": [
+  {
+   "set": "newyork",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 590,
+     "text": "NOT\nCLYDE"
+    }
+   ],
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "determined",
+     "act": "point",
+     "label": "SNEAKY"
+    },
+    {
+     "who": "sal",
+     "x": 820,
+     "pose": "stand",
+     "face": "l",
+     "mood": "neutral",
+     "act": "cross"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "I'M GETTING UNDER THAT HOT DOG STAND.",
+     {
+      "mood": "determined",
+      "act": "point",
+      "cut": false
+     }
+    ],
+    [
+     "sal",
+     "(TWISTS HIS GOLD RING. STARES AT CLYDE.)",
+     {
+      "beat": 1.7,
+      "mood": "sideeye",
+      "notif": {
+       "from": "MTORIRO",
+       "text": "THAT RING = THE BOOK THIEF'S GANG"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 700,
+     "text": "NOT\nCLYDE"
+    }
+   ],
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 470,
+     "pose": "walk",
+     "face": "r",
+     "mood": "smug",
+     "label": "SNEAKY"
+    },
+    {
+     "who": "cenzo",
+     "x": 190,
+     "pose": "eat",
+     "face": "r",
+     "mood": "sideeye"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "(TIPTOES IN. DISGUISE: A SIGN.)",
+     {
+      "beat": 1.6,
+      "mood": "smug"
+     }
+    ],
+    [
+     "cenzo",
+     "(STOPS CHEWING.)",
+     {
+      "beat": 1.1,
+      "mood": "sideeye",
+      "act": "facepalm",
+      "react": "freeze",
+      "react_at": 0.2
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 500,
+     "text": "NOT\nCLYDE"
+    }
+   ],
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 280,
+     "pose": "stand",
+     "face": "r",
+     "mood": "happy",
+     "label": "SNEAKY"
+    },
+    {
+     "who": "sal",
+     "x": 760,
+     "pose": "stand",
+     "face": "l",
+     "mood": "neutral",
+     "act": "cross"
+    }
+   ],
+   "lines": [
+    [
+     "sal",
+     "(READS THE SIGN. LOOKS AT CLYDE. READS IT AGAIN.)",
+     {
+      "beat": 2.2,
+      "mood": "sideeye",
+      "hush": true,
+      "callout": "BUSTED",
+      "status": [
+       "54 DAYS LEFT",
+       "!STEALTH 0%"
+      ],
+      "cut": {
+       "who": "clyde",
+       "mood": "shock"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "card": "IF YOU HAVE\nTO SNEAK,\nIT'S A NO.",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "smirk",
+     "act": "shrug"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "newyork",
+   "end": "CAN WE OUTRUN HIM?",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 330,
+     "pose": "walk",
+     "face": "l",
+     "mood": "shock",
+     "label": "SNEAKY"
+    },
+    {
+     "who": "sal",
+     "x": 760,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk"
+    }
+   ],
+   "lines": [
+    [
+     "sal",
+     "(WHISTLES. SOMEONE IN A BLACK COAT STEPS OUT OF THE STEAM.)",
+     {
+      "beat": 1.9,
+      "mood": "smirk",
+      "drop": true,
+      "status": [
+       "54 DAYS LEFT",
+       "!RUN"
+      ]
+     }
+    ],
+    [
+     "clyde",
+     "(RUNS. STILL HOLDING THE SIGN.)",
+     {
+      "beat": 1.2,
+      "mood": "shock",
+      "react": "take",
+      "react_at": 0.1
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "(DROPS HIS HOT DOG. RUNS.)",
+     {
+      "beat": 1.3,
+      "mood": "shock"
+     }
+    ]
+   ]
+  }
+ ]
+}
