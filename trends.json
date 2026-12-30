@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-30",
  "note": "Use a trend's format and joke inside the story. Life-rule lessons only from Ep 16. Do not put copyrighted songs in the video file.",
  "sources": [
   "https://newengen.com/insights/tiktok-trends/",
@@ -106,7 +106,7 @@
   "H4UNT - baldgirl"
  ],
  "joke_bank": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-30",
   "how": "Ready jokes for eps 38-45 (Mama Grace's party, ship to New York). Each line under 50 characters; rewrite freely.",
   "jokes": [
    {
@@ -244,7 +244,8 @@
      "CLYDE: MY 2026 WRAPPED: 312 PLANS.",
      "CENZO: WORKED?",
      "CLYDE: TOP GENRE: EXCUSES."
-    ]
+    ],
+    "used_ep": 47
    },
    {
     "trend": "Waiting vs chasing",
@@ -254,6 +255,42 @@
      "CENZO: I WAITED. IT CAME BACK."
     ],
     "used_ep": 43
+   },
+   {
+    "trend": "2027 intro song (caption only)",
+    "rule": "Plan the year you can afford",
+    "lines": [
+     "CLYDE: MY 2027 INTRO SONG?",
+     "CLYDE: ...SIRENS.",
+     "CENZO: SAME AS YOUR 2026 OUTRO."
+    ]
+   },
+   {
+    "trend": "New Year's Day reality",
+    "rule": "A new start needs an old habit fixed",
+    "lines": [
+     "CLYDE: DAY ONE OF NEW ME.",
+     "CLYDE: (STILL IN YESTERDAY'S CLOTHES)",
+     "CENZO: LOADING..."
+    ]
+   },
+   {
+    "trend": "Boss vs new guy (Sal)",
+    "rule": "Do the boring part properly",
+    "lines": [
+     "SAL: FIRST DAY. WHAT'S RULE ONE?",
+     "CLYDE: ALWAYS BE CHARMING?",
+     "SAL: WASH YOUR HANDS."
+    ]
+   },
+   {
+    "trend": "Then vs now (friends)",
+    "rule": "Keep the friends who stayed broke with you",
+    "lines": [
+     "(2016: TWO KIDS, ONE SNACK)",
+     "(2026: TWO MEN, ONE HOT DOG)",
+     "CENZO: GROWTH."
+    ]
    }
   ]
  },
@@ -1092,6 +1129,47 @@
    "Music All Over Her Body (song)",
    "The Night We Met (song)",
    "Doomsday interview meme (real celebrity clip)"
+  ]
+ },
+ "weekly_2026_12_30": {
+  "sources": [
+   "https://www.socialpilot.co/blog/tiktok-trends",
+   "https://www.buzzfeed.com/beccamonaghan/biggest-tiktok-trends-2026",
+   "https://fastcompany.com/91663078/tiktok-users-are-discovering-their-2026-exit-song-heres-how-to-find-yours"
+  ],
+  "formats": [
+   {
+    "name": "New year, new me / resolutions vs reality",
+    "how": "Big resolution list, then reality hits seconds later",
+    "fit": "ep 47 New Year's Eve: Clyde's 2027 ME sign (NO DEBT, ABS) vs the hot dogs he still owes (used ep 47)"
+   },
+   {
+    "name": "2026 exit song / 2027 intro song",
+    "how": "Users let TikTok search pick a song for leaving 2026 or entering 2027",
+    "fit": "Caption-only idea ('Clyde's 2027 intro song: sirens'); never put the song in the video"
+   },
+   {
+    "name": "In my hood everybody ___, except me",
+    "how": "Animated one-line setup and 'except me' punchline; creators now write their own lines",
+    "fit": "vo gag; used ep 42, rest it until chapter 6"
+   },
+   {
+    "name": "Boss vs new guy",
+    "how": "Gruff boss tests a nervous new hire",
+    "fit": "Sal tests Clyde as a one-day hot dog helper (eps 48-50)"
+   },
+   {
+    "name": "Losing our baby faces together (then vs now)",
+    "how": "Old photo of two friends fades to a new one",
+    "fit": "Cenzo and Clyde year-in-review friendship beat; 2D drawn only, no template audio"
+   }
+  ],
+  "skipped": [
+   "exit/intro songs as audio (copyrighted)",
+   "Doobie Scoot Canoe (song)",
+   "Erling Haaland / footballer memes (real celebrities)",
+   "Punch the Monkey (real animal character meme)",
+   "dance trends (songs)"
   ]
  }
 }

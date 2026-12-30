@@ -1,0 +1,193 @@
+{
+ "ep": 47,
+ "chapter": "THE BIG APPLE",
+ "title": "NEW YEAR, SAME CLYDE",
+ "lesson": "A new year doesn't cancel the promises you already made; midnight won't pay what you owe",
+ "hook": "NEW YEAR,\nSAME CLYDE",
+ "voted": "B: HIDE IN STEAM",
+ "caption": "Ever said you'll fix it in the new year? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 47 (Day 27/80), New Year's Eve in New York: hiding in the steam from a man in a black coat, Clyde swore that at midnight he becomes a new man. Then his rival texted about the six hot dogs Clyde still owes him. Score: SOLO 11, US 9. Run from the black coat or ask him how he knows Cenzo: A or B? Tag the friend who still owes you hot dogs. #newyearnewme #newyearseve #lifelessons #stickman",
+ "secret": "SAME GLASSES\nAS SOLO\nCOMMENT 47",
+ "tagfriend": "TAG WHO OWES YOU HOT DOGS",
+ "status": [
+  "53 DAYS LEFT",
+  "NEW ME 100%"
+ ],
+ "vote": [
+  "Run again",
+  "Ask who he is"
+ ],
+ "shots": [
+  {
+   "set": "newyork",
+   "night": true,
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 340,
+     "pose": "stand",
+     "face": "r",
+     "mood": "determined",
+     "act": "flex"
+    },
+    {
+     "who": "cenzo",
+     "x": 700,
+     "pose": "stand",
+     "face": "l",
+     "mood": "sideeye"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "AT MIDNIGHT I'M A NEW MAN. NO CAP.",
+     {
+      "mood": "determined",
+      "act": "flex",
+      "cut": false
+     }
+    ],
+    [
+     "vo",
+     "He said it hiding in a steam vent.",
+     {
+      "on": "clyde",
+      "mood": "smug"
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "props": [
+    {
+     "kind": "sign",
+     "x": 640,
+     "text": "2027 ME:\nNO DEBT\nABS"
+    }
+   ],
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 330,
+     "pose": "stand",
+     "face": "r",
+     "mood": "happy",
+     "act": "point"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "NEW ME: NO DEBT. NO LIES. ABS.",
+     {
+      "mood": "happy",
+      "act": "point"
+     }
+    ],
+    [
+     "clyde",
+     "THAT'S 2026 CLYDE'S PROBLEM.",
+     {
+      "mood": "smug",
+      "act": "shrug",
+      "notif": {
+       "from": "SOLO",
+       "text": "YOU STILL OWE ME 6 HOT DOGS"
+      },
+      "status": [
+       "53 DAYS LEFT",
+       "!NEW ME 0%"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "card": "NEW YEAR.\nSAME\nPROMISES.",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "neutral",
+     "act": "shrug"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "MIDNIGHT DOESN'T PAY FOR HOT DOGS.",
+     {
+      "mood": "neutral",
+      "hush": true
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "mystery": true,
+   "end": "HE KNOWS MY NAME?",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 280,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "coat",
+     "x": 760,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk",
+     "act": "cross",
+     "label": "???",
+     "intro": "came out of the steam · knows your name"
+    }
+   ],
+   "lines": [
+    [
+     "coat",
+     "HAPPY NEW YEAR... EXOTICCENZO.",
+     {
+      "mood": "smirk",
+      "act": "cross",
+      "drop": true,
+      "cut": false
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "sideeye"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "TEN SECONDS TO MIDNIGHT. WE SHOULD RUN.",
+     {
+      "mood": "sideeye"
+     }
+    ]
+   ]
+  }
+ ]
+}

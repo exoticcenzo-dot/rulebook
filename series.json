@@ -321,6 +321,27 @@
    "hair": "cap",
    "voice": 120,
    "tag": "new york hot dog man"
+  },
+  "coat": {
+   "name": "BLACK COAT",
+   "bio": "A man in a long black coat who stepped out of the New York steam when Sal whistled. Smug, calm, arms crossed, same glasses as Solo. Knows Cenzo's name. Who he is pays off by ep 50 (planned: Solo's brother).",
+   "suit": [
+    38,
+    36,
+    40
+   ],
+   "accent": [
+    150,
+    150,
+    160
+   ],
+   "gear": [
+    "glasses",
+    "tie"
+   ],
+   "hair": "neat",
+   "voice": 95,
+   "tag": "the man in the black coat"
   }
  },
  "episodes_log": [
@@ -1043,6 +1064,29 @@
    "meter": "STEALTH 100% -> !STEALTH 0% -> !RUN",
    "chapter_slot": "6 FALLOUT",
    "silent": true
+  },
+  {
+   "ep": 47,
+   "date": "2026-12-31",
+   "time": "20:00",
+   "set": "newyork (painted sidewalk, night shots; New Year's Eve; new 2027 ME sign prop)",
+   "rule": "A new year doesn't cancel old promises (card: 'NEW YEAR. / SAME / PROMISES.'; punchline: 'Midnight doesn't pay for hot dogs.')",
+   "cliffhanger": "Day 27/80, chapter 5 slot 7 THE STRANGER, New Year's Eve special (resolutions vs rules). Answers ep 46 (can we outrun him?; ep 46 vote: no votes, ep 46 airs 30 Dec; B 'Hide in steam' chosen) as new tension: hiding in a steam vent, Clyde vows 'At midnight I'm a new man. No cap.' His sign: 2027 ME: NO DEBT, ABS. Solo texts 'You still owe me 6 hot dogs' (callback ep 45); Clyde: 'That's 2026 Clyde's problem.' (!NEW ME 0%). Hush, rule. The black coat (mystery ???, new character) steps out: 'Happy New Year... Exoticcenzo.' Ep 48 opens on how he knows the name.",
+   "structure": "New Year resolution gag (vow, rule-of-three sign with outlier ABS, notification callout, deadpan hush rule, mystery arrival); callback outro 'Ten seconds to midnight. We should run.' echoes line 1's midnight; not a sentence loop",
+   "cliffhanger_type": "ARRIVAL",
+   "secret": "SAME GLASSES / AS SOLO / COMMENT 47",
+   "vote": [
+    "Run again",
+    "Ask who he is"
+   ],
+   "solo_score": "SOLO 11, US 9 (Solo by text)",
+   "punchline_technique": "RECEIPT (six hot dogs) + CALLBACK to ep 45",
+   "trend": "New Year's resolutions / 'new year new me' + 2026 'wrapped' list (joke_bank); #newyearnewme",
+   "label": "??? (black coat)",
+   "meter": "NEW ME 100% -> !NEW ME 0%",
+   "chapter_slot": "7 THE STRANGER",
+   "tagfriend": "TAG WHO OWES YOU HOT DOGS",
+   "notes": "Thu 31 Dec. New character BLACK COAT (who 'coat': same glasses and crossed arms as Solo, voice am_echo). New comment from bluestroken on ep 45 ('I didn't understand a thing'): logged as feedback; hook and line 1 kept self-contained."
   }
  ],
  "masterplan": {
@@ -1327,6 +1371,10 @@
     {
      "ep": 45,
      "hint": "Secret frame 'THE RING / IS NOT HIS': Sal's gold ring is not his own (decoy, or given to him); Solo knows Sal by name (Solo has been to New York before). The stand sign reads SINCE 1998 (Sal has guarded the spot a long time)."
+    },
+    {
+     "ep": 47,
+     "hint": "The black coat mirrors Solo (glasses, crossed arms): Solo's brother."
     }
    ]
   },
@@ -1338,6 +1386,10 @@
     {
      "ep": 46,
      "hint": "Secret frame at 5.0 s: 'HE KNOWS / CENZO'S NAME / COMMENT BOX'."
+    },
+    {
+     "ep": 47,
+     "hint": "He steps out of the steam on New Year's Eve and says 'Happy New Year... Exoticcenzo.' Same glasses and crossed-arms pose as Solo; secret frame 'SAME GLASSES / AS SOLO / COMMENT 47'."
     }
    ]
   }
@@ -1459,8 +1511,8 @@
   "45": "REVELATION (mid-chapter turn): the page is under a hot dog STAND, and the stand's owner wears a gold ring (the Collector's people got there first).",
   "46": "DANGER: Clyde's plan to get under the stand; funny-physical chase on the steam-vent street. (Dates shifted after the Dec gap: ep 46 is Wed 30 Dec, not Sunday.)",
   "47": "ARRIVAL (the stranger, mystery mode ???): someone in the Collector's black coat knows Cenzo's name.",
-  "48": "BETRAYAL (setback, reversed in 49): Jamal seems to livestream the page's location to the Collector. Thu 31 Dec: New Year's Eve (resolutions vs rules, per SPECIALS).",
-  "49": "DECISION. VIEWER VOTE EPISODE (A/B/C). Fri 1 Jan: New Year's Day.",
+  "48": "BETRAYAL (setback, reversed in 49): Jamal seems to livestream the page's location to the Collector. Fri 1 Jan: New Year's Day (dates shifted: ep 47 was New Year's Eve). Open on how the black coat knows Cenzo's name (follow ep 47 vote Run again / Ask who he is).",
+  "49": "DECISION. VIEWER VOTE EPISODE (A/B/C). Sat 2 Jan.",
   "50": "TWIST (chapter 5 finale, Day 30/80). Closing card 'ANOTHER PAGE. ANOTHER RULE.' Sun 3 Jan: also the Sunday CLYDE'S PLAN.",
   "51": "ARRIVAL (chapter 6 opener: back home in Zimbabwe, then the trip to Rio)",
   "52": "MISTAKE",
@@ -1792,6 +1844,16 @@
     "size": "small",
     "opened": 46,
     "pays_off_by": "47 (ARRIVAL: he catches up and knows Cenzo's name; who he is runs to ep 50)",
+    "status": "closed",
+    "closed_ep": 47,
+    "note": "Ep 47: they hid in the steam (vote B); the black coat found them and knows Cenzo's name."
+   },
+   {
+    "id": "black_coat_name",
+    "question": "How does the man in the black coat know Cenzo's name, and who is he? (ep 47 vote Run again / Ask who he is)",
+    "size": "medium",
+    "opened": 47,
+    "pays_off_by": "48 (how he knows), 50 (who: planned Solo's brother)",
     "status": "open"
    }
   ]
@@ -1845,7 +1907,8 @@
    "hints": [
     "ep 41 secret: ST- IS NOT A STATUE (it is a STAND)",
     "a hot dog cart is already painted in the newyork set from ep 42 (background, unremarked)",
-    "Solo has been to New York before (he knows the hot dog guy's name)"
+    "Solo has been to New York before (he knows the hot dog guy's name)",
+    "ep 47: the black coat wears the same glasses and crosses his arms like Solo; secret frame 'SAME GLASSES / AS SOLO'"
    ],
    "turn_ep5": "ep 45: the page is under a hot dog stand run by the Collector's people",
    "setback_ep8": "ep 48: the location seems leaked live",
