@@ -1,0 +1,208 @@
+{
+ "ep": 48,
+ "chapter": "THE BIG APPLE",
+ "title": "CHAT HAS LEGS",
+ "lesson": "Ask before you film or post your friends; anything you stream, strangers can use",
+ "hook": "HIS FRIEND\nWENT LIVE",
+ "voted": "B: ASK WHO HE IS",
+ "caption": "Ever had a friend go live with you without asking? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 48 (Day 28/80), New Year's Day in New York: the man in the black coat knew Cenzo's name because their friend Jamal had been livestreaming them all night. Then Jamal got $500 from GOLDRING80, the account of the man hunting the book. Trust Jamal or grab his phone: A or B? Comment CAST ME to join the story. Tag the friend who goes live without asking. #newyearsday #friendship #lifelessons #stickman",
+ "secret": "WRONG STAND\nON THE LIVE\nCOMMENT 48",
+ "tagfriend": "TAG WHO GOES LIVE UNASKED",
+ "status": [
+  "52 DAYS LEFT",
+  "SECRET 100%"
+ ],
+ "vote": [
+  "Trust Jamal",
+  "Grab his phone"
+ ],
+ "shots": [
+  {
+   "set": "newyork",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "determined",
+     "act": "point"
+    },
+    {
+     "who": "coat",
+     "x": 760,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk",
+     "act": "cross"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "I'VE NEVER SAID MY NAME IN NEW YORK.",
+     {
+      "mood": "determined",
+      "act": "point",
+      "cut": false
+     }
+    ],
+    [
+     "coat",
+     "YOUR FRIEND DID. LIVE. ALL NIGHT.",
+     {
+      "mood": "smirk",
+      "act": "cross",
+      "notif": {
+       "from": "JAMAL IS LIVE",
+       "text": "40K WATCHING: CENZO AT SAL'S"
+      },
+      "cut": {
+       "who": "cenzo",
+       "mood": "shock"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 320,
+     "pose": "stand",
+     "face": "r",
+     "mood": "happy",
+     "act": "flex"
+    },
+    {
+     "who": "maya",
+     "x": 720,
+     "pose": "stand",
+     "face": "l",
+     "mood": "happy",
+     "label": "CLOUT"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "WE'RE LIVE? BET. HI, CHAT!",
+     {
+      "mood": "happy",
+      "act": "flex",
+      "gloss": "CHAT = LIVE VIEWERS",
+      "status": [
+       "52 DAYS LEFT",
+       "!SECRET 0%"
+      ],
+      "callout": "LEAKED"
+     }
+    ],
+    [
+     "maya",
+     "SAY BYE TO THE PAGE TOO.",
+     {
+      "mood": "smug",
+      "cut": {
+       "who": "clyde",
+       "mood": "shock"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "card": "ASK BEFORE\nYOU GO\nLIVE.",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "neutral",
+     "act": "shrug"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "ASK BEFORE YOU GO LIVE. CHAT HAS LEGS.",
+     {
+      "mood": "neutral",
+      "hush": true
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "end": "DID JAMAL SELL US?",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 300,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "maya",
+     "x": 740,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk",
+     "label": "CLOUT"
+    }
+   ],
+   "lines": [
+    [
+     "maya",
+     "(SMILES. POCKETS HIS PHONE.)",
+     {
+      "beat": 1.6,
+      "mood": "smirk",
+      "notif": {
+       "from": "GOLDRING80",
+       "text": "SENT YOU $500 FOR THE LIVE"
+      }
+     }
+    ],
+    [
+     "clyde",
+     "JAMAL... WHO SENT YOU FIVE HUN-",
+     {
+      "mood": "shock",
+      "drop": true,
+      "react": "take",
+      "react_at": 0.1
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "sideeye"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "HAPPY NEW YEAR. FOR THE RECORD...",
+     {
+      "mood": "sideeye"
+     }
+    ]
+   ]
+  }
+ ]
+}

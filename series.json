@@ -1087,6 +1087,29 @@
    "chapter_slot": "7 THE STRANGER",
    "tagfriend": "TAG WHO OWES YOU HOT DOGS",
    "notes": "Thu 31 Dec. New character BLACK COAT (who 'coat': same glasses and crossed arms as Solo, voice am_echo). New comment from bluestroken on ep 45 ('I didn't understand a thing'): logged as feedback; hook and line 1 kept self-contained."
+  },
+  {
+   "ep": 48,
+   "date": "2027-01-01",
+   "time": "20:00",
+   "set": "newyork (painted sidewalk, daytime New Year's Day after ep 47's night; phone-notification props)",
+   "rule": "Ask before you go live with your friends (card: 'ASK BEFORE / YOU GO / LIVE.'; punchline: 'Ask before you go live. Chat has legs.')",
+   "cliffhanger": "Day 28/80, chapter 5 slot 8 SETBACK. Answers ep 47 (how does the black coat know Cenzo's name?; ep 47 vote: no votes, ep 47 airs 31 Dec; B 'Ask who he is' chosen) as new tension: Cenzo 'I've never said my name in New York.' Coat: 'Your friend did. Live. All night.' (notif JAMAL IS LIVE, 40K watching). Clyde waves to chat (!SECRET 0%, LEAKED); Jamal: 'Say bye to the page too.' Hush, rule. Jamal smiles and pockets his phone as GOLDRING80 sends him $500 'for the live'; Clyde 'Jamal... who sent you five hun-' (cut). Ep 49 (vote ep) reverses it: planned, the live showed the WRONG stand on purpose (secret frame) and the $500 is the Collector paying for a fake location.",
+   "structure": "Confession + counter-punch in shot 1, oblivious-friend gag (Clyde says hi to chat), deadpan hush rule, betrayal beat on a phone notification, cut mid-word; sentence loop (outro 'HAPPY NEW YEAR. FOR THE RECORD...' -> 'I'VE NEVER SAID MY NAME IN NEW YORK.')",
+   "cliffhanger_type": "BETRAYAL",
+   "secret": "WRONG STAND / ON THE LIVE / COMMENT 48",
+   "vote": [
+    "Trust Jamal",
+    "Grab his phone"
+   ],
+   "solo_score": "SOLO 11, US 9 (Solo not in this ep; due in ep 49)",
+   "punchline_technique": "MISDIRECT ('chat has legs': the live viewers walked up as the black coat)",
+   "trend": "none forced; New Year's Day + livestream 'hi chat' (#newyearsday)",
+   "label": "CLOUT (Jamal)",
+   "meter": "SECRET 100% -> !SECRET 0%",
+   "chapter_slot": "8 SETBACK",
+   "tagfriend": "TAG WHO GOES LIVE UNASKED",
+   "notes": "Fri 1 Jan 2027. CAST ME invite in caption. New comments: uuu.amseriez_icloudcom 'hello' on ep 45 (not cast: handle looks like an email address) and 2 replies by Vincenzo."
   }
  ],
  "masterplan": {
@@ -1375,6 +1398,10 @@
     {
      "ep": 47,
      "hint": "The black coat mirrors Solo (glasses, crossed arms): Solo's brother."
+    },
+    {
+     "ep": 48,
+     "hint": "Secret frame 'WRONG STAND / ON THE LIVE / COMMENT 48': Jamal's live showed a different stand on purpose; GOLDRING80's $500 paid for a fake location (BETRAYAL reversed in 49)."
     }
    ]
   },
@@ -1390,6 +1417,10 @@
     {
      "ep": 47,
      "hint": "He steps out of the steam on New Year's Eve and says 'Happy New Year... Exoticcenzo.' Same glasses and crossed-arms pose as Solo; secret frame 'SAME GLASSES / AS SOLO / COMMENT 47'."
+    },
+    {
+     "ep": 48,
+     "hint": "He knew Cenzo's name from Jamal's all-night livestream (40K watching). Who he is still open (planned Solo's brother, ep 50)."
     }
    ]
   }
@@ -1827,7 +1858,7 @@
     "opened": 43,
     "pays_off_by": "44-49 (ep 48 setback: his stream seems to leak the location)",
     "status": "open",
-    "note": "Ep 44: Jamal is streaming Clyde as 'Taxi Man' (trending after the 40 taxis). Why he is in New York stays open; ep 48 stream leak."
+    "note": "Ep 44: Jamal is streaming Clyde as 'Taxi Man' (trending after the 40 taxis). Why he is in New York stays open; ep 48 stream leak. Ep 48: GOLDRING80 sent Jamal $500 'for the live' (seeming betrayal, reversed in 49)."
    },
    {
     "id": "gold_ring",
@@ -1854,7 +1885,17 @@
     "size": "medium",
     "opened": 47,
     "pays_off_by": "48 (how he knows), 50 (who: planned Solo's brother)",
-    "status": "open"
+    "status": "open",
+    "note": "Ep 48: how he knows = Jamal's livestream. Who he is stays open (ep 50)."
+   },
+   {
+    "id": "jamal_500",
+    "question": "Did Jamal sell the crew to GOLDRING80 (the man hunting the book) for $500? (ep 48 vote Trust Jamal / Grab his phone)",
+    "size": "small",
+    "opened": 48,
+    "pays_off_by": 49,
+    "status": "open",
+    "note": "Planned reversal: the live showed the wrong stand on purpose."
    }
   ]
  },

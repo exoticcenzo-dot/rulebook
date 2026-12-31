@@ -8,12 +8,15 @@
   "7716115747650650901",
   "7723624345880232712",
   "7724821603707536180",
-  "7724798341058872082"
+  "7724798341058872082",
+  "7725048100486398727",
+  "7725107959659266823",
+  "7725107859567297298"
  ],
  "cast": [],
  "ideas": [],
  "do_not_use": [],
- "last_read": "2026-12-30 run (for ep 47): Windsor returned 4 comments (last 30 days), 2 new: bluestroken on ep 45 'I didn't understand a thing' (feedback, not a vote) and Vincenzo's own pinned vote prompt on ep 45. No votes on ep 45 or ep 46 (ep 46 airs tonight).",
+ "last_read": "2026-12-31 run (for ep 48): Windsor returned 7 comments (last 30 days), 3 new: uuu.amseriez_icloudcom 'hello' on ep 45 (friendly, not a vote; not cast because the handle looks like an email address) and two replies by Vincenzo on ep 45. No comments on ep 46; ep 47 airs tonight.",
  "votes": {
   "19": {
    "options": [
@@ -241,6 +244,14 @@
    ],
    "tally": "no votes (ep 46 not yet published when ep 47 was made)",
    "used": "B (they hid in the steam; the black coat found them), chosen as best for the story"
+  },
+  "47": {
+   "options": [
+    "Run again",
+    "Ask who he is"
+   ],
+   "tally": "no votes (ep 47 not yet published when ep 48 was made)",
+   "used": "B (Cenzo asks; the coat says Jamal's live gave the name away), chosen as best for the story"
   }
  },
  "feedback": [
