@@ -1,0 +1,199 @@
+{
+ "ep": 49,
+ "chapter": "THE BIG APPLE",
+ "title": "NO WORK, NO HALF",
+ "lesson": "Don't ask for a cut of work you didn't do; showing up isn't the same as helping",
+ "hook": "HE SOLD US\nFOR $500?",
+ "voted": "A: TRUST JAMAL",
+ "caption": "Ever had a friend ask for half of money they didn't help earn? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 49 (Day 29/80): Clyde thought their friend Jamal sold them out for $500. Plot twist: Jamal sold the book hunter the wrong hot dog stand. Clyde wanted half. Then their rival showed up: the real stand closes in one hour. How do they get the page? A) Ask Sal nicely B) Sneak in again C) Buy the stand. You pick, tomorrow's finale follows. Save this rule for later. Tag the friend who asks for half. #friendship #moneylessons #plottwist #stickman",
+ "secret": "SAL KNOWS\nTHE OLD MAN\nCOMMENT 49",
+ "tagfriend": "TAG WHO ASKS FOR HALF",
+ "status": [
+  "51 DAYS LEFT",
+  "TRUST 0%"
+ ],
+ "vote": [
+  "Ask Sal nicely",
+  "Sneak in again",
+  "Buy the stand"
+ ],
+ "shots": [
+  {
+   "set": "newyork",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 320,
+     "pose": "stand",
+     "face": "r",
+     "mood": "angry",
+     "act": "point"
+    },
+    {
+     "who": "maya",
+     "x": 740,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smirk",
+     "act": "cross"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "JAMAL! YOU SOLD US FOR $500?",
+     {
+      "mood": "angry",
+      "act": "point",
+      "cut": false
+     }
+    ],
+    [
+     "maya",
+     "I SOLD HIM THE WRONG STAND.",
+     {
+      "mood": "smug",
+      "act": "cross",
+      "callout": "FAKE STAND",
+      "good": true,
+      "status": [
+       "51 DAYS LEFT",
+       "TRUST 100%"
+      ],
+      "cut": {
+       "who": "clyde",
+       "mood": "shock"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 330,
+     "pose": "stand",
+     "face": "r",
+     "mood": "happy",
+     "act": "flex"
+    },
+    {
+     "who": "maya",
+     "x": 730,
+     "pose": "stand",
+     "face": "l",
+     "mood": "sideeye"
+    }
+   ],
+   "lines": [
+    [
+     "clyde",
+     "BET. SO WE SPLIT IT. $250 EACH.",
+     {
+      "mood": "happy",
+      "act": "flex",
+      "cut": {
+       "who": "maya",
+       "mood": "sideeye"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "card": "YOU WAVED.\nYOU DON'T\nGET HALF.",
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "neutral",
+     "act": "shrug"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "NO WORK, NO HALF. YOU WAVED.",
+     {
+      "mood": "neutral",
+      "hush": true
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "end": "ASK, SNEAK OR BUY?",
+   "cast": [
+    {
+     "who": "clyde",
+     "x": 290,
+     "pose": "stand",
+     "face": "r",
+     "mood": "shock"
+    },
+    {
+     "who": "zeke",
+     "x": 750,
+     "pose": "stand",
+     "face": "l",
+     "mood": "smug",
+     "act": "cross"
+    }
+   ],
+   "lines": [
+    [
+     "zeke",
+     "REAL STAND CLOSES IN ONE HOUR.",
+     {
+      "mood": "smug",
+      "act": "cross",
+      "status": [
+       "51 DAYS LEFT",
+       "SOLO 12-10"
+      ],
+      "cut": {
+       "who": "clyde",
+       "mood": "shock"
+      }
+     }
+    ],
+    [
+     "clyde",
+     "THEN WE ASK, SNEAK, OR BUY THE—",
+     {
+      "mood": "determined",
+      "drop": true
+     }
+    ]
+   ]
+  },
+  {
+   "set": "newyork",
+   "outro": true,
+   "cast": [
+    {
+     "who": "cenzo",
+     "x": 520,
+     "pose": "stand",
+     "face": "r",
+     "mood": "sideeye"
+    }
+   ],
+   "lines": [
+    [
+     "cenzo",
+     "CLYDE STILL BILLED HIM $250.",
+     {
+      "mood": "sideeye"
+     }
+    ]
+   ]
+  }
+ ]
+}

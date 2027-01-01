@@ -16,7 +16,7 @@
  "cast": [],
  "ideas": [],
  "do_not_use": [],
- "last_read": "2026-12-31 run (for ep 48): Windsor returned 7 comments (last 30 days), 3 new: uuu.amseriez_icloudcom 'hello' on ep 45 (friendly, not a vote; not cast because the handle looks like an email address) and two replies by Vincenzo on ep 45. No comments on ep 46; ep 47 airs tonight.",
+ "last_read": "2027-01-01 run (for ep 49): Windsor returned 7 comments (last 30 days), 0 new. Ep 48 airs tonight.",
  "votes": {
   "19": {
    "options": [
@@ -252,6 +252,14 @@
    ],
    "tally": "no votes (ep 47 not yet published when ep 48 was made)",
    "used": "B (Cenzo asks; the coat says Jamal's live gave the name away), chosen as best for the story"
+  },
+  "48": {
+   "options": [
+    "Trust Jamal",
+    "Grab his phone"
+   ],
+   "tally": "no votes (ep 48 not yet published when ep 49 was made)",
+   "used": "A (Jamal tricked the Collector with the wrong stand), chosen as best for the story"
   }
  },
  "feedback": [

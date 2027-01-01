@@ -1110,6 +1110,30 @@
    "chapter_slot": "8 SETBACK",
    "tagfriend": "TAG WHO GOES LIVE UNASKED",
    "notes": "Fri 1 Jan 2027. CAST ME invite in caption. New comments: uuu.amseriez_icloudcom 'hello' on ep 45 (not cast: handle looks like an email address) and 2 replies by Vincenzo."
+  },
+  {
+   "ep": 49,
+   "date": "2027-01-02",
+   "time": "20:00",
+   "set": "newyork (painted sidewalk, daytime)",
+   "rule": "Don't ask for a cut of work you didn't do (card: 'YOU WAVED. / YOU DON'T / GET HALF.'; punchline: 'No work, no half. You waved.')",
+   "cliffhanger": "Day 29/80, chapter 5 slot 9 VOTE. Answers ep 48 (did Jamal sell us for $500?; ep 48 vote: no votes, ep 48 airs 1 Jan; A 'Trust Jamal' chosen) as new tension: Clyde 'Jamal! You sold us for $500?' Jamal: 'I sold him the wrong stand.' (FAKE STAND, TRUST 0% -> 100%, US point 11-10). Clyde: 'Bet. So we split it. $250 each.' Hush, rule (callback: he only waved at chat in ep 48). Solo arrives: 'Real stand closes in one hour.' (SOLO 12-10). Clyde: 'Then we ask, sneak, or buy the-' (cut). Ep 50 finale follows the A/B/C vote.",
+   "structure": "accusation reversed in line 2, greedy-friend split gag, deadpan hush rule with callback, rival arrival with a clock, decision cut mid-word; not a sentence loop (outro '$250' echoes line 1's '$500' into the hook)",
+   "cliffhanger_type": "DECISION",
+   "secret": "SAL KNOWS / THE OLD MAN / COMMENT 49",
+   "vote": [
+    "Ask Sal nicely",
+    "Sneak in again",
+    "Buy the stand"
+   ],
+   "solo_score": "SOLO 12, US 10",
+   "punchline_technique": "CALLBACK (Clyde waving at chat in ep 48)",
+   "trend": "'crash out' / plot-twist reversal; #plottwist",
+   "label": "none",
+   "meter": "TRUST 0% -> TRUST 100% -> SOLO 12-10",
+   "chapter_slot": "9 VOTE",
+   "tagfriend": "TAG WHO ASKS FOR HALF",
+   "notes": "Sat 2 Jan 2027. Viewer-vote episode (A/B/C). 0 new comments on this run."
   }
  ],
  "masterplan": {
@@ -1402,6 +1426,10 @@
     {
      "ep": 48,
      "hint": "Secret frame 'WRONG STAND / ON THE LIVE / COMMENT 48': Jamal's live showed a different stand on purpose; GOLDRING80's $500 paid for a fake location (BETRAYAL reversed in 49)."
+    },
+    {
+     "ep": 49,
+     "hint": "Secret frame 'SAL KNOWS / THE OLD MAN / COMMENT 49': Sal knows the Prof (the old man who wrote the book); pays off in ep 50."
     }
    ]
   },
@@ -1544,7 +1572,7 @@
   "47": "ARRIVAL (the stranger, mystery mode ???): someone in the Collector's black coat knows Cenzo's name.",
   "48": "BETRAYAL (setback, reversed in 49): Jamal seems to livestream the page's location to the Collector. Fri 1 Jan: New Year's Day (dates shifted: ep 47 was New Year's Eve). Open on how the black coat knows Cenzo's name (follow ep 47 vote Run again / Ask who he is).",
   "49": "DECISION. VIEWER VOTE EPISODE (A/B/C). Sat 2 Jan.",
-  "50": "TWIST (chapter 5 finale, Day 30/80). Closing card 'ANOTHER PAGE. ANOTHER RULE.' Sun 3 Jan: also the Sunday CLYDE'S PLAN.",
+  "50": "TWIST (chapter 5 finale, Day 30/80). Closing card 'ANOTHER PAGE. ANOTHER RULE.' Sun 3 Jan: also the Sunday CLYDE'S PLAN. Follow the ep 49 A/B/C vote (Ask Sal nicely / Sneak in again / Buy the stand) and say 'You chose this.' only if real votes decide it.",
   "51": "ARRIVAL (chapter 6 opener: back home in Zimbabwe, then the trip to Rio)",
   "52": "MISTAKE",
   "53": "CONFESSION",
@@ -1857,8 +1885,9 @@
     "size": "medium",
     "opened": 43,
     "pays_off_by": "44-49 (ep 48 setback: his stream seems to leak the location)",
-    "status": "open",
-    "note": "Ep 44: Jamal is streaming Clyde as 'Taxi Man' (trending after the 40 taxis). Why he is in New York stays open; ep 48 stream leak. Ep 48: GOLDRING80 sent Jamal $500 'for the live' (seeming betrayal, reversed in 49)."
+    "status": "closed",
+    "note": "Ep 44: Jamal is streaming Clyde as 'Taxi Man' (trending after the 40 taxis). Why he is in New York stays open; ep 48 stream leak. Ep 48: GOLDRING80 sent Jamal $500 'for the live' (seeming betrayal, reversed in 49). Ep 49: Jamal is on the crew's side; he tricked the Collector.",
+    "closed_ep": 49
    },
    {
     "id": "gold_ring",
@@ -1894,8 +1923,17 @@
     "size": "small",
     "opened": 48,
     "pays_off_by": 49,
-    "status": "open",
-    "note": "Planned reversal: the live showed the wrong stand on purpose."
+    "status": "closed",
+    "note": "Planned reversal: the live showed the wrong stand on purpose. Ep 49: Jamal showed the wrong stand on the live on purpose; the Collector paid $500 for a fake location.",
+    "closed_ep": 49
+   },
+   {
+    "id": "stand_vote",
+    "question": "The real stand closes in one hour: ask Sal, sneak in again, or buy the stand? (ep 49 vote A/B/C)",
+    "size": "small",
+    "opened": 49,
+    "pays_off_by": 50,
+    "status": "open"
    }
   ]
  },
