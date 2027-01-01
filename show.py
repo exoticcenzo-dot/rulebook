@@ -1237,10 +1237,14 @@ class Show:
         s.blackouts = []; s.intros = []  # 2026-12-02 research tools
         s.nametags = []; s._tagged = set()  # 2026-12-06 clarity tools
         s.hushes = []  # 2026-12-07 story-craft tools
+        s.floods = []; s.thuds = []  # 2027-01-01 proverb-film tools
         for sh in s.e["shots"]:
             a = t; lines = []; rw = None
             if sh.get("rewind") and s.tl:  # VHS rewind into this shot (replays the previous shot backwards)
                 rw = (t, t + .7); t += .7
+            sk = None
+            if sh.get("skip"):  # 2027-01-01: sun-and-moon time skip over the shot itself ("3 YEARS LATER")
+                sk = (t, t + 1.5); t += 1.5
             tc = None
             if sh.get("timecard"):  # 2026-12-02: full-screen time-skip card ("3 HOURS LATER...") before the shot
                 tc = (t, t + 1.0); t += 1.0
@@ -1256,6 +1260,8 @@ class Show:
                 o_ = ln[2] if len(ln) > 2 and isinstance(ln[2], dict) else {}
                 if o_.get("status") is not None: s.stat_ev.append((t, list(o_["status"])))
                 if o_.get("drop"): s.drops.append(t)
+                if o_.get("flood"): s.floods.append((t, t + d, str(o_["flood"]).upper()[:8]))  # 2027-01-01: fantasy flood
+                if o_.get("thud"): s.thuds.append(t)  # 2027-01-01: music cuts, one heavy hit on this line
                 if o_.get("blackout"):  # impact by omission: the hit happens off screen, on a black frame
                     off_ = 0.0 if o_["blackout"] is True else float(o_["blackout"]); s.blackouts.append((t + off_, t + off_ + .45))
                 if ln[0] != "vo" and ln[0] not in s._tagged:  # 2026-12-06: who's who for new viewers (first line per character)
@@ -1269,13 +1275,16 @@ class Show:
             if sh.get("card"):
                 x = V.say("cenzo", sh["card"]); d = max(1.6, len(x) / 44100 + .4)
                 s.sp.append((t + .2, x)); card = (t, t + d); t += d
+            mo = None
+            if sh.get("moral"):  # 2027-01-01: two-line meaning card, second line lands after the first
+                ml_ = [str(m_).upper() for m_ in sh["moral"]][:2]; mo = (t, t + 1.2 + 1.1 * len(ml_)); t = mo[1]
             if sh.get("end"):
                 x = V.say("narrator", sh["end"]); s.next = s.e.get("next", "NEXT EPISODE TOMORROW"); y = V.say("narrator", s.next)
                 s.sp.append((t + .15, x)); s.sp.append((t + .25 + len(x) / 44100, y))
                 d = max(1.3, (len(x) + len(y)) / 44100 + .25)
                 if s.e.get("vote"): d += 1.3  # on-screen vote: time to read the options
                 end = (t, t + d); t += d
-            s.tl.append(dict(a=a, b=t, sh=sh, lines=lines, card=card, end=end, rw=rw, tc=tc))
+            s.tl.append(dict(a=a, b=t, sh=sh, lines=lines, card=card, end=end, rw=rw, tc=tc, sk=sk, mo=mo))
         if s.e.get("promo"):
             x = V.say("cenzo", "NEED A VIDEO LIKE THIS FOR YOUR BUSINESS? MESSAGE ME. WE MAKE THEM.")
             s.sp.append((t + .25, x)); d = max(4.5, len(x) / 44100 + 1.0)
@@ -1347,7 +1356,51 @@ class Show:
             img = s.rewatch_layer(img, t)
             if getattr(s, "fx", False) and LOOK != "flat": img = X.grain(img, t)
             return img
-        return s._frame(t)
+        img = s._frame(t)
+        return img if getattr(s, "_inner", False) else s.film(img, t, x)
+
+    def film(s, img, t, x):
+        """Proverb-film tools (2027-01-01, from @lastonestandingani's 133x log story and @saint_creativs' 142x
+        12-eggs fable): letterbox bars, sun-and-moon time skip, fantasy flood, two-line meaning card. Overlays
+        only: the painted background underneath is never regraded."""
+        sh = x["sh"]; A_ = (60, 200, 255)
+        mo = x.get("mo")
+        if mo and mo[0] <= t < mo[1]:
+            u = t - mo[0]; k = ease(u / .25)
+            img = (img * (1 - .78 * k)).astype(np.uint8)
+            for i_, ml_ in enumerate([str(m_).upper() for m_ in sh["moral"]][:2]):
+                ka = ease((u - .15 - 1.1 * i_) / .22)
+                if ka <= 0: continue
+                body = "\n".join(textwrap.wrap(ml_, 15)[:2]); fs = 84
+                text(img, body, 540, 640 + i_ * 250, int(fs * (1 + .25 * (1 - ka))), col=(255, 255, 255) if i_ == 0 else A_, alpha=ka, glow=.25)
+            text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
+            return img
+        sk = x.get("sk")
+        if sk and sk[0] <= t < sk[1]:
+            u = (t - sk[0]) / (sk[1] - sk[0])
+            ov_ = img.copy(); ov_[:] = (40, 20, 30); img = cv2.addWeighted(img, .72, ov_, .28, 0)
+            cx, cy, r = 540, 980, 620
+            for j_, (col, moon) in enumerate((((60, 215, 255), False), ((235, 235, 225), True))):
+                a_ = math.pi * (1 + ((u * 2.2 + j_ * .5) % 1.0))  # each crosses the sky twice: days going by
+                px_, py_ = int(cx + r * math.cos(a_)), int(cy + r * math.sin(a_) * .9)
+                if py_ > 900: continue
+                if not moon:
+                    gl_ = img.copy(); cv2.circle(gl_, (px_, py_), 95, col, -1, cv2.LINE_AA); img = cv2.addWeighted(img, .75, gl_, .25, 0)
+                cv2.circle(img, (px_, py_), 58, col, -1, cv2.LINE_AA)
+                if moon: cv2.circle(img, (px_ + 24, py_ - 14), 50, (60, 40, 50), -1, cv2.LINE_AA)
+            ka = ease((u - .05) / .15) * (1 - ease((u - .88) / .12))
+            text(img, str(sh["skip"]).upper()[:20], 540, 1080, 92, col=(60, 225, 255), alpha=ka, glow=.3)
+        for a_, b_, ft_ in getattr(s, "floods", []):
+            if a_ <= t < b_:
+                rg_ = np.random.default_rng(int(a_ * 100)); n_ = int(min(36, 2 + (t - a_) * 16))
+                pts = rg_.uniform((90, 330), (990, 1200), (36, 2)); szs = rg_.integers(56, 110, 36)
+                for i_ in range(n_):
+                    ki = ease((t - a_ - i_ / 16) / .15)
+                    text(img, ft_, int(pts[i_][0]), int(pts[i_][1]), max(8, int(szs[i_] * X.bounce(t - a_ - i_ / 16, .25))), col=(80, 220, 110), alpha=ki * .95, glow=.2)
+        if sh.get("letterbox"):
+            h_ = int(150 * ease((t - x["a"]) / .45))
+            if h_ > 0: img[:h_] = 0; img[H - h_:] = 0
+        return img
 
     _RAYS = None
     def timecard(s, txt, u):
@@ -2015,6 +2068,15 @@ class Show:
             for i_, _, _ in s.intros: add(fx, i_ + .05, X.chime(), .7)
             for a_, b_ in s.blackouts: add(fx, a_, X.slam(rng), 1.5); mutes.append((a_, b_ + .15))
             for a_, b_ in s.hushes: mutes.append((a_, b_ + .25))  # music drops out for the beat of silence
+            for a_ in s.thuds: add(fx, a_, X.slam(rng), 1.6); mutes.append((max(0, a_ - .6), a_ + 1.0))
+            for a_, b_, _ in s.floods:
+                for i_ in range(int(min(36, (b_ - a_) * 16))): add(fx, a_ + i_ / 16, X.tick(), .45)
+            for x in s.tl:
+                if x.get("sk"):
+                    add(fx, x["sk"][0], X.tape(x["sk"][1] - x["sk"][0], rng), .6)
+                    for i_ in range(9): add(fx, x["sk"][0] + i_ * .16, X.tick(), .6)
+                if x.get("mo"):
+                    for i_ in range(len(x["sh"]["moral"][:2])): add(fx, x["mo"][0] + .15 + 1.1 * i_, X.boom(), .9)
             for d_ in s.drops:
                 xx = s.shot_at(d_); add(fx, d_, X.braam(), 1.4); mutes.append((d_, min(xx["b"], d_ + 3.0)))
             for a_, b_ in mutes:
