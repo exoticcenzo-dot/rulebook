@@ -2022,5 +2022,52 @@
   }
  },
  "look": "flat",
- "strap": "2 ROOMMATES · 1 MISSING RULE BOOK · {days} DAYS LEFT"
+ "strap": "2 ROOMMATES · 1 MISSING RULE BOOK · {days} DAYS LEFT",
+ "proverbs3d": {
+  "title": "THE RULE BOOK: PROVERBS",
+  "started": "2027-01-04 (after old Ep 50); old posts stay up",
+  "format": "daily ~20 s, 9:16, five 4-second MiniMax H3 480p draft clips (12 credits each) made with vidiq_generate_video using the cast reference sheets as ingredients (voiceover off_not_suited, captions off), Exotic's narration made free with voices.py ('cenzo'), committed as p3d/epNNN/vo.mp3 and passed to vidiq_compose by its raw GitHub URL, with text overlays: watermark 'THE RULE BOOK: PROVERBS · EP N · @EXOTICCENZO' on every frame, half-proverb hook 0-3 s, the full proverb on its narration beat, and 'TAG YOUR <friend type>' at the end. About 65 credits an episode.",
+  "structure": "0-7 s set up the contrast (warm golden light for the wise choice), 7-15 s the funny mistake (cold blue light), 15-20 s the proverb and its translation plus a visual twist. A new shot every 1-4 s. Zimbabwean everyday humour (kombis, aunties, sadza, EcoCash, 'I'll pay you month-end').",
+  "cast": {
+   "exotic": {
+    "ref": "https://ai-thumbnails.s3.amazonaws.com/editor/d27b439e-9ea7-4ec6-bfec-6af4918536eb/079179b5-28f1-49b0-b0ba-f3fc345d21d0.jpeg",
+    "role": "narrator and the wise one; Future-inspired outfits, new each episode"
+   },
+   "exotic_stripes": {
+    "ref": "https://ai-thumbnails.s3.amazonaws.com/editor/d27b439e-9ea7-4ec6-bfec-6af4918536eb/028f42be-99d4-4ef2-87f6-d75657984972.jpeg"
+   },
+   "clyde": {
+    "ref": "https://ai-thumbnails.s3.amazonaws.com/editor/d27b439e-9ea7-4ec6-bfec-6af4918536eb/154941c8-2343-4700-b22e-5678f1784487.jpeg",
+    "role": "usually learns the proverb the hard way; Gunna-inspired outfits"
+   },
+   "lil_karat": {
+    "ref": "https://ai-thumbnails.s3.amazonaws.com/editor/d27b439e-9ea7-4ec6-bfec-6af4918536eb/6eb625af-5ddb-4e19-8fbf-c46a124c31e5.jpeg",
+    "role": "original flashy rapper: white fur coat, gold chains and grills, yellow tinted glasses"
+   },
+   "tino_goals": {
+    "ref": "https://ai-thumbnails.s3.amazonaws.com/editor/d27b439e-9ea7-4ec6-bfec-6af4918536eb/ff3c40c3-69b7-47dd-91e2-d0268752b220.jpeg",
+    "role": "original football superstar, number 10"
+   },
+   "bosso_bucks": {
+    "ref": "https://ai-thumbnails.s3.amazonaws.com/editor/d27b439e-9ea7-4ec6-bfec-6af4918536eb/07b6b8f8-37cc-4298-a2b5-afdb4e7e62b9.jpeg",
+    "role": "original billionaire influencer in a purple velvet suit"
+   },
+   "auntie_chips": {
+    "ref": "https://ai-thumbnails.s3.amazonaws.com/editor/d27b439e-9ea7-4ec6-bfec-6af4918536eb/797c9425-c6e7-40c1-8516-097da29b6f6d.jpeg",
+    "role": "original street-food legend with a proverb for everything"
+   }
+  },
+  "rules": "Original characters only: never real celebrities, their names or likenesses, never real brand logos. Proverbs from data/proverbs.json, logged in its 'used'.",
+  "log": [
+   {
+    "ep": 1,
+    "proverb": "Don't count your chickens before they hatch",
+    "cast": [
+     "clyde",
+     "lil_karat",
+     "exotic"
+    ]
+   }
+  ]
+ }
 }
