@@ -174,3 +174,7 @@ If generation or the browser fails, use the code-drawn set for that episode and 
 ## Bro-tag craft (2026-12-29; see the BRO-TAG CRAFT rule)
 - Top-level script field `tagfriend` (30 characters max, e.g. `"tagfriend": "TAG YOUR CLYDE"`): a white pill above the end question, 0.6 s into the end card. Use it every episode, naming the kind of friend from tonight's story; the caption ends with the same tag line before the hashtags.
 - The last spoken line echoes the first line with a twist (callback), so the ending lands and invites a rewatch.
+
+## Proverb season (from Ep 51; see the PROVERB SEASON rule)
+- Each episode's lesson is one English proverb from data/proverbs.json, acted out unknowingly by Clyde or a stranger; Cenzo names it word-for-word at the rule beat and translates it into a modern punchline.
+- Script field `proverb`: the full proverb. The rule card shows its shortest form. Log every proverb used in data/proverbs.json `used` so none repeats.
