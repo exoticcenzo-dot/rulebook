@@ -730,6 +730,8 @@ def speed_lines(img, t, strength=1.0, seed=0):
 # seated world height: seat level relative to the floor line
 SEAT = 130
 POSES_X = {
+    "reach": dict(hip=(-20, -150), neck=(40, -262), head=(70, -300), hF=(168, -60), hB=(150, -92), fF=(40, 0), fB=(-96, 0)),  # 2027-01-01: leaning down to pull someone up (Framewise BRO/YOU rescue reel)
+    "hang": dict(hip=(0, -150), neck=(0, -300), head=(0, -350), hF=(14, -470), hB=(-40, -200), fF=(22, 30), fB=(-16, 46)),  # arm up, grabbing the hand from above
     "sit": dict(hip=(0, -135), neck=(10, -282), head=(16, -342), hF=(70, -176), hB=(46, -170), fF=(112, 0), fB=(82, 0)),
     "seat": dict(hip=(0, -130), neck=(14, -278), head=(24, -338), hF=(96, -254), hB=(70, -240), fF=(90, 0), fB=(70, 0)),
     "lift": dict(hip=(0, -176), neck=(2, -322), head=(6, -382), hF=(78, -470), hB=(-70, -470), fF=(42, 0), fB=(-42, 0)),
@@ -1243,7 +1245,7 @@ class Show:
         s.blackouts = []; s.intros = []  # 2026-12-02 research tools
         s.nametags = []; s._tagged = set()  # 2026-12-06 clarity tools
         s.hushes = []  # 2026-12-07 story-craft tools
-        s.floods = []; s.thuds = []  # 2027-01-01 proverb-film tools
+        s.floods = []; s.thuds = []; s.glows = []  # 2027-01-01 proverb-film tools
         for sh in s.e["shots"]:
             a = t; lines = []; rw = None
             if sh.get("rewind") and s.tl:  # VHS rewind into this shot (replays the previous shot backwards)
@@ -1267,7 +1269,8 @@ class Show:
                 if o_.get("status") is not None: s.stat_ev.append((t, list(o_["status"])))
                 if o_.get("drop"): s.drops.append(t)
                 if o_.get("flood"): s.floods.append((t, t + d, str(o_["flood"]).upper()[:8]))  # 2027-01-01: fantasy flood
-                if o_.get("thud"): s.thuds.append(t)  # 2027-01-01: music cuts, one heavy hit on this line
+                if o_.get("thud"): s.thuds.append(t)
+                if o_.get("glow"): s.glows.append((t, t + d, o_["glow"]))  # 2027-01-01: light bloom on a character ("who") at the key moment  # 2027-01-01: music cuts, one heavy hit on this line
                 if o_.get("blackout"):  # impact by omission: the hit happens off screen, on a black frame
                     off_ = 0.0 if o_["blackout"] is True else float(o_["blackout"]); s.blackouts.append((t + off_, t + off_ + .45))
                 if ln[0] != "vo" and ln[0] not in s._tagged:  # 2026-12-06: who's who for new viewers (first line per character)
@@ -1403,6 +1406,35 @@ class Show:
                 for i_ in range(n_):
                     ki = ease((t - a_ - i_ / 16) / .15)
                     text(img, ft_, int(pts[i_][0]), int(pts[i_][1]), max(8, int(szs[i_] * X.bounce(t - a_ - i_ / 16, .25))), col=(80, 220, 110), alpha=ki * .95, glow=.2)
+        wx_ = sh.get("weather")
+        if wx_ in ("snow", "rain", "blizzard"):  # 2027-01-01: falling snow or rain drawn over the shot (the painting itself is untouched)
+            rg_ = np.random.default_rng(7); n_ = 160 if wx_ == "blizzard" else 90
+            P_ = rg_.uniform((0, 0), (W, H), (n_, 2)); sp_ = rg_.uniform(.6, 1.4, n_)
+            ov_ = img.copy()
+            for i_ in range(n_):
+                if wx_ == "rain":
+                    y_ = (P_[i_, 1] + t * 1900 * sp_[i_]) % H; x_ = (P_[i_, 0] + t * 120) % W
+                    cv2.line(ov_, (int(x_), int(y_)), (int(x_ + 10), int(y_ + 46)), (235, 225, 215), 2, cv2.LINE_AA)
+                else:
+                    dx_ = 900 if wx_ == "blizzard" else 60
+                    y_ = (P_[i_, 1] + t * 420 * sp_[i_]) % H; x_ = (P_[i_, 0] - t * dx_ * sp_[i_] + 40 * math.sin(t * 2 + i_)) % W
+                    if wx_ == "blizzard": cv2.line(ov_, (int(x_), int(y_)), (int(x_ + 34), int(y_ - 8)), (250, 245, 240), 3, cv2.LINE_AA)
+                    else: cv2.circle(ov_, (int(x_), int(y_)), int(3 + 3 * sp_[i_]), (250, 248, 245), -1, cv2.LINE_AA)
+            img = cv2.addWeighted(ov_, .75, img, .25, 0)
+        for a_, b_, gw_ in getattr(s, "glows", []):
+            if a_ <= t < b_:
+                cs_ = {c_["who"]: c_ for c_ in sh.get("cast", [])}
+                if gw_ in cs_:
+                    k_ = ease((t - a_) / .3) * (1 - ease((t - b_ + .3) / .3))
+                    px_, py_ = float(cs_[gw_]["x"]), float(FLOOR - 330 * Z)
+                    M_ = getattr(s, "_M", None)
+                    if M_ is not None: px_, py_ = M_[0, 0] * px_ + M_[0, 2], M_[1, 1] * py_ + M_[1, 2]  # follow the camera (close-ups)
+                    gx_, gy_ = int(px_), int(py_)
+                    gl_ = np.zeros_like(img); cv2.circle(gl_, (gx_, gy_), 120, (255, 250, 240), -1, cv2.LINE_AA)
+                    gl_ = cv2.GaussianBlur(gl_, (0, 0), 60)
+                    img = np.clip(img.astype(np.int16) + (gl_ * .9 * k_).astype(np.int16), 0, 255).astype(np.uint8)
+                    rr_ = int(90 + 140 * ((t - a_) % .9) / .9)
+                    cv2.circle(img, (gx_, gy_), rr_, (255, 250, 240), 2, cv2.LINE_AA)
         if sh.get("letterbox"):
             h_ = int(150 * ease((t - x["a"]) / .45))
             if h_ > 0: img[:h_] = 0; img[H - h_:] = 0
@@ -1619,6 +1651,7 @@ class Show:
             close_ = bool(focus) or (STYLE == "illus" and cur is not None and not (x["card"] and x["card"][0] <= t) and not wide_)
             walk_ = bool(cast) and all(c_.get("pose") == "walk" for c_ in cast.values())
             dirw = (1 if next(iter(cast.values())).get("face", "r") == "r" else -1) if walk_ else 0
+            s._M = M
             img = C.compose(img, bg0, M, "_painted" if sh["set"] in PAINTED_BG else sh["set"], t, plate=(night_plate(back, sh) if sh.get("night") else back) if sh["set"] in PAINTED_BG else None, realset=sh["set"], close=close_, wide=wide_, tilt=tilt_, travel=-dirw * 170 * st, flat=LOOK == "flat" and sh["set"] not in PAINTED_BG)
         else:
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
