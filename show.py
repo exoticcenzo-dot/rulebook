@@ -1245,7 +1245,7 @@ class Show:
         s.blackouts = []; s.intros = []  # 2026-12-02 research tools
         s.nametags = []; s._tagged = set()  # 2026-12-06 clarity tools
         s.hushes = []  # 2026-12-07 story-craft tools
-        s.floods = []; s.thuds = []; s.glows = []  # 2027-01-01 proverb-film tools
+        s.floods = []; s.thuds = []; s.glows = []; s.stamps = []  # 2027-01-01 proverb-film tools
         for sh in s.e["shots"]:
             a = t; lines = []; rw = None
             if sh.get("rewind") and s.tl:  # VHS rewind into this shot (replays the previous shot backwards)
@@ -1270,6 +1270,7 @@ class Show:
                 if o_.get("drop"): s.drops.append(t)
                 if o_.get("flood"): s.floods.append((t, t + d, str(o_["flood"]).upper()[:8]))  # 2027-01-01: fantasy flood
                 if o_.get("thud"): s.thuds.append(t)
+                if o_.get("stamp"): s.stamps.append((t, min(t + 1.4, t + d), str(o_["stamp"]).upper()[:18]))  # 2027-01-01: 1-3 word slam card (Framewise 'OUT OF ARROWS', 'THEY RAN.')
                 if o_.get("glow"): s.glows.append((t, t + d, o_["glow"]))  # 2027-01-01: light bloom on a character ("who") at the key moment  # 2027-01-01: music cuts, one heavy hit on this line
                 if o_.get("blackout"):  # impact by omission: the hit happens off screen, on a black frame
                     off_ = 0.0 if o_["blackout"] is True else float(o_["blackout"]); s.blackouts.append((t + off_, t + off_ + .45))
@@ -1406,6 +1407,30 @@ class Show:
                 for i_ in range(n_):
                     ki = ease((t - a_ - i_ / 16) / .15)
                     text(img, ft_, int(pts[i_][0]), int(pts[i_][1]), max(8, int(szs[i_] * X.bounce(t - a_ - i_ / 16, .25))), col=(80, 220, 110), alpha=ki * .95, glow=.2)
+        ins_ = sh.get("insert")
+        if ins_ in ("grip", "fistbump"):  # 2027-01-01: macro close-up of the contact moment (Framewise: hands gripping in the storm)
+            u_ = t - x["a"]; k_ = ease(u_ / .25)
+            dk_ = np.zeros_like(img); dk_[:] = (46, 30, 24)
+            img = cv2.addWeighted(img, 1 - .95 * k_, dk_, .95 * k_, 0)
+            cy_ = 900; meet_ = ease(u_ / .5)
+            for sd_ in (-1, 1):
+                x0_ = 540 + sd_ * 700; x1_ = 540 + sd_ * int(40 + 600 * (1 - meet_))
+                y0_ = cy_ + (260 if sd_ < 0 else -260) if ins_ == "grip" else cy_
+                cv2.line(img, (x0_, y0_), (x1_, cy_), (28, 24, 24), 92, cv2.LINE_AA); cv2.line(img, (x0_, y0_), (x1_, cy_), (250, 250, 252), 70, cv2.LINE_AA)
+                cv2.circle(img, (x1_, cy_), 66, (28, 24, 24), -1, cv2.LINE_AA); cv2.circle(img, (x1_, cy_), 54, (252, 252, 254), -1, cv2.LINE_AA)
+            if meet_ > .95:
+                gl_ = np.zeros_like(img); cv2.circle(gl_, (540, cy_), 150, (255, 245, 230), -1, cv2.LINE_AA)
+                img = np.clip(img.astype(np.int16) + (cv2.GaussianBlur(gl_, (0, 0), 70) * .8).astype(np.int16), 0, 255).astype(np.uint8)
+                for j_ in range(2):
+                    rr_ = int(80 + 320 * (((u_ - .5) * 1.1 + j_ * .5) % 1.0))
+                    cv2.circle(img, (540, cy_), rr_, (255, 248, 235), 3, cv2.LINE_AA)
+                rg_ = np.random.default_rng(int(u_ * 8))
+                for p_ in rg_.uniform((140, 500), (940, 1300), (26, 2)): cv2.circle(img, (int(p_[0]), int(p_[1])), 3, (255, 240, 210), -1, cv2.LINE_AA)
+            text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)  # the watermark stays on every frame
+        for a_, b_, st_ in getattr(s, "stamps", []):
+            if a_ <= t < b_:
+                u_ = t - a_; ka_ = ease(u_ / .12) * (1 - ease((u_ - (b_ - a_) + .2) / .2))
+                text(img, st_, 540, 470, int(min(112, 1500 // max(1, len(st_))) * (1 + .35 * max(0, 1 - u_ / .14))), col=(255, 255, 255), alpha=ka_, glow=.35)
         wx_ = sh.get("weather")
         if wx_ in ("snow", "rain", "blizzard"):  # 2027-01-01: falling snow or rain drawn over the shot (the painting itself is untouched)
             rg_ = np.random.default_rng(7); n_ = 160 if wx_ == "blizzard" else 90
@@ -2110,6 +2135,9 @@ class Show:
             for i_, _, _ in s.intros: add(fx, i_ + .05, X.chime(), .7)
             for a_, b_ in s.blackouts: add(fx, a_, X.slam(rng), 1.5); mutes.append((a_, b_ + .15))
             for a_, b_ in s.hushes: mutes.append((a_, b_ + .25))  # music drops out for the beat of silence
+            for a_, b_, _ in s.stamps: add(fx, a_, X.slam(rng), 1.1)
+            for x in s.tl:
+                if x["sh"].get("insert") in ("grip", "fistbump"): add(fx, x["a"] + .5, X.boom(), 1.2)
             for a_ in s.thuds: add(fx, a_, X.slam(rng), 1.6); mutes.append((max(0, a_ - .6), a_ + 1.0))
             for a_, b_, _ in s.floods:
                 for i_ in range(int(min(36, (b_ - a_) * 16))): add(fx, a_ + i_ / 16, X.tick(), .45)
