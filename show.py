@@ -1587,7 +1587,7 @@ class Show:
                 env = s.info[cur[0]][1]; k = int(clamp(t - cur[0] - .08, 0, 999) * 30)
                 mouth = float(env[k]) if k < len(env) else 0.0
             draw_char(img, c, t, talk, st, mouth)
-            if c.get("label") and not (s.e.get("hook") and (t < 2.2 or sh.get("loop"))) and not (x["card"] and x["card"][0] <= t) and not (x["end"] and x["end"][0] <= t):  # labelled concept stickman (2026-11-30; 2027-01-01 every labelled character keeps its white pill, the speaker's is bigger, like the TALENT vs DISCIPLINE race reel)
+            if c.get("label") and not (s.e.get("hook") and (t < 2.2 or sh.get("loop"))) and not (cur and len(cur[2]) > 2 and isinstance(cur[2][2], dict) and cur[2][2].get("callout") and t - cur[0] > .1) and not (x["card"] and x["card"][0] <= t) and not (x["end"] and x["end"][0] <= t):  # labelled concept stickman (2026-11-30; 2027-01-01 every labelled character keeps its white pill, the speaker's is bigger, like the TALENT vs DISCIPLINE race reel)
                 seated_ = c.get("pose") not in ("stand", "walk")
                 sc_ = glowup(c["who"], CAST[c["who"]]).get("scale", 1)
                 big_ = c["who"] == spk; fs_ = 46 if big_ else 30
@@ -1695,10 +1695,10 @@ class Show:
             text(img, f"THE RULE BOOK  ·  EP {s.n}  ·  @EXOTICCENZO", 505, 250, 34, track=2, glow=.2)
         bd_ = s.e.get("badge")
         if bd_ and t >= 2.05 and not sh.get("loop") and not (x["end"] and x["end"][0] <= t) and not (x.get("mo") and x["mo"][0] <= t < x["mo"][1]):  # 2027-01-02: 'That one friend who...' premise badge for the whole episode (@humoranimations0, 2.7M followers)
-            ka_ = ease((t - 2.05) / .25); bt_ = str(bd_)[:40]; bw_ = min(1040, int(len(bt_) * 19 + 70))
+            ka_ = ease((t - 2.05) / .25); bt_ = str(bd_)[:40]; bfs_ = min(36, int(960 / (max(1, len(bt_)) * .84))); bw_ = min(1040, int(len(bt_) * bfs_ * .84 + 70))  # 2027-01-02: shrink long badges so they never spill off the frame
             ov_ = img.copy(); cv2.rectangle(ov_, (540 - bw_ // 2, 392), (540 + bw_ // 2, 452), (250, 250, 250), -1)
             img = cv2.addWeighted(ov_, .96 * ka_, img, 1 - .96 * ka_, 0)
-            text(img, bt_, 540, 398, 36, col=(20, 20, 24), alpha=ka_, track=1, glow=0)
+            text(img, bt_, 540, 398 + (36 - bfs_) // 2, bfs_, col=(20, 20, 24), alpha=ka_, track=1, glow=0)
         if hk and (t < 2.2 or sh.get("loop")):
             hk_a = 1 if sh.get("loop") else 1 - ease((t - 2.05) / .15)
             # 80-day countdown badge (eps 21-100 = DAY 1-80, the Collector's deadline): progress hook like 'Day 1 to Day 30'
