@@ -876,6 +876,7 @@ class Cam2:
     def p(s, x, y): return (s.ox + x * s.z, s.fy + y * s.z)
 
 CURRENT_EP = 1
+EP_FITS = {}
 REACT = {}
 SIGNS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "signs.json")))
 OUTDOOR_SETS = ("tokyo", "paris", "pariscafe", "dubai", "harare", "bulawayo", "port", "alley", "villa", "station", "bulawayo_station", "vicfalls", "falls", "newyork", "ship")
@@ -939,6 +940,11 @@ def glowup(who, base_):
     if who == "clyde": L["scale"] = 1 + min(.09, stage * .03)
     look = (CURRENT_EP - 1) // 20
     fits = OUTFITS.get(who)
+    ef_ = (EP_FITS or {}).get(who)
+    if ef_:  # 2027-01-01: per-episode outfit from the script's top-level "outfits" (WARDROBE rule)
+        L.update({k: (tuple(v) if isinstance(v, list) else v) for k, v in ef_.items() if k in ("top", "pants", "fur", "hoodie", "accent", "hair")})
+        if "gear" in ef_: L["gear"] = list(ef_["gear"])
+        return L
     if fits and look > 0:
         fit = fits[min(look, len(fits)) - 1]
         L.update({k: v for k, v in fit.items() if k != "gear"})
@@ -1225,8 +1231,8 @@ def night_plate(img, sh):
 
 class Show:
     def __init__(s, ep):
-        global CURRENT_EP, STYLE
-        s.e = json.load(open(f"{HERE}/scripts/ep{ep:03d}.json")); s.n = ep; CURRENT_EP = ep
+        global CURRENT_EP, STYLE, EP_FITS
+        s.e = json.load(open(f"{HERE}/scripts/ep{ep:03d}.json")); s.n = ep; CURRENT_EP = ep; EP_FITS = s.e.get("outfits") or {}
         STYLE = os.environ.get("RB_STYLE") or s.e.get("style") or ("illus" if ep >= S.get("illus_from", 10 ** 9) else S.get("style", "classic"))
         anime = STYLE == "anime"
         F.FONT = HERE + ("/assets/fonts/Bangers-Regular.ttf" if anime else "/assets/fonts/Fredoka-Bold.ttf") if STYLE != "classic" else "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
@@ -1524,16 +1530,19 @@ class Show:
                 env = s.info[cur[0]][1]; k = int(clamp(t - cur[0] - .08, 0, 999) * 30)
                 mouth = float(env[k]) if k < len(env) else 0.0
             draw_char(img, c, t, talk, st, mouth)
-            if c.get("label") and c["who"] == spk and not (s.e.get("hook") and t < 2.2) and not (x["card"] and x["card"][0] <= t) and not (x["end"] and x["end"][0] <= t):  # labelled concept stickman (2026-11-30): e.g. GREED, EGO, PRIDE on a red tag above the head
+            if c.get("label") and not (s.e.get("hook") and t < 2.2) and not (x["card"] and x["card"][0] <= t) and not (x["end"] and x["end"][0] <= t):  # labelled concept stickman (2026-11-30; 2027-01-01 every labelled character keeps its white pill, the speaker's is bigger, like the TALENT vs DISCIPLINE race reel)
                 seated_ = c.get("pose") not in ("stand", "walk")
                 sc_ = glowup(c["who"], CAST[c["who"]]).get("scale", 1)
-                ly = int(FLOOR - ((480 if seated_ else 560) + 12) * Z * sc_); lx = int(c["x"])  # tag sits just above the head; lx = int(c["x"])
-                lt = str(c["label"]).upper()[:12]; lw = int(len(lt) * 30 + 44)
+                big_ = c["who"] == spk; fs_ = 46 if big_ else 30
+                lt = str(c["label"]).upper()[:12]; lw = int(len(lt) * fs_ * .66 + fs_ * 1.1); lh = int(fs_ * 1.45)
+                ly = int(FLOOR - ((480 if seated_ else 560) + 16) * Z * sc_) - lh; lx = int(c["x"])
                 myst_ = "?" in lt
                 if myst_ and int(t * FPS) % 9 < 2: lx += int(((t * 997) % 1 - .5) * 30)  # glitchy jitter for a mystery label
-                cv2.rectangle(img, (lx - lw // 2, ly), (lx + lw // 2, ly + 66), (150, 40, 130) if myst_ else (36, 36, 210), -1)
-                cv2.rectangle(img, (lx - lw // 2, ly), (lx + lw // 2, ly + 66), (250, 250, 250), 4)
-                text(img, lt, lx, ly + 2, 44, track=3, glow=0)
+                bg_ = (150, 40, 130) if myst_ else (246, 246, 246); fg_ = (255, 255, 255) if myst_ else (22, 22, 26)
+                x0_, x1_ = lx - lw // 2, lx + lw // 2; r_ = lh // 2
+                cv2.rectangle(img, (x0_ + r_, ly), (x1_ - r_, ly + lh), bg_, -1, cv2.LINE_AA)
+                cv2.circle(img, (x0_ + r_, ly + r_), r_, bg_, -1, cv2.LINE_AA); cv2.circle(img, (x1_ - r_, ly + r_), r_, bg_, -1, cv2.LINE_AA)
+                text(img, lt, lx, ly + int(fs_ * .12), fs_, col=fg_, track=2, glow=0)
         if front is not None:
             a = front[..., 3:].astype(np.float32) / 255
             img = np.clip(img * (1 - a) + front[..., :3] * a, 0, 255).astype(np.uint8)
