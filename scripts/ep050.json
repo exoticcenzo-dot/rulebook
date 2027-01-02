@@ -1,0 +1,82 @@
+{
+ "ep": 50,
+ "chapter": "THE BIG APPLE",
+ "title": "PLEASE WAS FREE",
+ "title2": "$250 Said No. Please Said Yes.",
+ "lesson": "Manners get what money can't: say please before you try to pay your way in",
+ "hook": "HE TRIED TO\nBUY THE PAGE",
+ "voted": "A: ASK SAL NICELY",
+ "badge": "That friend who throws cash at problems",
+ "caption": "$250 Said No. Please Said Yes.\nEver tried to throw money at a problem that just needed manners? Two roommates are hunting the missing pages of an old man's rule book. THE RULE BOOK Ep 50 (Day 30/80), the chapter 5 finale: Clyde offered a New York hot dog man $250 for his stand. One word from Cenzo got the page instead. Then a man in a black coat called their rival 'little bro'. Who is their dad? A) The book hunter B) Someone new. Tag the friend who never says please. #manners #lifelessons #plottwist #stickman",
+ "secret": "THE RING\nWAS THE\nOLD MAN'S",
+ "tagfriend": "TAG WHO NEVER SAYS PLEASE",
+ "status": [
+  "50 DAYS LEFT",
+  "SOLO 12-10"
+ ],
+ "vote": [
+  "The book hunter",
+  "Someone new"
+ ],
+ "shots": [
+  {
+   "set": "newyork",
+   "props": [
+    {"kind": "sign", "x": 170, "text": "PLAN:\nBUY THE\nSTAND $250"},
+    {"kind": "money", "x": 400, "rain": false}
+   ],
+   "cast": [
+    {"who": "clyde", "x": 330, "pose": "stand", "face": "r", "mood": "smug", "act": "flex", "label": "CASH"},
+    {"who": "sal", "x": 750, "pose": "stand", "face": "l", "mood": "neutral", "act": "cross"}
+   ],
+   "lines": [
+    ["clyde", "TRUST ME, I HAVE A PLAN.", {"mood": "smug", "act": "flex", "cut": false}],
+    ["sal", "$250? NOT FOR SALE, KID.", {"mood": "sideeye", "act": "cross", "callout": "NO DEAL", "cut": {"who": "clyde", "mood": "shock"}}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "cast": [
+    {"who": "cenzo", "x": 320, "pose": "stand", "face": "r", "mood": "neutral", "label": "MANNERS"},
+    {"who": "sal", "x": 750, "pose": "stand", "face": "l", "mood": "neutral", "act": "cross"}
+   ],
+   "lines": [
+    ["cenzo", "PLEASE, SAL?", {"mood": "neutral", "cut": {"who": "sal", "mood": "smirk"}}],
+    ["sal", "THE OLD MAN SAID YOU'D ASK.", {"mood": "smirk", "react": "laugh", "callout": "PAGE FOUND", "good": true, "status": ["50 DAYS LEFT", "SOLO 12-11"], "cut": {"who": "cenzo", "mood": "relief"}}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "card": "$250 GOT NO.\nPLEASE GOT\nTHE PAGE.",
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "r", "mood": "smirk", "act": "shrug"}
+   ],
+   "lines": [
+    ["cenzo", "$250 GOT A NO. PLEASE WAS FREE.", {"mood": "smirk", "hush": true}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "end": "WHO IS THEIR DAD?",
+   "cast": [
+    {"who": "zeke", "x": 300, "pose": "stand", "face": "r", "mood": "neutral", "act": "cross"},
+    {"who": "coat", "x": 760, "pose": "stand", "face": "l", "mood": "smirk", "act": "cross"}
+   ],
+   "lines": [
+    ["coat", "LITTLE BRO. DAD WANTS THAT PAGE.", {"mood": "smirk", "act": "cross", "drop": true, "status": ["50 DAYS LEFT", "!DAD: ???"], "cut": {"who": "zeke", "mood": "shock"}}]
+   ]
+  },
+  {
+   "set": "newyork",
+   "night": true,
+   "outro": true,
+   "cast": [
+    {"who": "cenzo", "x": 520, "pose": "stand", "face": "r", "mood": "sideeye"}
+   ],
+   "lines": [
+    ["cenzo", "ANOTHER PAGE. ANOTHER RULE. CLYDE?", {"mood": "sideeye"}]
+   ]
+  }
+ ]
+}

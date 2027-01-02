@@ -16,7 +16,7 @@
  "cast": [],
  "ideas": [],
  "do_not_use": [],
- "last_read": "2027-01-01 run (for ep 49): Windsor returned 7 comments (last 30 days), 0 new. Ep 48 airs tonight.",
+ "last_read": "2027-01-02 run (for ep 50): Windsor returned 7 comments (last 30 days), 0 new. Ep 49 airs tonight.",
  "votes": {
   "19": {
    "options": [
@@ -260,6 +260,15 @@
    ],
    "tally": "no votes (ep 48 not yet published when ep 49 was made)",
    "used": "A (Jamal tricked the Collector with the wrong stand), chosen as best for the story"
+  },
+  "49": {
+   "options": [
+    "Ask Sal nicely",
+    "Sneak in again",
+    "Buy the stand"
+   ],
+   "tally": "no votes (ep 49 not yet published when ep 50 was made)",
+   "used": "A (Cenzo asked Sal nicely after Clyde's $250 offer failed), chosen as best for the story"
   }
  },
  "feedback": [

@@ -1164,6 +1164,34 @@
    "chapter_slot": "9 VOTE",
    "tagfriend": "TAG WHO ASKS FOR HALF",
    "notes": "Sat 2 Jan 2027. Viewer-vote episode (A/B/C). 0 new comments on this run."
+  },
+  {
+   "ep": 50,
+   "date": "2027-01-03",
+   "time": "20:00",
+   "set": "newyork (painted sidewalk; day for the deal, night for the black coat twist; PLAN sign + cash props)",
+   "rule": "Manners get what money can't (card: '$250 GOT NO. / PLEASE GOT / THE PAGE.'; punchline: '$250 GOT A NO. PLEASE WAS FREE.')",
+   "proverb": null,
+   "outfits": "default (wardrobe rotation starts ep 51)",
+   "cliffhanger": "Day 30/80, chapter 5 FINALE (slot 10 TWIST) and Sunday CLYDE'S PLAN. Answers ep 49 (ask, sneak or buy?; ep 49 vote: no votes yet, ep 49 airs 2 Jan; A 'Ask Sal nicely' chosen, no 'You chose this') as new tension: Clyde 'TRUST ME, I HAVE A PLAN.' waving $250 cash; Sal 'Not for sale, kid.' Cenzo: 'Please, Sal?' Sal: 'The old man said you'd ask.' (PAGE FOUND, SOLO 12-11; hints paid: Sal knows the Prof, remembers who says please). Hush, rule + 'ANOTHER PAGE. ANOTHER RULE.' in the outro. TWIST: the black coat to Solo: 'Little bro. Dad wants that page.' (Solo's brother; their dad wants the page, i.e. the Collector is probably their father). Ep 51 opens on who their dad is.",
+   "structure": "CLYDE'S PLAN (catchphrase + cash offer refused in shot 1), one-word deadpan fix ('please'), hush rule, night-shot twist; sentence loop: outro 'ANOTHER PAGE. ANOTHER RULE. CLYDE?' -> line 1 'TRUST ME, I HAVE A PLAN.'",
+   "cliffhanger_type": "TWIST",
+   "secret": "THE RING / WAS THE / OLD MAN'S",
+   "vote": [
+    "The book hunter",
+    "Someone new"
+   ],
+   "solo_score": "SOLO 12, US 11",
+   "punchline_technique": "RECEIPT ($250 vs free)",
+   "trend": "plot twist reveal; #plottwist",
+   "label": "CASH (Clyde) / MANNERS (Cenzo)",
+   "meter": "SOLO 12-10 -> 12-11 -> !DAD: ???",
+   "chapter_slot": "10 FINALE",
+   "tagfriend": "TAG WHO NEVER SAYS PLEASE",
+   "title2": "$250 Said No. Please Said Yes.",
+   "badge": "That friend who throws cash at problems",
+   "youtube": "scheduled (see notes)",
+   "notes": "Sun 3 Jan 2027. First episode also posted as a public YouTube Short. 0 new comments on this run."
   }
  ],
  "masterplan": {
@@ -1460,8 +1488,14 @@
     {
      "ep": 49,
      "hint": "Secret frame 'SAL KNOWS / THE OLD MAN / COMMENT 49': Sal knows the Prof (the old man who wrote the book); pays off in ep 50."
+    },
+    {
+     "ep": 50,
+     "hint": "Payoff: Sal gives the page to whoever says please, as the old man asked; secret frame 'THE RING / WAS THE / OLD MAN'S' (Sal's gold ring was the Prof's decoy). The black coat is Solo's brother: 'Little bro. Dad wants that page.'"
     }
-   ]
+   ],
+   "payoff_ep": 50,
+   "paid_off": true
   },
   {
    "thread": "black_coat",
@@ -1479,6 +1513,10 @@
     {
      "ep": 48,
      "hint": "He knew Cenzo's name from Jamal's all-night livestream (40K watching). Who he is still open (planned Solo's brother, ep 50)."
+    },
+    {
+     "ep": 50,
+     "hint": "He calls Solo 'little bro' and says 'Dad wants that page' (Solo's father is probably the Collector; open into chapter 6)."
     }
    ]
   }
@@ -1896,8 +1934,9 @@
     "size": "medium",
     "opened": 41,
     "pays_off_by": "44-47",
-    "status": "open",
-    "note": "Ep 44: Solo denied it twice on Jamal's live, then started 'I came because my...' (cut). Planned answer in ep 45: his brother (the black coat, ep 47/50), kept vague. Ep 45: 'I came to find my brother. That's all.' Who the brother is stays open (black coat, ep 47/50)."
+    "status": "closed",
+    "note": "Ep 44: Solo denied it twice on Jamal's live, then started 'I came because my...' (cut). Planned answer in ep 45: his brother (the black coat, ep 47/50), kept vague. Ep 45: 'I came to find my brother. That's all.' Who the brother is stays open (black coat, ep 47/50).",
+    "closed_ep": 50
    },
    {
     "id": "map_in_taxi",
@@ -1925,8 +1964,9 @@
     "size": "medium",
     "opened": 45,
     "pays_off_by": "46-50 (planned: the ring is a decoy; Sal is the Prof's old friend guarding the page)",
-    "status": "open",
-    "note": "Ep 46: Mtoriro texts the ring = the book thief's gang; Sal caught Clyde sneaking and whistled up a man in a black coat (chase). Still planned: the ring is a decoy (ep 45 secret 'THE RING IS NOT HIS'), paid off by ep 50."
+    "status": "closed",
+    "note": "Ep 46: Mtoriro texts the ring = the book thief's gang; Sal caught Clyde sneaking and whistled up a man in a black coat (chase). Still planned: the ring is a decoy (ep 45 secret 'THE RING IS NOT HIS'), paid off by ep 50.",
+    "closed_ep": 50
    },
    {
     "id": "black_coat_chase",
@@ -1944,8 +1984,9 @@
     "size": "medium",
     "opened": 47,
     "pays_off_by": "48 (how he knows), 50 (who: planned Solo's brother)",
-    "status": "open",
-    "note": "Ep 48: how he knows = Jamal's livestream. Who he is stays open (ep 50)."
+    "status": "closed",
+    "note": "Ep 48: how he knows = Jamal's livestream. Who he is stays open (ep 50).",
+    "closed_ep": 50
    },
    {
     "id": "jamal_500",
@@ -1963,7 +2004,17 @@
     "size": "small",
     "opened": 49,
     "pays_off_by": 50,
-    "status": "open"
+    "status": "closed",
+    "closed_ep": 50
+   },
+   {
+    "id": "solo_dad",
+    "question": "The black coat is Solo's brother and says 'Dad wants that page.' Who is their dad? (planned: the Collector; ep 50 vote The book hunter / Someone new)",
+    "size": "medium",
+    "opened": 50,
+    "pays_off_by": "51-53",
+    "status": "open",
+    "note": "Suggested for ep 51 (proverb season opener): 'The apple doesn't fall far from the tree.'"
    }
   ]
  },
